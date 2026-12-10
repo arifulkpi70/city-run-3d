@@ -93,29 +93,22 @@
       #speedo .num { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 30px; font-variant-numeric: tabular-nums; color: #7dfce9; line-height: 1; }
       #speedo .unit { font-size: 12px; color: #cfc4e8; }
 
-      #subtitle {
-        position: absolute; left: 50%; bottom: 168px; transform: translateX(-50%) translateY(8px);
-        max-width: min(88vw, 520px); text-align: center; padding: 9px 18px; font-size: 17px; font-weight: 600;
-        color: #fff; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none;
-      }
-      #subtitle.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-      #subtitle .who { color: #ff8fb8; font-size: 13px; font-weight: 700; display: block; letter-spacing: .04em; }
-
       #toast {
         position: absolute; left: 50%; top: 16%; transform: translateX(-50%) scale(.9);
         padding: 8px 22px; font-family: "Archivo", "Hind Siliguri", sans-serif; font-weight: 800; font-size: 24px;
         color: #ffe066; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; white-space: nowrap;
       }
       #toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
+      #toast.fail { color: #ff3b30; font-size: 30px; text-shadow: 0 2px 16px rgba(255, 30, 30, .55), 0 1px 3px rgba(0,0,0,.6); }
 
       #hint {
-        position: absolute; left: 50%; bottom: 108px; transform: translateX(-50%);
+        position: absolute; left: 50%; bottom: 218px; transform: translateX(-50%);
         padding: 7px 16px; font-size: 15px; font-weight: 600; display: none; white-space: nowrap;
       }
       #hint b { color: #7dfce9; }
 
       #donateBox {
-        position: absolute; left: 50%; bottom: 216px; transform: translateX(-50%) translateY(8px);
+        position: absolute; left: 50%; bottom: 330px; transform: translateX(-50%) translateY(8px);
         display: none; align-items: center; gap: 12px; padding: 9px 12px 9px 18px;
         font-size: 15.5px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .25s, transform .25s;
       }
@@ -127,6 +120,31 @@
         box-shadow: 0 6px 18px rgba(42,157,143,.45);
       }
       #btnDonate:active { transform: scale(.95); }
+
+      /* ---------- ছোট ছোট মিশনের স্ট্রিপ: একদম ওপরে মাঝখানে সরু
+         হালকা এক লাইনের পট্টি — শুধু মিশনের অফার এলেই দেখা যায়;
+         মিশন নিলেই পুরো হারিয়ে যায়, খেলার সময় স্ক্রিনে কিছুই
+         থাকে না (গন্তব্য দেখা যায় ম্যাপের লাল বাতিতে) ---------- */
+      #missionVal { color: #67e8f9; }
+      #missionBox {
+        position: absolute; left: 50%; top: calc(8px + env(safe-area-inset-top, 0px)); bottom: auto; transform: translateX(-50%);
+        width: auto; max-width: min(600px, 94vw); padding: 5px 8px 5px 12px; display: none;
+        align-items: center; justify-content: center; gap: 6px 10px; flex-wrap: wrap;
+        border-radius: 999px; opacity: .96;
+      }
+      #missionBox.show { display: flex; }
+      #mTitle { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; color: #67e8f9; white-space: nowrap; }
+      #mText { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+      #mRow { display: contents; }
+      #mMeta { font-size: 13.5px; font-weight: 600; color: #ffe066; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      #mBtns { display: flex; gap: 6px; }
+      #mBtn, #mBtn2 {
+        pointer-events: auto; min-height: 32px; padding: 4px 13px; border-radius: 999px; cursor: pointer;
+        font-family: inherit; font-size: 13.5px; font-weight: 800; color: #fff;
+        border: 1.5px solid rgba(255,255,255,.3); background: rgba(255,255,255,.1); white-space: nowrap;
+      }
+      #mBtn { background: linear-gradient(90deg, #0891b2, #0e7c74); border-color: rgba(255,255,255,.4); }
+      #mBtn:active, #mBtn2:active { transform: scale(.95); }
 
       /* ---------- Touch controls (ফোন / ট্যাবলেট) ----------
          ফোনে ঢুকলেই এই বড় বাটনগুলো আসে — হাঁটার সময় এক সেট,
@@ -185,14 +203,67 @@
       #btnGas { background: linear-gradient(135deg, #2ec4b6, #0e7c74); border-color: rgba(255,255,255,.45); min-height: 68px; font-size: 18px; }
       #btnRev { background: linear-gradient(135deg, #5b6cff, #2b3a9e); }
       #btnShoot { background: linear-gradient(135deg, #ff5d7a, #c1121f); border-color: rgba(255,255,255,.4); }
-      /* টাচে মাঝখানের লেখাগুলো বাটনের ওপরে তোলা — যাতে আঙুলে ঢেকে না যায় */
-      body.touch #subtitle { bottom: 262px; }
+      /* টাচে (ফোন/ট্যাবলেট) মিশনের স্ট্রিপ সব ডিভাইসের মতোই একদম
+         ওপরে থাকে; হিন্ট-স্পিডো আগের জায়গায় */
       body.touch #hint { bottom: 204px; }
-      body.touch #donateBox { bottom: 336px; }
+      body.touch #donateBox { bottom: 500px; }
       body.touch #speedo { bottom: 218px; }
       body.touch.driving #speedo { bottom: 330px; }
       .touchOnly { display: none; }
       body.touch .touchOnly { display: block; }
+
+      /* ---------- ফোনে ল্যান্ডস্কেপ: খাড়া (পোর্ট্রেট) ধরে থাকলে
+         ঘোরানোর নির্দেশ; আড়াআড়ি (ল্যান্ডস্কেপ) হলে চওড়া স্ক্রিনে
+         দুই পাশে কন্ট্রোল, মাঝখানটা পুরো গেমের জন্য খালি।
+         কম্পিউটার/ল্যাপটপে এর কিছুই আসে না — সেখানে আগের মতোই ---------- */
+      #rotatePrompt {
+        position: fixed; inset: 0; z-index: 60; display: none;
+        flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+        background: rgba(10, 6, 24, .93); color: #fff; text-align: center; padding: 24px;
+      }
+      #rotatePrompt .rpIcon { animation: rpTurn 1.8s ease-in-out infinite; }
+      @keyframes rpTurn {
+        0%, 25% { transform: rotate(0deg); }
+        60%, 100% { transform: rotate(90deg); }
+      }
+      @media (prefers-reduced-motion: reduce) { #rotatePrompt .rpIcon { animation: none; } }
+      #rotatePrompt .rpTitle { font-size: 21px; font-weight: 800; }
+      #rotatePrompt .rpText { font-size: 15px; color: #cfc4e8; max-width: 300px; line-height: 1.55; }
+      #btnRotateOk {
+        margin-top: 6px; padding: 9px 20px; border-radius: 999px; cursor: pointer;
+        font-family: inherit; font-size: 14px; font-weight: 700; color: #cfc4e8;
+        background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.3);
+      }
+      #rotatePrompt.gone { display: none !important; }
+      @media (orientation: portrait) and (max-width: 700px) {
+        body.touch #rotatePrompt { display: flex; }
+      }
+      @media (orientation: landscape) and (max-height: 540px) {
+        #hud { font-size: 12.5px; padding: 8px 10px; }
+        #minimap { width: 92px; height: 92px; }
+        #toggles { gap: 5px; }
+        #toggles .tgl { padding: 5px 9px; font-size: 12px; min-height: 34px; }
+        #stick { width: 108px; height: 108px; left: 12px; bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        #knob { width: 48px; height: 48px; }
+        #camBtns { left: 12px; bottom: calc(132px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .cbtn { width: 46px; height: 46px; font-size: 18px; }
+        #btns { width: 176px; right: 12px; gap: 7px; bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        #footBtns, #driveBtns { gap: 7px; }
+        .steerRow, .pedalRow { gap: 7px; }
+        .abtn { min-height: 42px; font-size: 14px; border-radius: 11px; }
+        #btnCar { min-height: 46px; font-size: 15px; }
+        #btnGas { min-height: 48px; font-size: 16px; }
+        #missionBox { top: 8px; padding: 6px 12px; font-size: 13px; }
+        #speedo { right: 200px; bottom: 16px; padding: 4px 10px; }
+        #speedo .num { font-size: 22px; }
+        body.touch #speedo { bottom: 16px; }
+        body.touch.driving #speedo { bottom: 16px; }
+        body.touch #donateBox { bottom: auto; top: 64px; }
+        body.touch #hint { bottom: 148px; }
+        .card { max-height: 96vh; overflow-y: auto; padding: 16px 18px; }
+        .card h1 { font-size: 24px; }
+        #toast { top: 10%; }
+      }
 
       /* ---------- Cards ---------- */
       .cardWrap {
@@ -247,10 +318,38 @@
       #bigMapBtns { display: flex; gap: 8px; margin-top: 10px; }
       #bigMapBtns .tgl { flex: 1; }
 
+      /* ---------- পোশাকের দোকান ---------- */
+      #btnContinue { background: linear-gradient(90deg, #0e7c74, #0891b2); box-shadow: 0 8px 24px rgba(8,145,178,.4); }
+      #shopWrap {
+        position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center;
+        background: rgba(12, 6, 26, 0.78); padding: 12px;
+        padding-bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      #shopWrap.open { display: flex; }
+      #shopPanel { width: min(94vw, 560px); padding: 14px; border-radius: 14px; max-height: 94%; display: flex; flex-direction: column; }
+      #shopHead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 18px; font-weight: 700; flex-wrap: wrap; }
+      #shopMoney { color: #ffd23f; font-weight: 800; font-size: 16px; }
+      #shopTabs { display: flex; gap: 6px; margin-bottom: 10px; }
+      #shopTabs .tgl { flex: 1; }
+      #shopTabs .tgl.sel { background: linear-gradient(90deg, #e8437e, #8e2de2); color: #fff; border-color: rgba(255,255,255,.5); }
+      #shopGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .shopItem { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 8px; text-align: center; }
+      .shopItem.wornNow { border-color: #19d3c5; box-shadow: 0 0 0 1px #19d3c5 inset; }
+      .shopItem .sw { height: 44px; border-radius: 8px; margin-bottom: 6px; border: 1px solid rgba(255,255,255,.25); }
+      .shopItem .nm { font-size: 13.5px; font-weight: 600; line-height: 1.3; min-height: 35px; }
+      .shopItem .pr { color: #ffd23f; font-weight: 700; font-size: 14px; margin: 2px 0 6px; }
+      .shopBtn {
+        width: 100%; min-height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); cursor: pointer;
+        font-family: inherit; font-size: 14.5px; font-weight: 700; color: #fff;
+        background: linear-gradient(90deg, #0891b2, #0e7c74);
+      }
+      .shopBtn:active { transform: scale(.95); }
+      .shopBtn:disabled { opacity: .55; cursor: default; background: rgba(255,255,255,.15); }
+      #shopNote { font-size: 13px; color: #cfc4e8; margin: 8px 0 0; }
+
       @media (min-width: 760px) {
         #minimap { width: 150px; height: 150px; }
         .cardWrap { align-items: center; }
-        #subtitle { bottom: 120px; }
       }
 
       /* ---------- ছোট স্ক্রিন (ফোন): HUD ছোট ও গোছানো, যাতে
@@ -265,7 +364,7 @@
         .tgl { min-height: 34px; min-width: 0; padding: 5px 9px; font-size: 12.5px; }
         #speedo .num { font-size: 24px; }
         #toast { font-size: 19px; max-width: 92vw; white-space: normal; text-align: center; }
-        #subtitle { font-size: 15px; }
+        #missionBox { max-width: 96vw; }
         .card h1 { font-size: 26px; }
         /* জয়স্টিক আর বাটনের কলাম যাতে ছোট ফোনে একে অপরকে না ঢাকে */
         #stick { width: 128px; height: 128px; }
@@ -283,10 +382,10 @@
         .abtn { min-height: 46px; font-size: 14.5px; }
         #btnCar { min-height: 50px; }
         #btnGas { min-height: 54px; }
-        body.touch #subtitle { bottom: 190px; }
         body.touch #speedo { bottom: 168px; }
         body.touch.driving #speedo { bottom: 252px; }
         body.touch #donateBox { bottom: 250px; }
+        #mText { font-size: 13.5px; }
       }
     </style>
   </head>
@@ -298,6 +397,7 @@
         <div class="row"><span class="lbl">খেলোয়াড়</span><span class="val" id="nameVal">—</span></div>
         <div class="row"><span class="lbl">টাকা</span><span class="val" id="moneyVal">৳০</span></div>
         <div class="row"><span class="lbl">চেকপয়েন্ট</span><span class="val" id="checkVal">০</span></div>
+        <div class="row"><span class="lbl">মিশন শেষ</span><span class="val" id="missionVal">০</span></div>
         <div class="row"><span class="lbl">লাইফ</span><span class="val" id="lifeVal">১০০</span></div>
         <div id="lifebar"><div id="lifefill"></div></div>
         <div id="carlifeRow">
@@ -311,11 +411,16 @@
           <button class="tgl" id="tglMusic" type="button">গান: চালু</button>
           <button class="tgl" id="tglNext" type="button">পরের গান ⏭</button>
           <button class="tgl" id="tglVoice" type="button">ভয়েস: চালু</button>
+          <button class="tgl" id="tglShop" type="button">পোশাকের দোকান</button>
         </div>
       </div>
       <div id="speedo" class="plate"><div class="num" id="speedNum">০</div><div class="unit">কিমি/ঘণ্টা</div></div>
-      <div id="subtitle" class="plate"><span class="who" id="subWho">খেলোয়াড় (তোমার চরিত্র)</span><span id="subText"></span></div>
       <div id="donateBox" class="plate"><span>কাছে একজন ভিক্ষুক আছেন</span><button id="btnDonate" type="button">দান করো ৳৫</button></div>
+      <div id="missionBox" class="plate">
+        <div id="mTitle">ছোট মিশন</div>
+        <div id="mText"></div>
+        <div id="mRow"><span id="mMeta"></span><span id="mBtns"><button id="mBtn" type="button">মিশন নাও</button><button id="mBtn2" type="button">অন্য মিশন</button></span></div>
+      </div>
       <div id="toast"></div>
     </div>
 
@@ -345,10 +450,22 @@
       </div>
     </div>
 
+    <div id="rotatePrompt" role="dialog" aria-label="ফোন ঘোরানোর নির্দেশ">
+      <svg class="rpIcon" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
+        <rect x="24" y="10" width="24" height="44" rx="5" fill="none" stroke="#7dfce9" stroke-width="3.5"/>
+        <line x1="31" y1="47" x2="41" y2="47" stroke="#7dfce9" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M52 14a14 14 0 0 1 6 10" fill="none" stroke="#ff8fb8" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M60 17l-1.5 8L51 22.5z" fill="#ff8fb8"/>
+      </svg>
+      <div class="rpTitle">ফোনটা আড়াআড়ি করে ধরো</div>
+      <div class="rpText">ল্যান্ডস্কেপ মোডে স্ক্রিন বড় আর চওড়া হয় — দুই পাশে কন্ট্রোল থাকে, মাঝখানে পুরো রাস্তা পরিষ্কার দেখা যায়, কোন দিকে যেতে হবে সহজে বোঝা যায়।</div>
+      <button id="btnRotateOk" type="button">এভাবেই খেলবো</button>
+    </div>
+
     <div class="cardWrap" id="startCard">
       <div class="card">
         <h1>সিটি রান 3D</h1>
-        <p>ঢাকার খোলা শহরে যতক্ষণ ইচ্ছা ঘোরো — টাকার নোট (+৫০) আর চেকপয়েন্ট (+২০০) জমাও, গাড়ি-বাইক-রিকশা চালাও। মোড়ে মোড়ে ট্রাফিক লাইট আর ট্রাফিক পুলিশ — লাল বাতিতে গাড়ি থামে, জ্যামও লাগে! কোনো সময়সীমা নেই!</p>
+        <p>ঢাকার খোলা শহরে যতক্ষণ ইচ্ছা ঘোরো — টাকার নোট (+৫০) আর চেকপয়েন্ট (+২০০) জমাও, গাড়ি-বাইক-রিকশা চালাও। মোড়ে মোড়ে ট্রাফিক লাইট আর ট্রাফিক পুলিশ — লাল বাতিতে গাড়ি থামে, জ্যামও লাগে! আর স্ক্রিনে একের পর এক ছোট ছোট মিশন আসবে — ডেলিভারি, যাত্রী পৌঁছে দেওয়া, নোট জমানো — সময়ের মধ্যে শেষ করলেই বাড়তি টাকা! কোনো সময়সীমা নেই!</p>
         <input id="nameInput" type="text" maxlength="20" placeholder="তোমার নাম লেখো" autocomplete="off" />
         <div class="charLabel">ক্যারেক্টার বেছে নাও — যেটা নেবে, সেটা নিয়েই খেলবে</div>
         <div class="charPick" role="radiogroup" aria-label="ক্যারেক্টার বেছে নাও">
@@ -372,8 +489,14 @@
           <span><b>মাউস ঘোরাও</b> — ক্যামেরা</span>
           <span><b>ম্যাপে ট্যাপ</b> — বড় ম্যাপ, নাম ও জুম</span>
           <span><b>G / দান বাটন</b> — ভিক্ষুককে ৫ টাকা দান</span>
+          <span><b>M / মিশন বাটন</b> — ছোট মিশন নেওয়া ও বদলানো</span>
+          <span><b>B / দোকান বাটন</b> — পোশাকের দোকান: টাকা দিয়ে শার্ট, প্যান্ট, জুতা, ক্যাপ কিনে পরো</span>
+          <span><b>অটো-সেভ</b> — টাকা, জায়গা আর পোশাক নিজে নিজে সেভ থাকে; আবার খুললেই আগের জায়গা থেকে খেলা যাবে</span>
+          <span><b>ম্যাপের লাল বাতি</b> — মিশন নিলে গন্তব্য ম্যাপে লাল বাতি হয়ে জ্বলবে-নিভবে; জায়গায় মাটিতে গোলাপি গোল উঠবে — গোলটায় ঢুকলেই মিশন শেষ, যেদিক দিয়ে ইচ্ছা যেতে পারো</span>
           <span class="touchOnly"><b>ফোনে</b> — বামে জয়স্টিক দিয়ে চলো, ডানে বড় বাটন; গাড়িতে উঠলেই গ্যাস, ব্রেক আর স্টিয়ারিং বাটন আসবে, ক্যামেরা ঘোরাতে ◀ ▶ বাটন</span>
         </div>
+        <p id="saveInfo" style="display:none"></p>
+        <button class="bigbtn" id="btnContinue" type="button" style="display:none">আগের খেলা চালিয়ে যাও</button>
         <button class="bigbtn" id="btnStart" type="button">খেলা শুরু করো</button>
       </div>
     </div>
@@ -385,6 +508,7 @@
         <div id="endStats">
           <div class="cell"><div class="n" id="endMoney">৳০</div><div class="t">মোট টাকা</div></div>
           <div class="cell"><div class="n" id="endChecks">০</div><div class="t">চেকপয়েন্ট</div></div>
+          <div class="cell"><div class="n" id="endMissions">০</div><div class="t">মিশন শেষ</div></div>
           <div class="cell"><div class="n" id="endPlay">০:০০</div><div class="t">খেলার সময়</div></div>
         </div>
         <button class="bigbtn" id="btnAgain" type="button">আবার খেলো</button>
@@ -400,6 +524,20 @@
           <button class="tgl" id="btnMapMe" type="button">আমার অবস্থান</button>
           <button class="tgl" id="btnZoomIn" type="button">জুম +</button>
         </div>
+      </div>
+    </div>
+
+    <div id="shopWrap">
+      <div id="shopPanel" class="plate">
+        <div id="shopHead"><span>পোশাকের দোকান</span><span id="shopMoney"></span><button class="tgl" id="btnShopClose" type="button">বন্ধ করো ✕</button></div>
+        <div id="shopTabs">
+          <button class="tgl sel" type="button" data-cat="shirt">শার্ট</button>
+          <button class="tgl" type="button" data-cat="pants">প্যান্ট</button>
+          <button class="tgl" type="button" data-cat="shoes">জুতা</button>
+          <button class="tgl" type="button" data-cat="cap">ক্যাপ</button>
+        </div>
+        <div id="shopGrid"></div>
+        <p id="shopNote">কেনা পোশাক "পরো" চাপলেই তোমার চরিত্রের গায়ে দেখা যাবে। কেনা জিনিস সেভ হয়ে থাকে — পরে যেকোনো সময় বদলে পরতে পারবে।</p>
       </div>
     </div>
 
@@ -535,8 +673,13 @@
 
       var colliders = []; // {minX,maxX,minZ,maxZ}
 
-      function addCollider(cx, cz, w, d) {
-        colliders.push({ minX: cx - w / 2, maxX: cx + w / 2, minZ: cz - d / 2, maxZ: cz + d / 2 });
+      function addCollider(cx, cz, w, d, topY) {
+        // topY দেওয়া থাকলে (যেমন ওভারব্রিজের নিচের খুঁটি) যার পা ওই
+        // উচ্চতার ওপরে আছে তার সাথে এই ধাক্কা লাগে না — ব্রিজের ডেকের
+        // ওপর হাঁটার সময় নিচের খুঁটি তাকে ধাক্কা দিয়ে সরিয়ে দেবে না
+        var colObj = { minX: cx - w / 2, maxX: cx + w / 2, minZ: cz - d / 2, maxZ: cz + d / 2, topY: topY != null ? topY : null };
+        colliders.push(colObj);
+        return colObj;
       }
       /* ---------- ফুট ওভারব্রিজের তথ্য: দুটো ওভারব্রিজ — একটা পপুলার
          ডায়াগনস্টিকের সামনে x=93 রাস্তার ওপর (আগে এটা কুষ্টিয়া
@@ -551,16 +694,15 @@
       function bridgeHeight(x, z) {
         for (var i = 0; i < OVERBRIDGES.length; i++) {
           var b = OVERBRIDGES[i];
-          if (Math.abs(z - b.fixed) > 1.6 || x < b.from || x > b.to) continue;
+          if (Math.abs(z - b.fixed) > 1.9 || x < b.from || x > b.to) continue;
           if (x >= b.deckFrom && x <= b.deckTo) return b.h;
           if (x < b.deckFrom) return b.h * (x - b.from) / (b.deckFrom - b.from);
           return b.h * (b.to - x) / (b.to - b.deckTo);
         }
         return 0;
       }
-      function groundY(x, z) {
-        var bh = bridgeHeight(x, z);
-        if (bh > 0.35) return bh; // ওভারব্রিজের সিঁড়ি বা ডেকের ওপর
+      // ব্রিজ ছাড়া বাকি সব জায়গার মাটির উচ্চতা
+      function baseGroundY(x, z) {
         if (Math.abs(x - 31) < 5.4 && z > 166 && z < 197.5) return 0.12; // হরিপুর ব্রিজের ডেক
         if (distToCurve(x, z) < 10.5) return 0; // বাঁকা রাস্তার ওপর — রাস্তার সমতলে
         var bx = Math.round(x / PITCH), bz = Math.round(z / PITCH);
@@ -568,10 +710,29 @@
             Math.abs(x - bx * PITCH) < 25 && Math.abs(z - bz * PITCH) < 25) return 0.3;
         return 0;
       }
+      function groundY(x, z, curY) {
+        var bh = bridgeHeight(x, z);
+        if (bh > 0.35) {
+          // ওভারব্রিজের সিঁড়ি বা ডেকের ওপর — তবে শুধু তখনই, যখন পা
+          // ইতিমধ্যে সেই উচ্চতার কাছাকাছি আছে (সিঁড়ি বেয়ে উঠেছে)।
+          // ব্রিজের নিচ দিয়ে রাস্তা ধরে হাঁটলে curY মাটির কাছেই থাকে,
+          // তখন ডেকের উচ্চতা তার "মাটি" নয় — আগে এই পরীক্ষা না থাকায়
+          // নিচ দিয়ে গেলেই চরিত্র হঠাৎ ব্রিজের ওপরে উঠে যেত, আর
+          // বেরিয়ে এলেই ধপ করে নিচে পড়ত (ওঠা-নামার গ্লিচ)।
+          if (curY == null || bh <= curY + 0.65) return bh;
+          return baseGroundY(x, z);
+        }
+        return baseGroundY(x, z);
+      }
       function collideCircle(pos, r) {
         var hit = false;
         for (var i = 0; i < colliders.length; i++) {
           var b = colliders[i];
+          // ওভারব্রিজের খুঁটির মতো নিচু-ছাদের বাধা: পা তার ওপরের
+          // কাছাকাছি থাকলে (ডেকে/সিঁড়িতে হাঁটলে) ধাক্কা লাগে না —
+          // নইলে ডেকের মাঝখানের খুঁটি হাঁটার পথে ধাক্কা দিয়ে পাশে
+          // সরিয়ে দিত আর রেলিংয়ের বাঁধার সাথে লড়াই করে ঝাঁকুনি হতো
+          if (b.topY != null && pos.y != null && pos.y > b.topY - 1.0) continue;
           var nx = clamp(pos.x, b.minX, b.maxX), nz = clamp(pos.z, b.minZ, b.maxZ);
           var dx = pos.x - nx, dz = pos.z - nz, d2 = dx * dx + dz * dz;
           if (d2 < r * r) {
@@ -680,9 +841,10 @@
       })();
 
       /* ---------- বাঁকা রাস্তাগুলোর পিচের পট্টি: কার্ভ বরাবর ত্রিভুজের
-         ফিতে বানিয়ে অ্যাসফল্ট বসানো হয়েছে — মাঝখানে হলুদ ড্যাশ লাইন,
-         দুই ধারে সাদা কিনারা আর ফুটপাতের ধার; বাঁকা পথ ধরেই ধারে ধারে
-         ল্যাম্পপোস্টও বসেছে, সেগুলোতেও ধাক্কা লাগে ---------- */
+         ফিতে বানিয়ে সোজা রাস্তার হুবহু একই অ্যাসফল্ট টেক্সচার বসানো
+         হয়েছে — মাঝখানে হলুদ ড্যাশ লাইন, দুই ধারে সাদা কিনারা আর
+         ফুটপাতের ধার। ত্রিভুজের মুখ ওপরের দিকে রাখা হয়েছে, নইলে
+         ফিতে কালো দেখায়। এই রাস্তাগুলোতে কোনো ল্যাম্পপোস্ট নেই ---------- */
       (function buildCurvedRoads() {
         var c = document.createElement("canvas"); c.width = 128; c.height = 256;
         var g = c.getContext("2d");
@@ -696,11 +858,8 @@
         tex.colorSpace = THREE.SRGBColorSpace;
         var roadMatC = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.94, side: THREE.DoubleSide });
         var edgeMatC = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.95, side: THREE.DoubleSide });
-        var lampPts = [];
         CURVES.forEach(function (cd) {
           var N = Math.max(24, Math.floor(cd.length / 3));
-          var segLen = cd.length / N;
-          var lampEvery = Math.max(6, Math.round(38 / segLen));
           var posArr = [], norArr = [], uvArr = [], idxArr = [];
           var posArr2 = [], idxArr2 = [];
           for (var i = 0; i <= N; i++) {
@@ -715,12 +874,11 @@
             uvArr.push(0, vv, 1, vv);
             if (i < N) {
               var a = i * 2;
-              idxArr.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
-              idxArr2.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
-            }
-            if (i > 0 && i < N && i % lampEvery === 0) {
-              var sgn = (Math.floor(i / lampEvery) % 2 === 0) ? 1 : -1;
-              lampPts.push([p.x + sx * sgn * 8.7, p.z + sz * sgn * 8.7]);
+              // মুখ ওপরের দিকে: এই ক্রমে ত্রিভুজ বানালে ফিতেটা সোজা
+              // রাস্তার মতোই আলো পায় — আগের উল্টো ক্রমে মুখ নিচের
+              // দিকে থাকায় পুরো রাস্তাটা কালো দেখাত
+              idxArr.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+              idxArr2.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
             }
           }
           var geo = new THREE.BufferGeometry();
@@ -739,22 +897,7 @@
           edge.receiveShadow = true;
           scene.add(edge);
         });
-        // lamps along the curved roads, same style as the grid streets
-        var poleMatC = new THREE.MeshStandardMaterial({ color: 0x2e3138, roughness: 0.6, metalness: 0.6 });
-        var bulbMatC = new THREE.MeshStandardMaterial({ color: 0xfff2c0, emissive: 0xffc46b, emissiveIntensity: 2.2 });
-        var polesC = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.12, 5.6, 6), poleMatC, lampPts.length);
-        var bulbsC = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 10, 8), bulbMatC, lampPts.length);
-        var lm4 = new THREE.Matrix4();
-        lampPts.forEach(function (p, idx) {
-          lm4.makeTranslation(p[0], 2.8, p[1]);
-          polesC.setMatrixAt(idx, lm4);
-          lm4.makeTranslation(p[0], 5.7, p[1]);
-          bulbsC.setMatrixAt(idx, lm4);
-          addCollider(p[0], p[1], 0.55, 0.55);
-        });
-        polesC.instanceMatrix.needsUpdate = true;
-        bulbsC.instanceMatrix.needsUpdate = true;
-        scene.add(polesC); scene.add(bulbsC);
+        // বাঁকা রাস্তায় ইচ্ছা করেই কোনো ল্যাম্পপোস্ট রাখা হয়নি
       })();
 
       /* ---------- গোল রিং রোড: শহরটা এখন গোল — চারদিক ঘিরে একটা বাঁকানো
@@ -959,7 +1102,8 @@
         [["জরুরি নিয়োগ", "ডেলিভারি ম্যান চাই", "বাইক থাকতে হবে"], "#fff8e7", "#7a4a12", "#2a9d8f"],
         [["মেলা! মেলা!", "বাণিজ্য মেলা চলছে", "সার্কাস ও নাগরদোলা"], "#ffe9f3", "#7a1f3d", "#ff2e7e"],
         [["সাইকেল মেরামত", "পাংচার সারানো হয়", "সস্তায় পার্টস পাবেন"], "#e7f6fb", "#0b3b54", "#ff8c42"],
-        [["আকাশ ভাইকে", "ভোট দিন", "বদনা মার্কায়"], "#fdf6e3", "#7a1f3d", "#e8437e"]
+        [["আকাশ ভাইকে", "ভোট দিন"], "#fdf6e3", "#7a1f3d", "#e8437e"],
+        [["শামীমের", "টয়লেট ক্লিন", "সার্ভিস"], "#e7fbff", "#065a60", "#0e9bb5"]
       ].map(function (d) {
         return new THREE.MeshStandardMaterial({ map: posterTexture(d[0], d[1], d[2], d[3]), roughness: 0.92 });
       });
@@ -988,7 +1132,77 @@
           }
         }
       }
+      /* ---------- শামীমের টয়লেট ক্লিন সার্ভিস: বড় আকারের পরিষ্কার
+         ডিজাইনের পোস্টার — নামকরা বিল্ডিংগুলোর সাইন-ছাড়া দেয়ালে,
+         রাস্তার দিকে মুখ করে বসানো; ছোট সংস্করণটা posterMats-এও আছে,
+         তাই সাধারণ বিল্ডিংয়ের দেয়ালেও শহরজুড়ে দেখা যায় ---------- */
+      function shamimPosterTexture() {
+        var c = document.createElement("canvas"); c.width = 512; c.height = 680;
+        var g = c.getContext("2d");
+        g.fillStyle = "#eafcff"; g.fillRect(0, 0, 512, 680);
+        g.strokeStyle = "#0e9bb5"; g.lineWidth = 14; g.strokeRect(14, 14, 484, 652);
+        g.fillStyle = "#0e7c99"; g.fillRect(28, 28, 456, 118);
+        g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.font = "800 74px 'Hind Siliguri', sans-serif";
+        g.fillText("শামীমের", 256, 90);
+        g.fillStyle = "#065a60";
+        g.font = "800 84px 'Hind Siliguri', sans-serif";
+        g.fillText("টয়লেট ক্লিন", 256, 228);
+        g.fillText("সার্ভিস", 256, 324);
+        g.fillStyle = "#ffc53d";
+        [[66, 416], [446, 416], [92, 516], [420, 516]].forEach(function (s) {
+          var x = s[0], y = s[1], r = 13;
+          g.beginPath();
+          g.moveTo(x, y - r); g.quadraticCurveTo(x, y, x + r, y); g.quadraticCurveTo(x, y, x, y + r);
+          g.quadraticCurveTo(x, y, x - r, y); g.quadraticCurveTo(x, y, x, y - r);
+          g.fill();
+        });
+        g.fillStyle = "#0b5563";
+        g.font = "700 42px 'Hind Siliguri', sans-serif";
+        g.fillText("বাসা • অফিস • হোটেল", 256, 424);
+        g.font = "700 36px 'Hind Siliguri', sans-serif";
+        g.fillText("ঝকঝকে পরিষ্কার, দুর্গন্ধ দূর", 256, 486);
+        g.fillStyle = "#0e7c99"; g.fillRect(28, 548, 456, 104);
+        g.fillStyle = "#ffffff";
+        g.font = "800 54px 'Hind Siliguri', sans-serif";
+        g.fillText("আজই বুকিং করুন!", 256, 602);
+        var t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = 4;
+        return t;
+      }
+      var shamimMat = new THREE.MeshStandardMaterial({ map: shamimPosterTexture(), roughness: 0.85 });
+      function shamimWallPoster(x, y, z, ry) {
+        var p = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.46), shamimMat);
+        p.position.set(x, y, z);
+        p.rotation.y = ry;
+        p.rotation.z = rand(-0.02, 0.02); // হাতে সাঁটানো, সামান্য বাঁকা
+        scene.add(p);
+      }
+      shamimWallPoster(103.8, 2.4, -11, -Math.PI / 2); // পরিমল টাওয়ার — পশ্চিম দেয়াল, রাস্তা x=৯৩-এর দিকে
+      shamimWallPoster(73, 2.4, -21.2, Math.PI);       // কুষ্টিয়া জেনারেল হসপিটাল — উত্তর দেয়াল, রাস্তা z=-৩১-এর দিকে
+      shamimWallPoster(-20.2, 2.4, 73, -Math.PI / 2);  // সনো টাওয়ার ২ — পশ্চিম দেয়াল, রাস্তা x=-৩১-এর দিকে
+      shamimWallPoster(101.8, 2.4, 51, -Math.PI / 2);  // পপুলার ডায়াগনস্টিক — পশ্চিম দেয়াল, রাস্তা x=৯৩-এর দিকে
+      shamimWallPoster(1.8, 2.4, 73, -Math.PI / 2);    // সনো টাওয়ার ১ — পশ্চিম দেয়াল
+
+      /* ---------- নামের পোস্টার: শহরের দুই জায়গায় রাস্তার পাশের
+         দেয়ালে বড় করে — এক জায়গায় "মিজান ভাই", আরেক জায়গায়
+         "শামীম + সামিয়া" ---------- */
+      function nameWallPoster(lines, bg, fg, accent, x, y, z, ry) {
+        var m = new THREE.MeshStandardMaterial({ map: posterTexture(lines, bg, fg, accent), roughness: 0.88 });
+        var p = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.46), m);
+        p.position.set(x, y, z);
+        p.rotation.y = ry;
+        p.rotation.z = rand(-0.02, 0.02); // হাতে সাঁটানো, সামান্য বাঁকা
+        scene.add(p);
+      }
+      nameWallPoster(["মিজান ভাই"], "#fff3d6", "#7a1f1f", "#e63946", 103.8, 2.4, -3.5, -Math.PI / 2); // পরিমল টাওয়ার — পশ্চিম দেয়াল, রাস্তা x=৯৩-এর দিকে
+      nameWallPoster(["শামীম", "+ সামিয়া"], "#ffe9f3", "#7a1f3d", "#ff2e7e", 1.8, 2.4, 65.5, -Math.PI / 2); // সনো টাওয়ার ১ — পশ্চিম দেয়াল, রাস্তা x=-৩১-এর দিকে
+
       var foodCourtSpots = []; // filled by buildCity hooks, built later (needs the people factory)
+      var mallShoppers = []; // মলের ভেতরে ঘুরে বেড়ানো ক্রেতারা (buildCity আগেই চলে বলে এখানে ঘোষণা)
+      var mallHome = null; // মলের অবস্থান — ক্রেতারা পিপল-ফ্যাক্টরি তৈরি হওয়ার পরে বসে
+      var garages = []; // গ্যারেজগুলোর অবস্থা (শাটার/মেরামত) — buildGarage ভরে
       (function buildCity() {
         GRID.forEach(function (i) {
           GRID.forEach(function (j) {
@@ -999,6 +1213,9 @@
             spots.forEach(function (s) {
               if (i === -2 && j === -2 && s[0] === 11 && s[1] === 11) { buildAkashTower(cx + s[0], cz + s[1]); return; }
               if (i === -1 && j === 1 && s[0] === 11 && s[1] === -11) { buildMall(cx + s[0], cz + s[1]); return; }
+              if (i === 0 && j === -1 && s[0] === 11 && s[1] === 11) { buildGarage(cx + s[0], cz + s[1], Math.PI); return; }
+              if (i === 1 && j === 1 && s[0] === -11 && s[1] === -11) { buildGarage(cx + s[0], cz + s[1], Math.PI / 2); return; }
+              if (i === -1 && j === -1 && s[0] === -11 && s[1] === 11) { buildGarage(cx + s[0], cz + s[1], Math.PI); return; }
               if (i === 1 && j === 0 && s[0] === 11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "কুষ্টিয়া জেনারেল হসপিটাল", sub: "KUSHTIA GENERAL HOSPITAL", col: "#eef4f6", bg: "#f4f6f8", fg: "#123a6b", accent: "#d7263d", cross: true, w: 26, d: 20, h: 22 }); return; }
               if (i === 0 && j === 1 && s[0] === 11 && s[1] === 11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "সনো টাওয়ার ১", sub: "SONO TOWER 1", col: "#a8c3cf", bg: "#0d2b45", fg: "#ffd23f", accent: "#3861ff", w: 18, d: 18, h: 44 }); return; }
               if (i === 0 && j === 1 && s[0] === -11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "সনো টাওয়ার ২", sub: "SONO TOWER 2", col: "#cbb8dd", bg: "#2b1d4d", fg: "#ffd23f", accent: "#9b5de5", w: 18, d: 18, h: 38 }); return; }
@@ -1104,6 +1321,121 @@
             grp.add(man);
           }
         }
+        /* ----- মলের ভেতরের আসল দোকানপাট: জুয়েলারি কাউন্টার, ফার্নিচার
+           ডিসপ্লে (সোফা-টেবিল-চেয়ার, খাট) — কাচের ভেতর দিয়ে দেখা যায় ----- */
+        function mallBox(w, h, d, col, x2, y2, z2, rough) {
+          var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d),
+            new THREE.MeshStandardMaterial({ color: col, roughness: rough == null ? 0.8 : rough }));
+          m.position.set(x2, y2, z2); m.castShadow = true; grp.add(m);
+          return m;
+        }
+        function makeSofa(col) {
+          var s = new THREE.Group();
+          function sb(w, h, d, x2, y2, z2, c2) {
+            var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d),
+              new THREE.MeshStandardMaterial({ color: c2 == null ? col : c2, roughness: 0.95 }));
+            m.position.set(x2, y2, z2); m.castShadow = true; s.add(m);
+          }
+          sb(2.7, 0.5, 1.15, 0, 0.32, 0);            // বসার গদি
+          sb(2.7, 0.85, 0.28, 0, 0.72, -0.48);       // পিঠের ঠেস
+          sb(0.3, 0.35, 1.15, -1.22, 0.62, 0);       // হাতল
+          sb(0.3, 0.35, 1.15, 1.22, 0.62, 0);
+          sb(0.85, 0.14, 0.9, -0.68, 0.62, 0.04, 0xf4f1de); // কুশন
+          sb(0.85, 0.14, 0.9, 0.68, 0.62, 0.04, 0xffc53d);
+          return s;
+        }
+        function makeTableSet() {
+          var t2 = new THREE.Group();
+          var wood = new THREE.MeshStandardMaterial({ color: 0x8a6844, roughness: 0.7 });
+          var top = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.09, 1.15), wood);
+          top.position.y = 0.74; top.castShadow = true; t2.add(top);
+          [[-0.85, -0.45], [0.85, -0.45], [-0.85, 0.45], [0.85, 0.45]].forEach(function (lp) {
+            var leg = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.74, 0.09), wood);
+            leg.position.set(lp[0], 0.37, lp[1]); t2.add(leg);
+          });
+          [[-0.7, 0.95, Math.PI], [0.7, 0.95, Math.PI], [-0.7, -0.95, 0], [0.7, -0.95, 0]].forEach(function (cp) {
+            var ch = new THREE.Group();
+            var seat = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.07, 0.5),
+              new THREE.MeshStandardMaterial({ color: 0x5b2333, roughness: 0.9 }));
+            seat.position.y = 0.46; seat.castShadow = true; ch.add(seat);
+            var back = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.55, 0.07),
+              new THREE.MeshStandardMaterial({ color: 0x5b2333, roughness: 0.9 }));
+            back.position.set(0, 0.76, -0.22); ch.add(back);
+            [[-0.2, -0.18], [0.2, -0.18], [-0.2, 0.18], [0.2, 0.18]].forEach(function (lp2) {
+              var cl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.46, 0.06), wood);
+              cl.position.set(lp2[0], 0.23, lp2[1]); ch.add(cl);
+            });
+            ch.position.set(cp[0], 0, cp[1]); ch.rotation.y = cp[2];
+            t2.add(ch);
+          });
+          return t2;
+        }
+        function makeBed() {
+          var bd = new THREE.Group();
+          var wood = new THREE.MeshStandardMaterial({ color: 0x6e4f30, roughness: 0.75 });
+          var frame = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.32, 2.7), wood);
+          frame.position.y = 0.22; frame.castShadow = true; bd.add(frame);
+          var head = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.95, 0.14), wood);
+          head.position.set(0, 0.6, -1.32); bd.add(head);
+          var mat2 = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.24, 2.55),
+            new THREE.MeshStandardMaterial({ color: 0xf6f1e7, roughness: 0.95 }));
+          mat2.position.y = 0.48; mat2.castShadow = true; bd.add(mat2);
+          var pil = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.14, 0.42),
+            new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }));
+          pil.position.set(-0.42, 0.66, -1.0); bd.add(pil);
+          var pil2 = pil.clone(); pil2.position.x = 0.42; bd.add(pil2);
+          var throwB = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.07, 1.1),
+            new THREE.MeshStandardMaterial({ color: 0xd7263d, roughness: 0.95 }));
+          throwB.position.set(0, 0.6, 0.55); bd.add(throwB);
+          return bd;
+        }
+        // জুয়েলারি কাউন্টার (নিচতলা): কাচের শোকেসে সোনার গয়না
+        (function jewelryCounter() {
+          var jg = new THREE.Group();
+          var counter = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.02, 1.15),
+            new THREE.MeshStandardMaterial({ color: 0x3d2b1f, roughness: 0.55 }));
+          counter.position.y = 0.51; counter.castShadow = true; jg.add(counter);
+          var velvet = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.06, 0.9),
+            new THREE.MeshStandardMaterial({ color: 0x5b1220, roughness: 1 }));
+          velvet.position.y = 1.05; jg.add(velvet);
+          var goldM = new THREE.MeshStandardMaterial({ color: 0xffc53d, metalness: 0.95, roughness: 0.18, emissive: 0x664d00, emissiveIntensity: 0.4 });
+          for (var gi = 0; gi < 5; gi++) { // সোনার চুড়ি-আংটির সারি
+            var ring = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.028, 8, 18), goldM);
+            ring.position.set(-1.3 + gi * 0.65, 1.16, -0.18); ring.rotation.x = 0.35;
+            jg.add(ring);
+          }
+          for (var gj = 0; gj < 3; gj++) { // সোনার নেকলেসের বাক্স
+            var nbox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.07, 0.42),
+              new THREE.MeshStandardMaterial({ color: 0x123a6b, roughness: 0.6 }));
+            nbox.position.set(-1.05 + gj * 1.05, 1.11, 0.28); jg.add(nbox);
+            var neck = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.02, 8, 20), goldM);
+            neck.position.set(-1.05 + gj * 1.05, 1.17, 0.28); neck.rotation.x = Math.PI / 2 - 0.25;
+            jg.add(neck);
+          }
+          var showcase = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.42, 1.05),
+            new THREE.MeshPhysicalMaterial({ color: 0xdff4ff, roughness: 0.05, transparent: true, opacity: 0.28 }));
+          showcase.position.y = 1.3; jg.add(showcase);
+          var signC = document.createElement("canvas"); signC.width = 512; signC.height = 112;
+          var sg = signC.getContext("2d");
+          sg.fillStyle = "#2b1a08"; sg.fillRect(0, 0, 512, 112);
+          sg.strokeStyle = "#ffc53d"; sg.lineWidth = 6; sg.strokeRect(5, 5, 502, 102);
+          sg.fillStyle = "#ffc53d"; sg.textAlign = "center"; sg.textBaseline = "middle";
+          sg.font = "800 56px 'Hind Siliguri', sans-serif";
+          sg.fillText("স্বর্ণ জুয়েলারি", 256, 58);
+          var signTex = new THREE.CanvasTexture(signC); signTex.colorSpace = THREE.SRGBColorSpace;
+          var sign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.74),
+            new THREE.MeshStandardMaterial({ map: signTex, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: 0.45, roughness: 0.5 }));
+          sign.position.set(0, 2.35, 0.62); jg.add(sign);
+          jg.position.set(-7.2, 0.51, -5.6); jg.rotation.y = 0.5;
+          grp.add(jg);
+        })();
+        // ফার্নিচার ডিসপ্লে: নিচতলায় সোফা + ডাইনিং সেট, দোতলায় খাট + সোফা
+        var sofa1 = makeSofa(0x2a9d8f); sofa1.position.set(7.0, 0.51, 4.6); sofa1.rotation.y = -0.7; grp.add(sofa1);
+        var table1 = makeTableSet(); table1.position.set(6.6, 0.51, -3.4); table1.rotation.y = 0.4; grp.add(table1);
+        var bed1 = makeBed(); bed1.position.set(-6.8, 5.61, 4.8); bed1.rotation.y = 2.6; grp.add(bed1);
+        var sofa2 = makeSofa(0xd7263d); sofa2.position.set(7.2, 5.61, -4.6); sofa2.rotation.y = 2.9; grp.add(sofa2);
+        mallBox(3.4, 0.9, 0.5, 0x6e4f30, -7.0, 6.06, -5.2, 0.75); // দোতলায় ওয়ারডরোব
+        mallBox(0.5, 0.75, 0.5, 0xffc53d, -5.4, 5.99, -5.2, 0.8);  // পাশে বাতির স্ট্যান্ডের বাক্স
         // the glass skin itself — everything inside shows through it
         var glass = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), glassM);
         glass.position.y = 0.3 + H / 2;
@@ -1140,6 +1472,151 @@
         grp.position.set(x, 0, z);
         scene.add(grp);
         addCollider(x, z, W, D);
+        mallHome = { x: x, z: z }; // ক্রেতারা পরে বসে (makeMallShoppers)
+      }
+
+      /* ---------- গ্যারেজ: গাড়ি ভেতরে ঢোকালে শাটার নেমে আসে, কয়েক
+         সেকেন্ডে মেরামত হয়ে গাড়ি একদম নতুন — খরচ মাত্র ৳১০০ ---------- */
+      function garageSignTexture() {
+        var c = document.createElement("canvas"); c.width = 1024; c.height = 224;
+        var g = c.getContext("2d");
+        g.fillStyle = "#0d2b45"; g.fillRect(0, 0, 1024, 224);
+        g.strokeStyle = "#ffc53d"; g.lineWidth = 10; g.strokeRect(10, 10, 1004, 204);
+        g.fillStyle = "#ffc53d"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.font = "800 104px 'Hind Siliguri', sans-serif";
+        g.fillText("গ্যারেজ", 512, 84);
+        g.fillStyle = "#ffffff"; g.font = "700 52px 'Hind Siliguri', sans-serif";
+        g.fillText("গাড়ি মেরামত — মাত্র ৳১০০", 512, 172);
+        var t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = 4;
+        return t;
+      }
+      function buildGarage(x, z, ry) {
+        var grp = new THREE.Group();
+        var wallM = new THREE.MeshStandardMaterial({ color: 0x3f5a64, roughness: 0.8 });
+        var trimM = new THREE.MeshStandardMaterial({ color: 0xff8c42, roughness: 0.6 });
+        var floor = new THREE.Mesh(new THREE.BoxGeometry(11, 0.34, 9),
+          new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.95 }));
+        floor.position.y = 0.17; floor.receiveShadow = true; grp.add(floor);
+        var back = new THREE.Mesh(new THREE.BoxGeometry(11, 4.4, 0.4), wallM);
+        back.position.set(0, 2.54, 4.3); back.castShadow = true; grp.add(back);
+        [-5.3, 5.3].forEach(function (sx) {
+          var side = new THREE.Mesh(new THREE.BoxGeometry(0.4, 4.4, 9), wallM);
+          side.position.set(sx, 2.54, 0); side.castShadow = true; grp.add(side);
+          var trim = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.35, 9), trimM);
+          trim.position.set(sx, 4.55, 0); grp.add(trim);
+        });
+        var roofG = new THREE.Mesh(new THREE.BoxGeometry(11.8, 0.35, 9.8),
+          new THREE.MeshStandardMaterial({ color: 0x2c3e46, roughness: 0.7 }));
+        roofG.position.y = 4.9; roofG.castShadow = true; grp.add(roofG);
+        var beam = new THREE.Mesh(new THREE.BoxGeometry(11, 1.05, 0.4), wallM);
+        beam.position.set(0, 4.2, -4.3); grp.add(beam);
+        // রোলার শাটার: স্ল্যাট-আঁকা প্যানেল, খোলা থাকলে ওপরে গুটিয়ে থাকে
+        var shC = document.createElement("canvas"); shC.width = 256; shC.height = 256;
+        var sctx = shC.getContext("2d");
+        sctx.fillStyle = "#b9c2cc"; sctx.fillRect(0, 0, 256, 256);
+        sctx.fillStyle = "#8f99a4";
+        for (var sy = 0; sy < 256; sy += 32) sctx.fillRect(0, sy, 256, 5);
+        var shTex = new THREE.CanvasTexture(shC); shTex.colorSpace = THREE.SRGBColorSpace;
+        var shutter = new THREE.Mesh(new THREE.BoxGeometry(8.4, 3.6, 0.16),
+          new THREE.MeshStandardMaterial({ map: shTex, roughness: 0.45, metalness: 0.6 }));
+        shutter.position.set(0, 4.6, -4.3); shutter.castShadow = true; grp.add(shutter);
+        var sign = new THREE.Mesh(new THREE.PlaneGeometry(8.8, 1.92),
+          new THREE.MeshStandardMaterial({ map: garageSignTexture(), emissive: 0xffffff, emissiveMap: garageSignTexture(), emissiveIntensity: 0.4, roughness: 0.5 }));
+        sign.position.set(0, 5.95, -4.35); sign.rotation.y = Math.PI; grp.add(sign);
+        var signBack = new THREE.Mesh(new THREE.BoxGeometry(9.2, 2.1, 0.25),
+          new THREE.MeshStandardMaterial({ color: 0x0d2b45, roughness: 0.7 }));
+        signBack.position.set(0, 5.95, -4.2); grp.add(signBack);
+        // ভেতরের সরঞ্জাম: টায়ারের স্তূপ, তেলের ড্রাম, লাল টুল-ক্যাবিনেট
+        var tireM = new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.9 });
+        [[-4.4, 3.4], [-4.4, 3.4], [4.5, 3.2]].forEach(function (tp, ti) {
+          var tire = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.14, 8, 18), tireM);
+          tire.rotation.x = Math.PI / 2;
+          tire.position.set(tp[0], 0.48 + (ti === 1 ? 0.3 : 0), tp[1]); tire.castShadow = true;
+          grp.add(tire);
+        });
+        [[3.9, -3.6, 0x3861ff], [4.55, -3.5, 0xd7263d]].forEach(function (dp) {
+          var drum = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.95, 12),
+            new THREE.MeshStandardMaterial({ color: dp[2], roughness: 0.5, metalness: 0.4 }));
+          drum.position.set(dp[0], 0.82, dp[1]); drum.castShadow = true; grp.add(drum);
+        });
+        var cab2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.5, 0.5),
+          new THREE.MeshStandardMaterial({ color: 0xc1121f, roughness: 0.45, metalness: 0.3 }));
+        cab2.position.set(-4.6, 1.09, -3.4); cab2.castShadow = true; grp.add(cab2);
+        // ঢোকার মুখে ছোট র‍্যাম্প — রাস্তা থেকে মেঝেতে মসৃণ ওঠা
+        var ramp = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.12, 3.4),
+          new THREE.MeshStandardMaterial({ color: 0x878e96, roughness: 0.95 }));
+        ramp.position.set(0, 0.1, -6.1); ramp.rotation.x = 0.09; grp.add(ramp);
+        grp.position.set(x, 0, z);
+        grp.rotation.y = ry;
+        scene.add(grp);
+        // দেয়ালের কলাইডার (সামনের দিক খোলা — গাড়ি ঢুকবে)
+        var cs = Math.cos(ry), sn = Math.sin(ry);
+        function colAt(lx, lz, w, d) {
+          var wx = x + lx * cs + lz * sn, wz = z - lx * sn + lz * cs;
+          var swap = Math.abs(sn) > 0.5;
+          addCollider(wx, wz, swap ? d : w, swap ? w : d);
+        }
+        colAt(0, 4.3, 11, 0.5);
+        colAt(-5.3, 0, 0.5, 9);
+        colAt(5.3, 0, 0.5, 9);
+        garages.push({ x: x, z: z, ry: ry, shutter: shutter, state: "idle", t: 0, car: null, warnCd: 0 });
+      }
+      function finishRepair(gr) {
+        var o = gr.car;
+        if (o) {
+          o.damage = 0; o.smoking = false; o.burning = false; o.burnt = false;
+          o.wrecked = false; o.flipped = false; o.tipped = false;
+          detachEffect(o, "smoke"); detachEffect(o, "fire");
+          o.mesh.rotation.x = 0; o.mesh.rotation.z = 0;
+          applyDamageLook(o);
+          if (o === driving) refreshHUD();
+        }
+        showToast("মেরামত শেষ! গাড়ি একদম নতুন হয়ে গেছে!");
+      }
+      function updateGarages(dt) {
+        var garageLiftY = 0;
+        garages.forEach(function (gr) {
+          gr.warnCd = Math.max(0, gr.warnCd - dt);
+          var targetY = (gr.state === "closing" || gr.state === "wait") ? 2.14 : 4.6;
+          var sy = gr.shutter.position.y;
+          gr.shutter.position.y = sy + clamp(targetY - sy, -3.4 * dt, 3.4 * dt);
+          if (gr.state === "closing" && gr.shutter.position.y <= 2.2) { gr.state = "wait"; gr.t = 2.4; }
+          else if (gr.state === "wait") {
+            if (gr.car) gr.car.speed *= Math.pow(0.001, dt); // মেরামতের সময় গাড়ি থেমে থাকে
+            gr.t -= dt;
+            if (gr.t <= 0) { finishRepair(gr); gr.state = "opening"; }
+          }
+          else if (gr.state === "opening" && gr.shutter.position.y >= 4.55) { gr.state = "idle"; gr.car = null; }
+          if (!driving) return;
+          // গাড়ির অবস্থান গ্যারেজের লোকাল হিসাবে
+          var dx = driving.mesh.position.x - gr.x, dz = driving.mesh.position.z - gr.z;
+          var cs = Math.cos(gr.ry), sn = Math.sin(gr.ry);
+          var lx = dx * cs - dz * sn, lz = dx * sn + dz * cs;
+          // মেঝে/র‍্যাম্পের ওপরে থাকলে গাড়ি মেঝের উচ্চতায় ওঠে
+          if (Math.abs(lx) < 5.2 && lz > -8.2 && lz < 4.4) garageLiftY = 0.3;
+          if (gr.state !== "idle") return;
+          var inside = Math.abs(lx) < 4.4 && lz > -4.4 && lz < 4.2;
+          if (!inside) return;
+          var needs = driving.damage > 0 || driving.burning || driving.smoking || driving.flipped || driving.tipped;
+          if (!needs) {
+            if (gr.warnCd <= 0) { showToast("গাড়ি একদম ঠিক আছে — মেরামত লাগবে না!"); gr.warnCd = 5; }
+            return;
+          }
+          if (money >= 100) {
+            money -= 100;
+            refreshHUD();
+            gr.state = "closing"; gr.car = driving;
+            showToast("গ্যারেজে মেরামত চলছে... (৳১০০ কাটা হলো)");
+          } else if (gr.warnCd <= 0) {
+            showToast("মেরামতের জন্য ৳১০০ লাগবে — তোমার কাছে টাকা কম!");
+            gr.warnCd = 4;
+          }
+        });
+        if (driving) {
+          driving.mesh.position.y += (garageLiftY - driving.mesh.position.y) * Math.min(1, dt * 5);
+        }
       }
 
       /* ---------- আকাশ টাওয়ার: শহরের সবচেয়ে উঁচু টাওয়ার, ছাদে বড় নামের বোর্ড ---------- */
@@ -1372,6 +1849,20 @@
             lampPos.push([s + rand(-2, 2), p - 9.4]); lampPos.push([s + 20, p + 9.4]);
           }
         });
+        // ল্যাম্পপোস্ট শুধু রাস্তার পাশে/ফুটপাতে থাকবে — কোনো ল্যাম্প
+        // যেন কোনো রাস্তার ওপরে (সোজা রাস্তা, গোল রিং রোড বা বাঁকা
+        // রাস্তা — যেটাই হোক) না পড়ে; মোড়ের কাছে অন্য রাস্তার ওপরে
+        // পড়ে যাওয়া ল্যাম্পগুলো বাদ
+        lampPos = lampPos.filter(function (p) {
+          for (var li = 0; li < roadLines.length; li++) {
+            if (Math.abs(p[0] - roadLines[li]) < 8) return false; // খাড়া রাস্তার ওপরে
+            if (Math.abs(p[1] - roadLines[li]) < 8) return false; // শোয়া রাস্তার ওপরে
+          }
+          var rr = Math.hypot(p[0], p[1]);
+          if (Math.abs(rr - 166) < 9) return false; // গোল রিং রোডের ওপরে
+          if (distToCurve(p[0], p[1]) < 9) return false; // বাঁকা রাস্তার ওপরে
+          return true;
+        });
         var poles = new THREE.InstancedMesh(poleGeo, poleMat, lampPos.length);
         var bulbs = new THREE.InstancedMesh(bulbGeo, bulbMat, lampPos.length);
         lampPos.forEach(function (p, idx) {
@@ -1577,8 +2068,11 @@
         g.userData.parts = {
           legL: legL.hip, legR: legR.hip, shinL: legL.knee, shinR: legR.knee,
           armL: armL.sh, armR: armR.sh, foreL: armL.el, foreR: armR.el,
-          head: head
+          head: head, chest: chest
         };
+        // পোশাকের দোকান প্লেয়ারের এই ম্যাটেরিয়ালগুলোর রঙ/ডিজাইন বদলে
+        // পরা পোশাক দেখায় — তাই রেফারেন্সগুলো রেখে দেওয়া হলো
+        g.userData.mats = { shirt: shirtM, pants: pantsM, shoe: shoeM, skin: skinM, hair: hairM };
         return g;
       }
       function animatePerson(g, phase, amount) {
@@ -1633,6 +2127,7 @@
       function makeWoman(shirt, skirtCol, skin, opts) {
         var g = makePerson(shirt, skirtCol, skin, { female: true, facial: 0, hairStyle: 1 });
         var hairM = new THREE.MeshStandardMaterial({ color: 0x20130c, roughness: 0.95 });
+        if (g.userData.mats) g.userData.mats.hairLong = hairM; // লম্বা চুলের আলাদা ম্যাটেরিয়াল — প্লেয়ারের বাস্তব ছোঁয়ার জন্য
         var goldM = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.28, metalness: 0.85 });
         var head = g.userData.parts.head;
         // long hair falling down the back in soft layers, plus a bun
@@ -1697,12 +2192,107 @@
       // যায়: ছেলে নিলে ছেলে ক্যারেক্টার, মেয়ে নিলে মেয়ে ক্যারেক্টার
       // নিয়েই পুরো খেলাটা চলে — হাঁটা, দৌড়, গাড়ি-বাইক চালানো,
       // গুলি, সবকিছুতেই একই বেছে-নেওয়া ক্যারেক্টার থাকে
+      /* ---------- প্লেয়ারের চরিত্রের বাড়তি বাস্তব ছোঁয়া ----------
+         শুধু প্লেয়ারের গায়ে (রাস্তার লোকজনের গায়ে নয়, যাতে খেলা
+         হালকা থাকে): শার্ট-প্যান্টে কাপড়ের বুননের টেক্সচার, ত্বকে
+         হালকা প্রাণবন্ত ভাব, চুলে আঁশের টেক্সচার, জুতায় আলাদা সোল
+         আর ফিতা, বাম হাতে ঘড়ি — আর গায়ের কাপড়ের ম্যাটেরিয়ালগুলো
+         কম প্লাস্টিক-ভাবের, যাতে আলো পড়লে সত্যিকারের কাপড়-ত্বকের
+         মতো লাগে। দোকান থেকে পোশাক বদলালেও বুননের ছোঁয়া থেকে যায়,
+         কারণ দোকান শুধু রঙ/ছাপ বদলায়, বাম্প-টেক্সচার বদলায় না। */
+      var playerTexCache = {};
+      function playerBumpTexture(kind) {
+        if (playerTexCache[kind]) return playerTexCache[kind];
+        var c = document.createElement("canvas"); c.width = c.height = 128;
+        var g2 = c.getContext("2d");
+        g2.fillStyle = "#808080"; g2.fillRect(0, 0, 128, 128);
+        var i2, a2;
+        if (kind === "skin") {
+          for (i2 = 0; i2 < 1000; i2++) {
+            g2.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)";
+            g2.fillRect(Math.random() * 128, Math.random() * 128, 2, 2);
+          }
+        } else if (kind === "hair") {
+          for (a2 = 0; a2 < 128; a2 += 3) {
+            g2.fillStyle = (a2 / 3) % 2 ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.17)";
+            g2.fillRect(a2, 0, 1.6, 128);
+          }
+        } else { // weave — কাপড়ের বুনন
+          for (a2 = 0; a2 < 128; a2 += 3) {
+            g2.fillStyle = "rgba(255,255,255,0.10)";
+            g2.fillRect(a2, 0, 1, 128); g2.fillRect(0, a2, 128, 1);
+            g2.fillStyle = "rgba(0,0,0,0.10)";
+            g2.fillRect(a2 + 1.5, 0, 1, 128); g2.fillRect(0, a2 + 1.5, 128, 1);
+          }
+        }
+        var t = new THREE.CanvasTexture(c);
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        playerTexCache[kind] = t;
+        return t;
+      }
+      function enhancePlayerRealism(p) {
+        var mats = p.userData.mats;
+        if (mats) {
+          var weave = playerBumpTexture("weave"); weave.repeat.set(3, 3);
+          mats.shirt.bumpMap = weave; mats.shirt.bumpScale = 0.02; mats.shirt.roughness = 0.88;
+          mats.pants.bumpMap = weave; mats.pants.bumpScale = 0.025; mats.pants.roughness = 0.92;
+          if (mats.skin) {
+            var sk = playerBumpTexture("skin"); sk.repeat.set(2, 2);
+            mats.skin.bumpMap = sk; mats.skin.bumpScale = 0.008; mats.skin.roughness = 0.42;
+          }
+          var hr = playerBumpTexture("hair"); hr.repeat.set(2, 1);
+          if (mats.hair) { mats.hair.bumpMap = hr; mats.hair.bumpScale = 0.015; mats.hair.roughness = 0.72; }
+          if (mats.hairLong) { mats.hairLong.bumpMap = hr; mats.hairLong.bumpScale = 0.015; mats.hairLong.roughness = 0.78; }
+          if (mats.shoe) mats.shoe.roughness = 0.38; // জুতায় হালকা চামড়ার ঝলক
+        }
+        if (p.userData.capMat) {
+          p.userData.capMat.bumpMap = playerBumpTexture("weave");
+          p.userData.capMat.bumpScale = 0.02; p.userData.capMat.roughness = 0.85;
+        }
+        // জুতা: নিচে আলাদা রাবারের সোল আর ওপরে তিন সারি ফিতা —
+        // পায়ের দিকে তাকালেই আসল জুতার মতো লাগে
+        var soleM = new THREE.MeshStandardMaterial({ color: 0xe9e4d8, roughness: 0.9 });
+        var laceM = new THREE.MeshStandardMaterial({ color: 0xf4f1de, roughness: 0.85 });
+        p.traverse(function (o) {
+          if (!o.isMesh || o.geometry !== personGeo.shoe) return;
+          var sole = new THREE.Mesh(new THREE.BoxGeometry(0.148, 0.03, 0.335), soleM);
+          sole.position.set(0, -0.055, 0.006);
+          o.add(sole);
+          for (var li = 0; li < 3; li++) {
+            var lace = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.014, 0.024), laceM);
+            lace.position.set(0, 0.048, 0.015 + li * 0.05);
+            lace.rotation.x = -0.25;
+            o.add(lace);
+          }
+        });
+        // বাম হাতে ঘড়ি: কালো বেল্ট, ধাতব কেস আর গাঢ় কাচের ডায়াল
+        // (শরীর বানানোর সময় কব্জিতে এমনিতেই ঘড়ি এসে থাকলে সেটার
+        // পাশেই ডায়াল বসে — দুটো ঘড়ি এক জায়গায় বসে না)
+        var foreL = p.userData.parts.foreL;
+        if (foreL) {
+          var hasBand = false;
+          foreL.children.forEach(function (ch) { if (ch.geometry === personGeo.watch) hasBand = true; });
+          if (!hasBand) {
+            var band = new THREE.Mesh(personGeo.watch,
+              new THREE.MeshStandardMaterial({ color: 0x23232a, roughness: 0.6 }));
+            band.position.set(0, -0.255, 0); band.rotation.x = 0.15;
+            foreL.add(band);
+          }
+          var dial = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.02, 12),
+            new THREE.MeshStandardMaterial({ color: 0x10161f, roughness: 0.15, metalness: 0.6 }));
+          dial.rotation.x = Math.PI / 2;
+          dial.position.set(0, -0.255, 0.072);
+          foreL.add(dial);
+        }
+      }
       var playerGender = "boy";
       function createPlayerMesh(gender) {
         if (gender === "girl") {
           // মেয়ে ক্যারেক্টার: লম্বা চুল, ওড়না আর শাড়ি-ধাঁচের পোশাক —
           // রাস্তার মেয়ে পথচারীদের মতোই পূর্ণাঙ্গ নড়াচড়া করা শরীর
-          return makeWoman(0xef476f, 0x7b2ff7, 0xc98a5e);
+          var wp2 = makeWoman(0xef476f, 0x7b2ff7, 0xc98a5e);
+          enhancePlayerRealism(wp2);
+          return wp2;
         }
         var p = makePerson(0xe8437e, 0x27356e, 0xc98a5e);
         var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.178, 0.095, 14),
@@ -1711,6 +2301,9 @@
         var brim = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.03, 0.19),
           cap.material);
         brim.position.set(0, 1.92, 0.21); p.add(brim);
+        p.userData.capParts = [cap, brim];
+        p.userData.capMat = cap.material;
+        enhancePlayerRealism(p);
         return p;
       }
       var player = createPlayerMesh("boy");
@@ -1732,6 +2325,9 @@
       gun.rotation.x = Math.PI / 2; // barrel runs along the forearm: down at rest, forward when aimed
       player.userData.parts.foreR.add(gun);
       var playerState = { heading: Math.PI, walkPhase: 0, speedNow: 0 };
+      // পড়ে যাওয়ার বেগ আর দৌড়ের সময় সামনে ঝুঁকে থাকার পরিমাণ —
+      // মাটির উচ্চতা হঠাৎ বদলালে টেলিপোর্ট না করে মসৃণভাবে নামতে হয়
+      var playerVY = 0, playerLean = 0;
       // বেছে নেওয়া ক্যারেক্টারে প্লেয়ারের মডেল বদলে দেওয়া: পুরোনো
       // মডেল সরিয়ে নতুনটা ঠিক একই জায়গায় বসে, পিস্তলটা নতুন
       // ক্যারেক্টারের হাতে চলে যায় — বাকি সব গেম-লজিক একই `player`
@@ -1747,6 +2343,8 @@
         scene.add(np);
         player = np;
         player.userData.parts.foreR.add(gun);
+        // নতুন ক্যারেক্টারের গায়েও কেনা/পরা পোশাকটাই থাকবে
+        if (typeof applyOutfit === "function") applyOutfit();
       }
 
       /* ---------- Cars ---------- */
@@ -2173,8 +2771,8 @@
       }
 
       /* ---------- লালনশাহ পরিবহন বাস: বড় আন্তঃজেলা বাস, গায়ে অপারেটরের
-         নাম আর রুটের তালিকা, সামনে গন্তব্যের বোর্ড, ছাদে হেলপারের ডাকের
-         বক্তৃতা-বুদবুদ — প্রতিটা বাসের রুট আলাদা, ডাকও আলাদা ---------- */
+         নাম আর রুটের তালিকা, সামনে গন্তব্যের বোর্ড — হেলপারের ডাক শুধু
+         শব্দে শোনা যায়, কোনো লেখা নয়; প্রতিটা বাসের রুট আলাদা, ডাকও আলাদা ---------- */
       var BUS_ROUTES = [
         { key: "busbheramara", dest: "ভেড়ামারা", call: "এই ভেড়ামারা! ভেড়ামারা!" },
         { key: "buskumarkhali", dest: "কুমারখালি", call: "এই কুমারখালি! কুমারখালি!" },
@@ -2237,29 +2835,9 @@
           new THREE.MeshStandardMaterial({ map: dtex, roughness: 0.5 }));
         board.position.set(0, 2.92, -4.85); board.rotation.y = Math.PI;
         g.add(board);
-        // the helper's call in a speech bubble over the roof (institution
-        // buses carry no shouting helper, so they get no bubble)
-        if (route.call) {
-        var bc = document.createElement("canvas"); bc.width = 512; bc.height = 144;
-        var bg2 = bc.getContext("2d");
-        bg2.fillStyle = "rgba(255,251,238,0.96)";
-        bg2.beginPath();
-        var r = 26, bx = 6, by = 6, bw = 500, bh = 104;
-        bg2.moveTo(bx + r, by);
-        bg2.arcTo(bx + bw, by, bx + bw, by + bh, r); bg2.arcTo(bx + bw, by + bh, bx, by + bh, r);
-        bg2.arcTo(bx, by + bh, bx, by, r); bg2.arcTo(bx, by, bx + bw, by, r);
-        bg2.closePath(); bg2.fill();
-        bg2.beginPath(); bg2.moveTo(226, 106); bg2.lineTo(286, 106); bg2.lineTo(256, 140); bg2.closePath(); bg2.fill();
-        bg2.fillStyle = "#7a1f1f"; bg2.textAlign = "center"; bg2.textBaseline = "middle";
-        bg2.font = "800 " + (route.call.length > 22 ? 34 : 42) + "px 'Hind Siliguri', sans-serif";
-        bg2.fillText(route.call, 256, 58);
-        var btex = new THREE.CanvasTexture(bc);
-        btex.colorSpace = THREE.SRGBColorSpace;
-        var spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: btex, transparent: true, depthWrite: false }));
-        spr.scale.set(4.8, 1.35, 1);
-        spr.position.y = 4.45;
-        g.add(spr);
-        }
+        // NO speech bubble anywhere on the bus: the helper's call is
+        // sound only (see busSay) — no spoken line is ever drawn as
+        // text, neither on screen nor in the 3D world
         var wheelGeo = new THREE.CylinderGeometry(0.52, 0.52, 0.3, 16);
         var wheelMat = new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.9 });
         var hubMat = new THREE.MeshStandardMaterial({ color: 0xb9c2cc, roughness: 0.3, metalness: 0.8 });
@@ -2769,7 +3347,7 @@
           else if (p.u < 0.005) { p.u = 0.005; p.dir = 1; }
           p.phase += dt * 5.2;
           var pose = curvePose(cd, p.u, p.off, p.dir);
-          p.mesh.position.set(pose.x, groundY(pose.x, pose.z) + Math.abs(Math.sin(p.phase)) * 0.05, pose.z);
+          p.mesh.position.set(pose.x, groundY(pose.x, pose.z, p.mesh.position.y) + Math.abs(Math.sin(p.phase)) * 0.05, pose.z);
           p.mesh.rotation.y = Math.atan2(pose.tx, pose.tz);
           animatePerson(p.mesh, p.phase, 0.38);
         });
@@ -2781,7 +3359,11 @@
         var spots = [
           { x: 20, z: 31 - 5.6, ry: Math.PI / 2 }, { x: -48, z: -31 + 5.6, ry: -Math.PI / 2 },
           { x: 31 - 5.6, z: -70, ry: 0 }, { x: -31 + 5.6, z: 88, ry: Math.PI },
-          { x: 74, z: 93 - 5.6, ry: Math.PI / 2 }, { x: -93 + 5.6, z: -40, ry: 0 }
+          { x: 74, z: 93 - 5.6, ry: Math.PI / 2 }, { x: -93 + 5.6, z: -40, ry: 0 },
+          // আরও রাস্তার পাশে থামানো গাড়ি — শহরটা যেন জীবন্ত লাগে
+          { x: -20, z: -31 + 5.6, ry: -Math.PI / 2 }, { x: 31 + 5.6, z: 55, ry: Math.PI },
+          { x: 93 - 5.6, z: 20, ry: 0 }, { x: -55, z: 93 + 5.6, ry: Math.PI / 2 },
+          { x: 60, z: -93 + 5.6, ry: Math.PI / 2 }, { x: -31 - 5.6, z: -88, ry: Math.PI }
         ];
         spots.forEach(function (s, i) {
           var car = makeCar(carColors[i % carColors.length]);
@@ -2801,7 +3383,11 @@
         // parked motorbikes the player can ride, same Enter key as cars
         var bikeSpots = [
           { x: 12, z: 31 - 5.2, ry: Math.PI / 2 }, { x: -31 + 5.2, z: 30, ry: 0 },
-          { x: 55, z: 93 - 5.2, ry: Math.PI / 2 }, { x: -70, z: -93 + 5.2, ry: -Math.PI / 2 }
+          { x: 55, z: 93 - 5.2, ry: Math.PI / 2 }, { x: -70, z: -93 + 5.2, ry: -Math.PI / 2 },
+          // আরও রাস্তার পাশে থামানো বাইক (আগের নিয়মেই চালানো যায়)
+          { x: 48, z: -31 + 5.2, ry: -Math.PI / 2 }, { x: -31 - 5.2, z: -55, ry: Math.PI },
+          { x: 80, z: 31 - 5.2, ry: Math.PI / 2 }, { x: -93 + 5.2, z: 70, ry: 0 },
+          { x: -60, z: -93 + 5.2, ry: -Math.PI / 2 }, { x: 93 - 5.2, z: -70, ry: 0 }
         ];
         bikeSpots.forEach(function (s, i) {
           var bike = makeBike([0xe63946, 0x3861ff, 0x2ec4b6, 0xffc53d][i % 4]);
@@ -2884,7 +3470,9 @@
           });
         });
         updateSignals(lightState(0));
-        // ট্রাফিক পুলিশ: মোড়ের মাঝখানে পডিয়ামে, সাদা শার্ট আর ক্যাপ
+        // ট্রাফিক পুলিশ: মোড়ের মাঝখানে পডিয়ামে, বাংলাদেশি পুলিশের
+        // গাঢ় সবুজ উর্দি — তার ওপরে হলুদ-সবুজ রিফ্লেক্টিভ ভেস্ট আর
+        // রুপালি রিফ্লেক্টিভ ফিতে, যাতে ট্রাফিক পুলিশ বলে চেনা যায়
         var podM = new THREE.MeshStandardMaterial({ color: 0xf4f1e8, roughness: 0.8 });
         var podBandM = new THREE.MeshStandardMaterial({ color: 0x1d6fb8, roughness: 0.6 });
         [[31, -31], [-31, 31], [93, 93], [-93, -93]].forEach(function (ip, idx) {
@@ -2894,12 +3482,18 @@
           var band = new THREE.Mesh(new THREE.CylinderGeometry(1.17, 1.17, 0.1, 20), podBandM);
           band.position.set(ip[0], 0.3, ip[1]);
           scene.add(band);
-          var cop = makePerson(0xf4f1de, 0x27356e, pick([0xc98a5e, 0x8a5a34, 0xe8b48c]));
+          var cop = makePerson(0x166534, 0x0c3b21, pick([0xc98a5e, 0x8a5a34, 0xe8b48c]));
+          var vest = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.54, 0.37),
+            new THREE.MeshStandardMaterial({ color: 0xd8ff3d, emissive: 0x86b81c, emissiveIntensity: 0.35, roughness: 0.6 }));
+          vest.position.y = 1.22; vest.castShadow = true; cop.add(vest);
+          var refl = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.08, 0.39),
+            new THREE.MeshStandardMaterial({ color: 0xe8edf2, metalness: 0.85, roughness: 0.25 }));
+          refl.position.y = 1.22; cop.add(refl);
           var capW = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.178, 0.095, 14),
-            new THREE.MeshStandardMaterial({ color: 0xf4f1de, roughness: 0.7 }));
+            new THREE.MeshStandardMaterial({ color: 0x14532d, roughness: 0.7 }));
           capW.position.y = 1.955; cop.add(capW);
           var brimW = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.03, 0.19),
-            new THREE.MeshStandardMaterial({ color: 0x27356e, roughness: 0.7 }));
+            new THREE.MeshStandardMaterial({ color: 0x0c3b21, roughness: 0.7 }));
           brimW.position.set(0, 1.92, 0.21); cop.add(brimW);
           cop.position.set(ip[0], 0.36, ip[1]);
           var cp = cop.userData.parts;
@@ -2908,11 +3502,11 @@
           trafficPolice.push({ mesh: cop, parts: cp, phase: idx * 1.7, police: true }); // পুলিশ অভেদ্য
           addCollider(ip[0], ip[1], 2.3, 2.3);
         });
-        // পুলিশ: নীল উর্দি পরে ফুটপাতে দাঁড়িয়ে পাহারায়
+        // পুলিশ: বাংলাদেশি পুলিশের গাঢ় সবুজ উর্দি পরে ফুটপাতে পাহারায়
         [[40.5, -21.5, -0.7], [44.5, 88, 2.4]].forEach(function (pp2) {
-          var cop2 = makePerson(0x2b4c9b, 0x232c46, pick([0xc98a5e, 0x8a5a34, 0xe8b48c]));
+          var cop2 = makePerson(0x14532d, 0x0c3b21, pick([0xc98a5e, 0x8a5a34, 0xe8b48c]));
           var capN = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.178, 0.095, 14),
-            new THREE.MeshStandardMaterial({ color: 0x1d2f57, roughness: 0.7 }));
+            new THREE.MeshStandardMaterial({ color: 0x14532d, roughness: 0.7 }));
           capN.position.y = 1.955; cop2.add(capN);
           var brimN = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.03, 0.19), capN.material);
           brimN.position.set(0, 1.92, 0.21); cop2.add(brimN);
@@ -2925,7 +3519,7 @@
 
       /* ---------- Street life: the slow everyday traffic of a Dhaka road —
          hawkers pushing ঠেলাগাড়ি and shouting their wares through a
-         megaphone (speech bubbles cycle their cries), men on bicycles,
+         megaphone (their cries are sound only — never shown as text), men on bicycles,
          and covered mishuk vans, all ambling along the road edges ---------- */
       var hawkers = []; // shootable hawker people {mesh, hp, down, downT, stunT, ...}
       var streetUnits = [];
@@ -2941,22 +3535,6 @@
         { goods: "tea", label: "গরম চা", lines: ["গরম চা! চা-বিস্কুট!", "এক কাপ চা খেয়ে যান!", "লাল চা, দুধ চা আছে!"] },
         { goods: "fruit", label: "মৌসুমি ফল", lines: ["মিষ্টি আম! লিচু! কাঁঠাল!", "পাকা আম নিয়ে যান!", "মিষ্টি লিচু, কাঁঠাল আছে!"] }
       ];
-      function drawBubble(h) {
-        var g = h.bubbleC.getContext("2d");
-        g.clearRect(0, 0, 512, 144);
-        g.fillStyle = "rgba(255,251,238,0.96)";
-        g.beginPath();
-        var r = 26, x = 6, y = 6, w = 500, hgt = 104;
-        g.moveTo(x + r, y);
-        g.arcTo(x + w, y, x + w, y + hgt, r); g.arcTo(x + w, y + hgt, x, y + hgt, r);
-        g.arcTo(x, y + hgt, x, y, r); g.arcTo(x, y, x + w, y, r);
-        g.closePath(); g.fill();
-        g.beginPath(); g.moveTo(226, 106); g.lineTo(286, 106); g.lineTo(256, 140); g.closePath(); g.fill();
-        g.fillStyle = "#4a2436"; g.textAlign = "center"; g.textBaseline = "middle";
-        g.font = "800 " + (h.line.length > 22 ? 33 : 42) + "px 'Hind Siliguri', sans-serif";
-        g.fillText(h.line, 256, 58);
-        h.bubbleTex.needsUpdate = true;
-      }
       function cartSignTexture(text, bg, fg) {
         var c = document.createElement("canvas"); c.width = 512; c.height = 128;
         var g2 = c.getContext("2d");
@@ -3148,15 +3726,9 @@
         scene.add(person);
         var cart = makeThelaCart(set.goods, set.label);
         scene.add(cart);
-        var bc = document.createElement("canvas"); bc.width = 512; bc.height = 144;
-        var btex = new THREE.CanvasTexture(bc);
-        btex.colorSpace = THREE.SRGBColorSpace;
-        var h = { mesh: person, cart: cart, hp: 100, down: false, downT: 0, stunT: 0, line: set.lines[0], lines: set.lines, goods: set.goods, phraseT: rand(2, 6), bubbleC: bc, bubbleTex: btex, unit: null };
-        var spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: btex, transparent: true, depthWrite: false }));
-        spr.scale.set(3.8, 1.07, 1);
-        spr.position.y = 2.85;
-        person.add(spr);
-        drawBubble(h);
+        // no speech bubble over the hawker's head — his cries are
+        // never shown as text anywhere (sound-only rule for all speech)
+        var h = { mesh: person, cart: cart, hp: 100, down: false, downT: 0, stunT: 0, goods: set.goods, phraseT: rand(2, 6), unit: null };
         if (withMic) { // a red megaphone gripped in his right hand
           var cone = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.38, 12),
             new THREE.MeshStandardMaterial({ color: 0xd7263d, roughness: 0.5 }));
@@ -3316,11 +3888,9 @@
             if (layDown(u.h, dt)) moving = false;
             else if (u.h.stunT > 0) { u.h.stunT -= dt; moving = false; }
             if (!u.h.dead) u.h.phraseT -= dt;
-            if (!u.h.dead && u.h.phraseT <= 0) { // a fresh cry through the megaphone —
-              // always about HIS OWN goods, so the cry matches the cart
+            if (!u.h.dead && u.h.phraseT <= 0) { // a fresh cry through
+              // the megaphone — heard as sound only, never shown as text
               u.h.phraseT = rand(4, 7);
-              u.h.line = pick(u.h.lines);
-              drawBubble(u.h);
             }
           }
           if (moving && u.kind !== "hawker" && blockedByPlayer(u)) moving = false; // সামনে প্লেয়ার/তার গাড়ি থাকলে ভ্যান-সাইকেলও থেমে যায়
@@ -3335,10 +3905,10 @@
           var px = u.horiz ? u.pos : u.fixed;
           var pz = u.horiz ? u.fixed : u.pos;
           if (u.kind === "hawker") {
-            u.h.mesh.position.set(px, groundY(px, pz) + (moving ? Math.abs(Math.sin(u.phase)) * 0.04 : 0), pz);
+            u.h.mesh.position.set(px, groundY(px, pz, u.h.mesh.position.y) + (moving ? Math.abs(Math.sin(u.phase)) * 0.04 : 0), pz);
             u.h.mesh.rotation.y = u.heading + Math.PI;
             var cxp = px + fx * 1.5, czp = pz + fz * 1.5;
-            u.h.cart.position.set(cxp, groundY(cxp, czp), czp);
+            u.h.cart.position.set(cxp, groundY(cxp, czp, u.h.cart.position.y), czp);
             u.h.cart.rotation.y = u.heading;
             if (moving) {
               animatePerson(u.h.mesh, u.phase, 0.42);
@@ -3505,7 +4075,9 @@
       }
       function damageCar(o, amount) {
         if (o.burnt || amount <= 0) return;
-        o.damage = Math.min(100, o.damage + amount);
+        // গাড়িগুলো এখন অনেক টেকসই: প্রতিটা ধাক্কায় আগের তুলনায়
+        // মাত্র ৪০% ক্ষতি হয়, তাই সহজে ধোঁয়া-আগুন-ব্লাস্ট হয় না
+        o.damage = Math.min(100, o.damage + amount * 0.4);
         applyDamageLook(o);
         var h = carHealth(o);
         if (h < 40 && !o.smoking) { o.smoking = true; attachEffect(o, "smoke"); }
@@ -3565,7 +4137,7 @@
             throwOffBike(driving);
           } else {
             showToast("দুর্ঘটনা! গাড়ির লাইফ কমে গেলো");
-            if (sev >= 26 && !driving.flipped && Math.random() < 0.6) {
+            if (sev >= 26 && !driving.flipped && Math.random() < 0.3) {
               driving.flipped = true; driving.wrecked = true;
               if (!driving.smoking) { driving.smoking = true; attachEffect(driving, "smoke"); }
               showToast("তোমার গাড়ি উল্টে গেছে!");
@@ -3736,65 +4308,18 @@
         scene.add(grp);
         addCollider(x, z, 4.6, 3.2);
       }
-      /* ----- election poster with Akash's photo ----- */
+      /* ----- Akash's photo, used by the overhead election gate
+         banners (his posters now hang across the roads, up high) ----- */
       var akashImg = new Image();
       var posterRedraws = [];
-      function votePosterTexture() {
-        var c = document.createElement("canvas"); c.width = 512; c.height = 704;
-        var tex = new THREE.CanvasTexture(c);
-        tex.colorSpace = THREE.SRGBColorSpace;
-        function draw() {
-          var g = c.getContext("2d");
-          g.fillStyle = "#fdf6e3"; g.fillRect(0, 0, 512, 704);
-          g.strokeStyle = "#e8437e"; g.lineWidth = 12; g.strokeRect(12, 12, 488, 680);
-          if (akashImg.complete && akashImg.naturalWidth > 0) {
-            var iw = akashImg.naturalWidth, ih = akashImg.naturalHeight;
-            var side = Math.min(iw, ih);
-            g.drawImage(akashImg, (iw - side) / 2, 0, side, side * 0.92, 56, 34, 400, 368);
-          } else {
-            g.fillStyle = "#e8ddc8"; g.fillRect(56, 34, 400, 368);
-          }
-          g.textAlign = "center"; g.textBaseline = "middle";
-          g.fillStyle = "#7a1f3d";
-          g.font = "800 60px 'Hind Siliguri', sans-serif";
-          g.fillText("আকাশ ভাইকে ভোট দিন", 256, 492);
-          g.fillStyle = "#e8437e";
-          g.font = "800 76px 'Hind Siliguri', sans-serif";
-          g.fillText("বদনা মার্কায়", 256, 596);
-          tex.needsUpdate = true;
-        }
-        draw();
-        posterRedraws.push(draw);
-        return tex;
-      }
       akashImg.onload = function () { posterRedraws.forEach(function (f) { f(); }); };
       akashImg.src = "assets/akash-poster.jpg";
-      function votePoster(x, z, ry) {
-        var grp = new THREE.Group();
-        var poleM = new THREE.MeshStandardMaterial({ color: 0x3a3f47, roughness: 0.6, metalness: 0.5 });
-        [-1.2, 1.2].forEach(function (px) {
-          var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 3.4, 8), poleM);
-          pole.position.set(px, 1.7, 0); pole.castShadow = true; grp.add(pole);
-        });
-        var board = new THREE.Mesh(new THREE.BoxGeometry(3.3, 4.5, 0.12),
-          new THREE.MeshStandardMaterial({ color: 0xfdf6e3, roughness: 0.7 }));
-        board.position.y = 3.9; board.castShadow = true; grp.add(board);
-        var faceMat = new THREE.MeshStandardMaterial({ map: votePosterTexture(), roughness: 0.7 });
-        var face = new THREE.Mesh(new THREE.PlaneGeometry(3.14, 4.32), faceMat);
-        face.position.set(0, 3.9, 0.075); grp.add(face);
-        var faceB = new THREE.Mesh(new THREE.PlaneGeometry(3.14, 4.32), faceMat);
-        faceB.position.set(0, 3.9, -0.075); faceB.rotation.y = Math.PI; grp.add(faceB);
-        grp.position.set(x, groundY(x, z), z);
-        grp.rotation.y = ry;
-        scene.add(grp);
-        addCollider(x, z, 1.4, 1.4);
-      }
       var protestPeds = [];
       (function streetDressing() {
-        // election posters — আকাশ ভাইকে ভোট দিন, বদনা মার্কায় (with his photo)
-        votePoster(-20.5, -60, -Math.PI / 2);
-        votePoster(41, 118, Math.PI);
-        votePoster(-104, -41, 0);
+        // election posters — আকাশ ভাইকে ভোট দিন (with his photo):
+        // দাঁড়ানো বোর্ডগুলো রাস্তার মাঝে গাড়ির পথে বাধা হতো, তাই
+        // সেগুলো এখন নিচের gates()-এ রাস্তার ওপর দিয়ে টাঙানো
+        // গেট-ব্যানার হয়ে গেছে — গাড়ি নিচ দিয়ে চলে যায়
         // admission poster — BUET, Polytechnic Institute
         billboard(["BUET, Polytechnic Institute", "এ ভর্তি চলছে"], "#e8f6ff", "#123a6b", "#3861ff", 41.5, 40, -Math.PI / 2);
         billboard(["BUET, Polytechnic Institute", "এ ভর্তি চলছে"], "#e8f6ff", "#123a6b", "#3861ff", -82, 20.5, -Math.PI / 2);
@@ -3895,9 +4420,15 @@
         scene.add(grp);
       }
       (function gates() {
-        // election gate with Akash's photo, stretched over the road
-        makeGate(["আকাশ ভাইকে ভোট দিন", "বদনা মার্কায়"], "#fdf6e3", "#7a1f3d", "#e8437e", true, -31, 31, Math.PI / 2);
-        makeGate(["আকাশ ভাইকে ভোট দিন", "বদনা মার্কায়"], "#fdf6e3", "#7a1f3d", "#e8437e", true, 93, -40, 0);
+        // election gates with Akash's photo, stretched over the road —
+        // আগের দাঁড়ানো ভোট-পোস্টার বোর্ডগুলোও এখন এই গেট-ব্যানার:
+        // রাস্তার এক পাশ থেকে আরেক পাশে ওপর দিয়ে টাঙানো, যাতে
+        // গাড়ি-বাস নিচ দিয়ে বিনা বাধায় যেতে পারে
+        makeGate(["আকাশ ভাইকে ভোট দিন"], "#fdf6e3", "#7a1f3d", "#e8437e", true, -31, 31, Math.PI / 2);
+        makeGate(["আকাশ ভাইকে ভোট দিন"], "#fdf6e3", "#7a1f3d", "#e8437e", true, 93, -40, 0);
+        makeGate(["আকাশ ভাইকে ভোট দিন"], "#fdf6e3", "#7a1f3d", "#e8437e", true, -31, -14, 0);
+        makeGate(["আকাশ ভাইকে ভোট দিন"], "#fdf6e3", "#7a1f3d", "#e8437e", true, 0, -93, Math.PI / 2);
+        makeGate(["আকাশ ভাইকে ভোট দিন"], "#fdf6e3", "#7a1f3d", "#e8437e", true, -93, 41, 0);
         // admission gate
         makeGate(["BUET, Polytechnic Institute", "এ ভর্তি চলছে"], "#e8f6ff", "#123a6b", "#3861ff", false, 31, -93, Math.PI / 2);
         // a gentle reminder over the road
@@ -4036,6 +4567,127 @@
         scene.add(worker);
       })();
 
+      /* ---------- ময়লার স্তূপের কাছের কুকুর আর বিড়াল: কেউ স্তূপের
+         চারপাশে ঘুরে ঘুরে খাবার খোঁজে, কেউ পাশে বসে থাকে — লেজ নাড়ে,
+         মাঝে মাঝে এদিক-ওদিক তাকায় ---------- */
+      var animals = [];
+      function makeDog(col) {
+        var g = new THREE.Group();
+        var fur = new THREE.MeshStandardMaterial({ color: col, roughness: 0.95 });
+        var dark = new THREE.MeshStandardMaterial({ color: 0x23262c, roughness: 0.9 });
+        var body = new THREE.Mesh(new THREE.RoundedBoxGeometry(0.36, 0.38, 0.82, 2, 0.06), fur);
+        body.position.y = 0.52; body.castShadow = true; g.add(body);
+        var headG = new THREE.Group(); headG.position.set(0, 0.72, 0.42); g.add(headG);
+        var skull = new THREE.Mesh(new THREE.RoundedBoxGeometry(0.3, 0.28, 0.3, 2, 0.05), fur);
+        skull.castShadow = true; headG.add(skull);
+        var snout = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.13, 0.24), fur);
+        snout.position.set(0, -0.05, 0.24); headG.add(snout);
+        var nose = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.05), dark);
+        nose.position.set(0, -0.02, 0.37); headG.add(nose);
+        [-0.1, 0.1].forEach(function (ex) {
+          var ear = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.2, 0.04), fur);
+          ear.position.set(ex, 0.08, -0.02); ear.rotation.z = ex > 0 ? -0.35 : 0.35; ear.rotation.x = 0.15;
+          headG.add(ear);
+        });
+        var legs = [];
+        [[-0.11, 0.28], [0.11, 0.28], [-0.11, -0.28], [0.11, -0.28]].forEach(function (lp) {
+          var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.46, 6), fur);
+          leg.position.set(lp[0], 0.23, lp[1]); g.add(leg); legs.push(leg);
+        });
+        var tailG = new THREE.Group(); tailG.position.set(0, 0.62, -0.42); g.add(tailG);
+        var tail = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.02, 0.42, 6), fur);
+        tail.position.y = 0.19; tailG.add(tail);
+        tailG.rotation.x = -0.85; // লেজ পেছনে-ওপরে তোলা
+        g.userData.parts = { head: headG, tail: tailG, legs: legs, body: body };
+        return g;
+      }
+      function makeCat(col) {
+        var g = new THREE.Group();
+        var fur = new THREE.MeshStandardMaterial({ color: col, roughness: 0.95 });
+        var dark = new THREE.MeshStandardMaterial({ color: 0x23262c, roughness: 0.9 });
+        var body = new THREE.Mesh(new THREE.RoundedBoxGeometry(0.24, 0.25, 0.54, 2, 0.05), fur);
+        body.position.y = 0.31; body.castShadow = true; g.add(body);
+        var headG = new THREE.Group(); headG.position.set(0, 0.47, 0.28); g.add(headG);
+        var skull = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), fur);
+        skull.castShadow = true; headG.add(skull);
+        [-0.07, 0.07].forEach(function (ex) {
+          var ear = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.13, 5), fur);
+          ear.position.set(ex, 0.13, 0); headG.add(ear);
+        });
+        var nose = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.03, 0.03), dark);
+        nose.position.set(0, -0.03, 0.12); headG.add(nose);
+        var legs = [];
+        [[-0.07, 0.17], [0.07, 0.17], [-0.07, -0.17], [0.07, -0.17]].forEach(function (lp) {
+          var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.26, 6), fur);
+          leg.position.set(lp[0], 0.13, lp[1]); g.add(leg); legs.push(leg);
+        });
+        var tailG = new THREE.Group(); tailG.position.set(0, 0.38, -0.28); g.add(tailG);
+        var tail = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.014, 0.5, 6), fur);
+        tail.position.y = 0.24; tailG.add(tail);
+        tailG.rotation.x = -0.5; // বিড়ালের লেজ ওপরে বাঁকানো
+        g.userData.parts = { head: headG, tail: tailG, legs: legs, body: body };
+        return g;
+      }
+      (function garbageAnimals() {
+        // প্রতিটা ময়লার স্তূপের পাশে — স্তূপের কলাইডারের বাইরে বসে/ঘোরে
+        var piles = [[29.5, 103.5], [-84, -40.5], [84, 84.5], [-39, -101], [70, -38.5]];
+        var dogCols = [0x8a6844, 0x3a3f47, 0xd8cfc0, 0xb08954];
+        var catCols = [0xe8912d, 0x5a5f6a, 0x22262c, 0xf0ead8];
+        piles.forEach(function (pl, i) {
+          if (i % 2 === 0) { // কুকুর: অর্ধেক ঘুরে বেড়ায়, অর্ধেক বসে থাকে
+            var dog = makeDog(dogCols[i % 4]);
+            var wang = rand(0, Math.PI * 2);
+            var wx = pl[0] + Math.cos(wang) * 3.4, wz = pl[1] + Math.sin(wang) * 3.4;
+            dog.position.set(wx, groundY(wx, wz), wz);
+            dog.rotation.y = rand(0, 6.28);
+            scene.add(dog);
+            animals.push({ mesh: dog, kind: "dog", mode: i === 2 ? "sit" : "wander", cx: pl[0], cz: pl[1], r: rand(3.1, 4.3), a: wang, speed: rand(0.1, 0.18) * (Math.random() < 0.5 ? 1 : -1), phase: rand(0, 6) });
+          }
+          if (i !== 3) { // বিড়াল: বেশিরভাগই বসে থাকে, একটা ঘোরে
+            var cat = makeCat(catCols[i % 4]);
+            var cang = rand(0, Math.PI * 2);
+            var cx2 = pl[0] + Math.cos(cang) * 3.1, cz2 = pl[1] + Math.sin(cang) * 3.1;
+            cat.position.set(cx2, groundY(cx2, cz2), cz2);
+            cat.rotation.y = rand(0, 6.28);
+            scene.add(cat);
+            animals.push({ mesh: cat, kind: "cat", mode: i === 4 ? "wander" : "sit", cx: pl[0], cz: pl[1], r: rand(2.9, 3.8), a: cang, speed: rand(0.14, 0.22) * (Math.random() < 0.5 ? 1 : -1), phase: rand(0, 6) });
+          }
+        });
+        // বসে থাকাদের পা ভাঁজ করে বসিয়ে দাও
+        animals.forEach(function (an) {
+          if (an.mode !== "sit") return;
+          var pp = an.mesh.userData.parts;
+          pp.legs.forEach(function (l) { l.scale.y = 0.25; l.position.y *= 0.3; });
+          pp.body.position.y *= 0.55;
+          if (pp.head) pp.head.position.y *= 0.62;
+        });
+      })();
+      function updateAnimals(dt, t) {
+        animals.forEach(function (an) {
+          var pp = an.mesh.userData.parts;
+          // লেজ নাড়া — ঘুরন্তদের দ্রুত, বসাদের ধীরে
+          pp.tail.rotation.y = Math.sin(t * (an.mode === "wander" ? 7 : 2.6) + an.phase) * 0.45;
+          if (an.mode === "wander") {
+            an.a += an.speed * dt;
+            var nx = an.cx + Math.cos(an.a) * an.r, nz = an.cz + Math.sin(an.a) * an.r;
+            var vx = nx - an.mesh.position.x, vz = nz - an.mesh.position.z;
+            an.mesh.position.x = nx; an.mesh.position.z = nz;
+            an.mesh.position.y = groundY(nx, nz);
+            if (Math.abs(vx) + Math.abs(vz) > 0.0001) {
+              var want = Math.atan2(vx, vz);
+              an.mesh.rotation.y += ((want - an.mesh.rotation.y + Math.PI * 3) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * 5);
+            }
+            an.phase += dt * 9; // পায়ের দোল
+            pp.legs[0].rotation.x = Math.sin(an.phase) * 0.5; pp.legs[3].rotation.x = Math.sin(an.phase) * 0.5;
+            pp.legs[1].rotation.x = Math.sin(an.phase + Math.PI) * 0.5; pp.legs[2].rotation.x = Math.sin(an.phase + Math.PI) * 0.5;
+            pp.head.rotation.y = Math.sin(t * 0.9 + an.phase) * 0.25; // খাবার খুঁজতে এদিক-ওদিক
+          } else {
+            pp.head.rotation.y = Math.sin(t * 0.5 + an.phase) * 0.55; // বসে চারদিকে তাকায়
+            pp.head.rotation.x = Math.sin(t * 0.33 + an.phase * 2) * 0.1;
+          }
+        });
+      }
+
       /* ----- কাটাইখানা মোড়: the named crossing by the municipality van ----- */
       (function kataikhanaMor() {
         var grp = new THREE.Group();
@@ -4142,6 +4794,41 @@
           animatePerson(w.mesh, w.phase, 0.38);
         });
         campusIdlers.forEach(function (c) { idlePerson(c.mesh, t, c.seed); });
+      }
+      // ক্রেতারা মলের ভেতরে ঘুরে বেড়ায় — নিচতলায় তিনজন, দোতলায়
+      // দুজন; কাচের ভেতর দিয়ে রাস্তা থেকে দেখা যায়। (তৈরি এখানে,
+      // কারণ buildMall চলে পিপল-ফ্যাক্টরির আগেই)
+      (function makeMallShoppers() {
+        if (!mallHome) return;
+        var x = mallHome.x, z = mallHome.z;
+        var shopLoop = [[-8.6, -6.6], [8.6, -6.6], [8.6, 6.6], [-8.6, 6.6]];
+        [[0.51, 0], [0.51, 2], [0.51, 1], [5.61, 3], [5.61, 1]].forEach(function (cfg, si) {
+          var gy = cfg[0], startI = cfg[1];
+          var per = si % 2 === 0
+            ? makePerson(pick([0x3861ff, 0xff8c42, 0x2a9d8f, 0xef476f]), 0x2f3640, pick([0xc98a5e, 0x8a5a34, 0xe8b48c]))
+            : makeWoman(pick([0xd7263d, 0x7b2ff7, 0xffc53d]), pick([0x9b5de5, 0x118ab2, 0xe8437e]), pick([0xc98a5e, 0x8a5a34, 0xe8b48c]));
+          var pts = shopLoop.map(function (lp) { return [x + lp[0], z + lp[1]]; });
+          if (si % 2 === 1) pts = pts.slice().reverse();
+          per.position.set(pts[startI][0], gy, pts[startI][1]);
+          scene.add(per);
+          mallShoppers.push({ mesh: per, pts: pts, i: (startI + 1) % pts.length, speed: rand(1.1, 1.7), phase: rand(0, 6), gy: gy });
+        });
+      })();
+      function updateMallShoppers(dt, t) {
+        mallShoppers.forEach(function (w) {
+          var target = w.pts[w.i];
+          var dx = target[0] - w.mesh.position.x, dz = target[1] - w.mesh.position.z;
+          var d = Math.hypot(dx, dz);
+          if (d < 0.5) { w.i = (w.i + 1) % w.pts.length; return; }
+          var vx = dx / d, vz = dz / d;
+          w.mesh.position.x += vx * w.speed * dt;
+          w.mesh.position.z += vz * w.speed * dt;
+          w.phase += dt * 5.2;
+          w.mesh.position.y = w.gy + Math.abs(Math.sin(w.phase)) * 0.04;
+          var want = Math.atan2(vx, vz);
+          w.mesh.rotation.y += ((want - w.mesh.rotation.y + Math.PI * 3) % (Math.PI * 2) - Math.PI) * Math.min(1, dt * 8);
+          animatePerson(w.mesh, w.phase, 0.38);
+        });
       }
 
       /* ---------- কুষ্টিয়া পলিটেকনিক ইনস্টিটিউট ক্যাম্পাস ----------
@@ -4620,7 +5307,7 @@
             var pil = new THREE.Mesh(new THREE.BoxGeometry(0.85, b.h, 2.2), steelM);
             pil.position.set(pxp, b.h / 2, b.fixed);
             pil.castShadow = true; grp.add(pil);
-            addCollider(pxp, b.fixed, 1.0, 2.3);
+            addCollider(pxp, b.fixed, 1.0, 2.3, b.h);
           });
           // the name board on both faces of the deck
           [-1.5, 1.5].forEach(function (zo3) {
@@ -4791,46 +5478,14 @@
 
       /* ---------- ভিক্ষুক: রাস্তার ধারে জায়গায় জায়গায় — কেউ মাটিতে
          বসে হাত পেতে, কেউ উল্টাপাল্টা শুয়ে, কেউ লাঠি হাতে হাঁটতে
-         হাঁটতে ভিক্ষা করে; সবার সামনে বাটি, মাথার ওপর আকুতির বুদবুদ ---------- */
-      var BEG_LINES = ["আল্লাহর ওয়াস্তে কিছু দিন ভাই", "দুইটা টাকা দিন, ভাত খাবো", "বাবা, কিছু সাহায্য করেন", "আল্লাহ আপনার ভালো করবেন", "খিদে পেয়েছে ভাই, কিছু দিন"];
+         হাঁটতে ভিক্ষা করে; সবার সামনে বাটি — কারো মাথার ওপর কোনো লেখার বুদবুদ নেই ---------- */
       var beggars = [];
-      function drawBegBubble(b) {
-        var g = b.c.getContext("2d");
-        g.clearRect(0, 0, 512, 144);
-        g.fillStyle = "rgba(255,251,238,0.96)";
-        g.beginPath();
-        var r = 26, x = 6, y = 6, w = 500, hgt = 104;
-        g.moveTo(x + r, y);
-        g.arcTo(x + w, y, x + w, y + hgt, r); g.arcTo(x + w, y + hgt, x, y + hgt, r);
-        g.arcTo(x, y + hgt, x, y, r); g.arcTo(x, y, x + w, y, r);
-        g.closePath(); g.fill();
-        g.beginPath(); g.moveTo(226, 106); g.lineTo(286, 106); g.lineTo(256, 140); g.closePath(); g.fill();
-        g.fillStyle = "#4a3423"; g.textAlign = "center"; g.textBaseline = "middle";
-        g.font = "800 " + (b.line.length > 22 ? 32 : 40) + "px 'Hind Siliguri', sans-serif";
-        g.fillText(b.line, 256, 58);
-        b.tex.needsUpdate = true;
-      }
-      function beggarBubble() {
-        var bc = document.createElement("canvas"); bc.width = 512; bc.height = 144;
-        var tex = new THREE.CanvasTexture(bc);
-        tex.colorSpace = THREE.SRGBColorSpace;
-        var b = { c: bc, tex: tex, line: pick(BEG_LINES) };
-        drawBegBubble(b);
-        return b;
-      }
+      // beggars carry NO speech bubble: their pleas are never drawn as
+      // text over their heads or anywhere else (sound-only speech rule)
       var bowlGeo = new THREE.CylinderGeometry(0.17, 0.1, 0.1, 12);
       var bowlMat = new THREE.MeshStandardMaterial({ color: 0xb9c2cc, roughness: 0.35, metalness: 0.8 });
       function beggarFigure() {
         return makePerson(pick([0x6e6257, 0x7a6a53, 0x5d5348, 0x86776a]), pick([0x4c443c, 0x5a5148]), pick([0xc98a5e, 0x8a5a34, 0xe8b48c]));
-      }
-      function addBeggarBubble(parent, y) {
-        var b = beggarBubble();
-        var spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: b.tex, transparent: true, depthWrite: false }));
-        spr.scale.set(3.4, 0.96, 1);
-        spr.position.y = y;
-        parent.add(spr);
-        b.spr = spr;
-        return b;
       }
       (function makeBeggars() {
         // sitting on the ground: legs folded, head bowed, one hand held
@@ -4853,9 +5508,10 @@
           grp.position.set(s[0], groundY(s[0], s[1]), s[1]);
           grp.rotation.y = s[2];
           scene.add(grp);
-          var bub = addBeggarBubble(grp, 1.8);
-          beggars.push({ mesh: grp, mode: "sit", bubble: bub, phraseT: rand(3, 9), hp: 100, down: false, downT: 0, stunT: 0, hitCd: 0, beggar: true, thanksT: 0, donateCd: 0 });
-          addCollider(s[0], s[1], 1.2, 1.2);
+          // the collider is kept on his record: it only stops people on
+          // foot — a car that runs him over removes it (see updateCar)
+          var sitCol = addCollider(s[0], s[1], 1.2, 1.2);
+          beggars.push({ mesh: grp, mode: "sit", bubble: null, phraseT: rand(3, 9), hp: 100, down: false, downT: 0, stunT: 0, hitCd: 0, beggar: true, thanksT: 0, donateCd: 0, col: sitCol });
         });
         // lying sprawled on the pavement in odd positions, bowl by the head
         [[-38, -24.5, 0.7, "back"], [85, 24, 2.4, "side"], [101, 20, -0.8, "back"]].forEach(function (s) {
@@ -4875,9 +5531,8 @@
           grp.position.set(s[0], groundY(s[0], s[1]), s[1]);
           grp.rotation.y = s[2];
           scene.add(grp);
-          var bub = addBeggarBubble(grp, 1.05);
-          beggars.push({ mesh: grp, mode: "lie", bubble: bub, phraseT: rand(3, 9), hp: 100, down: false, downT: 0, stunT: 0, hitCd: 0, beggar: true, thanksT: 0, donateCd: 0 });
-          addCollider(s[0], s[1], 1.7, 1.7);
+          var lieCol = addCollider(s[0], s[1], 1.7, 1.7);
+          beggars.push({ mesh: grp, mode: "lie", bubble: null, phraseT: rand(3, 9), hp: 100, down: false, downT: 0, stunT: 0, hitCd: 0, beggar: true, thanksT: 0, donateCd: 0, col: lieCol });
         });
         // walking slowly along the road edge, leaning on a stick,
         // begging as they go
@@ -4890,9 +5545,8 @@
           p.userData.parts.foreR.add(stick);
           if (p.userData.parts.head) p.userData.parts.head.rotation.x = 0.22;
           scene.add(p);
-          var bub = addBeggarBubble(p, 2.7);
           beggars.push({
-            mesh: p, mode: "walk", bubble: bub, phraseT: rand(3, 8),
+            mesh: p, mode: "walk", bubble: null, phraseT: rand(3, 8),
             horiz: w.horiz, fixed: w.fixed, pos: w.pos,
             speed: rand(1.1, 1.5) * (Math.random() < 0.5 ? 1 : -1), phase: rand(0, 6),
             hp: 100, down: false, downT: 0, stunT: 0, hitCd: 0, beggar: true, thanksT: 0, donateCd: 0
@@ -4905,11 +5559,10 @@
           // (a lying one is already down) and never begs again; a
           // knocked-down one gets back up after a while
           if (b.dead || b.down) {
-            if (b.bubble.spr) b.bubble.spr.visible = false;
             if (b.mode !== "lie") b.mesh.rotation.x += (-Math.PI / 2 - b.mesh.rotation.x) * Math.min(1, dt * 6);
             if (b.down && !b.dead) {
               b.downT -= dt;
-              if (b.downT <= 0) { b.down = false; b.hp = 100; if (b.bubble.spr) b.bubble.spr.visible = true; }
+              if (b.downT <= 0) { b.down = false; b.hp = 100; }
             }
             return;
           }
@@ -4927,8 +5580,6 @@
               if (fp.head) fp.head.rotation.x = -0.18;
             }
             if (b.thanksT <= 0) {
-              b.bubble.line = pick(BEG_LINES);
-              drawBegBubble(b.bubble);
               if (fig && fig.userData.parts && b.mode === "sit") {
                 var fp2 = fig.userData.parts;
                 fp2.armR.rotation.x = -0.95; fp2.foreR.rotation.x = -0.15;
@@ -4939,10 +5590,8 @@
             if (b.mode !== "walk") return;
           } else {
             b.phraseT -= dt;
-            if (b.phraseT <= 0) { // a fresh plea
+            if (b.phraseT <= 0) { // a fresh plea — sound only, no text
               b.phraseT = rand(5, 9);
-              b.bubble.line = pick(BEG_LINES);
-              drawBegBubble(b.bubble);
             }
           }
           if (b.mode !== "walk") return;
@@ -5473,16 +6122,43 @@
         if (AC && AC.state === "suspended") AC.resume();
         return AC;
       }
-      // --- background music: real Bengali songs, played ONLY while the
-      //     player is driving a car or a bike (radio in the vehicle) ---
+      // --- background music: Akash's own songs, played ONLY while the
+      //     player is driving (radio in the vehicle). The list is
+      //     deliberately NOT in file order — the tracks are shuffled
+      //     up, and every vehicle type has its OWN assigned song:
+      //     get into a car and the car's song plays, get into a bus
+      //     and the bus's song plays, and so on ---
       var SONGS = [
-        "assets/music/song-sonar-bangla.mp3",
-        "assets/music/song-bhairobi.mp3",
-        "assets/music/song-khambag-comic.mp3",
-        "assets/music/song-chand-chakorey.mp3",
-        "assets/music/song-dole-lila.mp3",
-        "assets/music/song-jangala.mp3"
+        "assets/music/reels-audio__6.mp3",
+        "assets/music/reels-audio__2.mp3",
+        "assets/music/reels-audio__9.mp3",
+        "assets/music/reels-audio__4.mp3",
+        "assets/music/reels-audio.mp3",
+        "assets/music/reels-audio__8.mp3",
+        "assets/music/reels-audio__3.mp3",
+        "assets/music/reels-audio__7.mp3",
+        "assets/music/reels-audio__1.mp3",
+        "assets/music/reels-audio__5.mp3"
       ];
+      // যানবাহনের ধরন → SONGS তালিকায় সেই যানের নিজের গানের নম্বর।
+      // সাইকেলে রেডিও নেই, তাই সাইকেলে কোনো গান বাজে না
+      var VEHICLE_SONGS = {
+        car: 0, rickshaw: 3, bus: 7, truck: 2, bike: 5,
+        cng: 1, auto: 8, police: 6, ambulance: 9, courier: 4
+      };
+      function vehicleType(v) {
+        if (!v) return null;
+        if (v.isBicycle) return "bicycle";
+        if (v.kind) return v.kind;
+        if (v.isBike) return "bike";
+        return "car";
+      }
+      function vehicleSongIdx(v) {
+        var t = vehicleType(v);
+        if (t == null) return -1;
+        var i = VEHICLE_SONGS[t];
+        return i == null ? -1 : i;
+      }
       // every song is preloaded up front, so switching tracks is instant —
       // and a fresh track starts from its lively middle part, not the
       // slow beginning, so "next song" never makes the player wait
@@ -5512,9 +6188,22 @@
         seekMiddle(curSong());
         refreshMusic();
       }
-      function nextSong() { playSongAt(songIdx + 1); }
-      function musicShouldPlay() { return musicOn && state === "play" && !!driving; }
+      function nextSong() { manualPick = true; playSongAt(songIdx + 1); }
+      function musicShouldPlay() { return musicOn && state === "play" && !!driving && vehicleSongIdx(driving) >= 0; }
+      // গাড়ি বদলালেই সেই গাড়ির নিজের গান — তবে খেলোয়াড় নিজে
+      // "পরের গান" চেপে অন্য গান নিলে, গাড়ি না বদলানো পর্যন্ত
+      // সেটাই চলতে থাকে
+      var manualPick = false, lastDriveRef = null;
       function refreshMusic() {
+        if (driving !== lastDriveRef) { lastDriveRef = driving; manualPick = false; }
+        if (musicShouldPlay() && !manualPick) {
+          var di = vehicleSongIdx(driving);
+          if (di !== songIdx) {
+            var old2 = curSong();
+            if (old2 && !old2.paused) old2.pause();
+            songIdx = di;
+          }
+        }
         var el = curSong();
         if (musicShouldPlay()) {
           if (el.paused) {
@@ -5664,8 +6353,8 @@
       }
 
       // --- funny Bangla voice lines: pre-recorded real Bengali voice clips,
-      //     embedded in this page (VOICE_DATA above), with the same line
-      //     as a Bengali subtitle ---
+      //     embedded in this page (VOICE_DATA above). SOUND ONLY — no text
+      //     or caption box is ever shown for a spoken line ---
       var VOICE = {
         start:   { f: "start.mp3",   t: "চলো ভাই! শহর ঘুরে টাকা জমাও, চেকপয়েন্টে যাও! গাড়ি আর বাইক চালিয়ে মজা করো!" },
         carin:   { f: "carin.mp3",   t: "ওহো! গাড়ি পেয়ে গেছি! এখন হবে ধামাকা ড্রাইভিং!" },
@@ -5692,10 +6381,6 @@
       var voiceAudio = new Audio();
       voiceAudio.preload = "auto";
       var voicePending = null; // a line waiting its turn — never silently dropped
-      var subBox = document.getElementById("subtitle");
-      var subWho = document.getElementById("subWho");
-      var subText = document.getElementById("subText");
-      var subTimer = null;
       /* ----- voice plays through WebAudio on purpose: with a plain <audio>
          element only the FIRST line was ever heard — it starts inside the
          start-button tap, but every later play() comes from the game loop
@@ -5770,12 +6455,7 @@
         var now = performance.now();
         if (voiceLast[key] && now - voiceLast[key] < (cooldown || 8000)) return;
         voiceLast[key] = now;
-        // Bengali subtitle always shows, even if the voice has to wait a moment
-        subWho.textContent = playerName + " (তোমার চরিত্র)";
-        subText.textContent = line.t;
-        subBox.classList.add("show");
-        if (subTimer) clearTimeout(subTimer);
-        subTimer = setTimeout(function () { subBox.classList.remove("show"); }, 4200);
+        // sound only — no caption/subtitle text is shown for spoken lines
         // the recorded Bengali voice clip itself: play now, or queue it so
         // EVERY line actually gets spoken instead of being dropped
         if (now < voiceBusyUntil) { voicePending = key; return; }
@@ -5783,19 +6463,16 @@
       }
       /* ----- the bus helper's destination call: a recorded MALE voice
          (all voice lines in this game are men's voices), shouted from a
-         moving লালনশাহ পরিবহন bus — each bus calls its own route, with
-         the subtitle naming the helper, and the volume set by how close
-         the bus is. It never talks over the player's own lines. ----- */
+         moving লালনশাহ পরিবহন bus — each bus calls its own route, the
+         volume set by how close the bus is, and NOTHING is written
+         anywhere — no screen text and no in-world bubble: only the
+         sound reaches the player. It never talks over the player's
+         own lines. ----- */
       function busSay(route, vol) {
         if (!voiceOn || !route) return;
         loadVoiceBuffers();
         var line = VOICE[route.key];
         if (!line) return;
-        subWho.textContent = "বাসের হেলপার (লালনশাহ পরিবহন)";
-        subText.textContent = line.t;
-        subBox.classList.add("show");
-        if (subTimer) clearTimeout(subTimer);
-        subTimer = setTimeout(function () { subBox.classList.remove("show"); }, 3600);
         if (performance.now() < voiceBusyUntil) return;
         playVoice(route.key, vol);
       }
@@ -5964,7 +6641,7 @@
         aimTarget = (state === "play" && !driving && !boarding && !thrown) ? findAimTarget() : null;
         if (!aimTarget) { aimGroup.visible = false; aimLine.visible = false; return; }
         var tp = aimTarget.mesh.position;
-        var gy = groundY(tp.x, tp.z);
+        var gy = groundY(tp.x, tp.z, tp.y);
         aimGroup.position.set(tp.x, gy, tp.z);
         aimGroup.visible = true;
         var s = 1 + Math.sin(t * 7) * 0.13;
@@ -6104,11 +6781,12 @@
           carLifeVal = document.getElementById("carLifeVal"), carlifefill = document.getElementById("carlifefill"),
           speedo = document.getElementById("speedo"), speedNum = document.getElementById("speedNum");
       var toastTimer = null;
-      function showToast(txt) {
+      function showToast(txt, fail) {
         toast.textContent = txt;
+        toast.classList.toggle("fail", !!fail);
         toast.classList.add("show");
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 1300);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); toast.classList.remove("fail"); }, fail ? 2600 : 1300);
       }
       function refreshHUD() {
         moneyVal.textContent = "৳" + bn(money);
@@ -6161,8 +6839,6 @@
         money -= 5; // ঠিক ৫ টাকাই কাটে — তার বেশি নয়, কমও নয়
         b.donateCd = 12;
         b.thanksT = 5;
-        b.bubble.line = pick(["আল্লাহ আপনার ভালো করবেন!", "জাযাকাল্লাহ! অনেক ধন্যবাদ!", "আল্লাহ তোমার মঙ্গল করুক!"]);
-        drawBegBubble(b.bubble);
         sfxCoin();
         showToast("৫ টাকা দান করলে! ভিক্ষুক দোয়া করছেন");
         refreshHUD();
@@ -6206,7 +6882,7 @@
         u.mesh.remove(drv);
         sitPose(drv.userData.parts, 0); // stand him back up before he walks off
         var side = new THREE.Vector3(Math.cos(u.heading), 0, -Math.sin(u.heading));
-        drv.position.set(u.mesh.position.x + side.x * 2.4, groundY(u.mesh.position.x, u.mesh.position.z), u.mesh.position.z + side.z * 2.4);
+        drv.position.set(u.mesh.position.x + side.x * 2.4, groundY(u.mesh.position.x, u.mesh.position.z, 0), u.mesh.position.z + side.z * 2.4);
         drv.rotation.y = Math.atan2(side.x, side.z);
         scene.add(drv);
         ejected.push({ mesh: drv, heading: Math.atan2(side.x, side.z), phase: rand(0, 6), life: 8, hp: 100, down: false, downT: 0, stunT: 0 });
@@ -6255,14 +6931,14 @@
           var pas = t.mesh.userData.passengerMesh;
           t.mesh.remove(pas);
           var sideP = new THREE.Vector3(Math.cos(t.heading), 0, -Math.sin(t.heading));
-          pas.position.set(t.mesh.position.x - sideP.x * 2.6, groundY(t.mesh.position.x, t.mesh.position.z), t.mesh.position.z - sideP.z * 2.6);
+          pas.position.set(t.mesh.position.x - sideP.x * 2.6, groundY(t.mesh.position.x, t.mesh.position.z, 0), t.mesh.position.z - sideP.z * 2.6);
           pas.rotation.y = Math.atan2(-sideP.x, -sideP.z);
           scene.add(pas);
           ejected.push({ mesh: pas, heading: Math.atan2(-sideP.x, -sideP.z), phase: rand(0, 6), life: 8, hp: 100, down: false, downT: 0, stunT: 0 });
         }
         if (!drv) drv = makePerson(pick([0x3861ff, 0x2ec4b6, 0xff8c42, 0x9b5de5]), 0x2f3640, pick([0xc98a5e, 0x8a5a34, 0xe8b48c]));
         var side = new THREE.Vector3(Math.cos(t.heading), 0, -Math.sin(t.heading));
-        drv.position.set(t.mesh.position.x + side.x * 2.8, groundY(t.mesh.position.x, t.mesh.position.z), t.mesh.position.z + side.z * 2.8);
+        drv.position.set(t.mesh.position.x + side.x * 2.8, groundY(t.mesh.position.x, t.mesh.position.z, 0), t.mesh.position.z + side.z * 2.8);
         drv.rotation.y = Math.atan2(side.x, side.z);
         scene.add(drv);
         ejected.push({ mesh: drv, heading: Math.atan2(side.x, side.z), phase: rand(0, 6), life: 8, hp: 100, down: false, downT: 0, stunT: 0 });
@@ -6342,7 +7018,7 @@
             seatY2 = c2.mesh.position.y + (c2.seatY != null ? c2.seatY : 0.42);
           } else {
             seat2 = new THREE.Vector3(c2.mesh.position.x, 0, c2.mesh.position.z);
-            seatY2 = groundY(c2.mesh.position.x, c2.mesh.position.z);
+            seatY2 = groundY(c2.mesh.position.x, c2.mesh.position.z, 0);
           }
           boarding = {
             mode: "in", car: c2, t: 0, dur: 1.15, hijack: hijack,
@@ -6367,7 +7043,7 @@
             player.position.x = b.from.x + (b.door.x - b.from.x) * u;
             player.position.z = b.from.z + (b.door.z - b.from.z) * u;
             playerState.walkPhase += dt * 10;
-            player.position.y = groundY(player.position.x, player.position.z) + Math.abs(Math.sin(playerState.walkPhase)) * 0.06;
+            player.position.y = groundY(player.position.x, player.position.z, player.position.y) + Math.abs(Math.sin(playerState.walkPhase)) * 0.06;
             var moveH = Math.atan2(b.door.x - b.from.x, b.door.z - b.from.z);
             playerState.heading = lerpAngle(b.fromHeading, u < 0.65 ? moveH : b.faceHeading, Math.min(1, u * 1.7));
             player.rotation.y = playerState.heading;
@@ -6377,7 +7053,7 @@
             var u2 = easeIO((k - 0.5) / 0.5);
             player.position.x = b.door.x + (b.seat.x - b.door.x) * u2;
             player.position.z = b.door.z + (b.seat.z - b.door.z) * u2;
-            var gy = groundY(player.position.x, player.position.z);
+            var gy = groundY(player.position.x, player.position.z, player.position.y);
             player.position.y = gy + (b.seatY - gy) * u2 - (b.car.isBike ? 0 : Math.sin(u2 * Math.PI) * 0.1);
             playerState.heading = lerpAngle(b.faceHeading, b.seatHeading, u2);
             player.rotation.y = playerState.heading;
@@ -6403,7 +7079,7 @@
             var v = easeIO(k / 0.45);
             player.position.x = b.seat.x + (b.door.x - b.seat.x) * v;
             player.position.z = b.seat.z + (b.door.z - b.seat.z) * v;
-            var gy2 = groundY(player.position.x, player.position.z);
+            var gy2 = groundY(player.position.x, player.position.z, player.position.y);
             player.position.y = b.seatY + (gy2 - b.seatY) * v;
             playerState.heading = lerpAngle(b.seatHeading, b.faceHeading, v);
             player.rotation.y = playerState.heading;
@@ -6415,14 +7091,14 @@
             player.position.x = b.door.x + (b.stand.x - b.door.x) * v2;
             player.position.z = b.door.z + (b.stand.z - b.door.z) * v2;
             playerState.walkPhase += dt * 8;
-            player.position.y = groundY(player.position.x, player.position.z) + Math.abs(Math.sin(playerState.walkPhase)) * 0.05;
+            player.position.y = groundY(player.position.x, player.position.z, player.position.y) + Math.abs(Math.sin(playerState.walkPhase)) * 0.05;
             playerState.heading = lerpAngle(b.faceHeading, b.awayHeading, v2);
             player.rotation.y = playerState.heading;
             animatePerson(player, playerState.walkPhase, 0.35 * (1 - v2) + 0.03);
           }
           if (k >= 1) {
             boarding = null;
-            player.position.y = groundY(player.position.x, player.position.z);
+            player.position.y = groundY(player.position.x, player.position.z, player.position.y);
             collideCircle(player.position, 0.55);
             playerState.heading = b.awayHeading;
             player.rotation.y = b.awayHeading;
@@ -6522,6 +7198,7 @@
         playerState.heading = Math.PI; camYaw = 0;
         coins.forEach(function (c) { spawnCoin(c.mesh); });
         placeCheckpoint();
+        resetMission();
         speedo.style.display = "none";
         btnCar.textContent = "গাড়িতে ওঠো";
         refreshHUD();
@@ -6531,7 +7208,6 @@
         var nm = document.getElementById("nameInput").value.trim();
         playerName = nm || "খেলোয়াড়";
         setPlayerGender(selectedGender);
-        document.getElementById("subWho").textContent = playerName + " (তোমার চরিত্র)";
         document.getElementById("nameVal").textContent = playerName;
         resetGame();
         state = "play";
@@ -6547,6 +7223,7 @@
         document.getElementById("endTitle").textContent = "দুর্ঘটনায় খেলা শেষ!";
         document.getElementById("endMoney").textContent = "৳" + bn(money);
         document.getElementById("endChecks").textContent = bn(checkCount);
+        document.getElementById("endMissions").textContent = bn(missionDone);
         document.getElementById("endPlay").textContent = fmtTime(playSeconds);
         document.getElementById("endLine").textContent =
           playerName + ", তোমার লাইফ শেষ হয়ে গেছে! কিন্তু চিন্তা নেই — তোমার জমানো ৳" + bn(money) +
@@ -6569,7 +7246,7 @@
       document.getElementById("btnStart").addEventListener("click", startGame);
       document.getElementById("nameInput").addEventListener("keydown", function (e) {
         e.stopPropagation();
-        if (e.code === "Enter") startGame();
+        if (e.code === "Enter") menuEnter();
       });
       document.getElementById("btnAgain").addEventListener("click", startGame);
       var tglMusic = document.getElementById("tglMusic"), tglVoice = document.getElementById("tglVoice");
@@ -6584,7 +7261,7 @@
         voiceOn = !voiceOn;
         tglVoice.textContent = voiceOn ? "ভয়েস: চালু" : "ভয়েস: বন্ধ";
         tglVoice.classList.toggle("off", !voiceOn);
-        if (!voiceOn) { voicePending = null; if (voiceSrc) { try { voiceSrc.onended = null; voiceSrc.stop(); } catch (e) {} voiceSrc = null; } try { voiceAudio.pause(); } catch (e) {} sloganEls.forEach(function (el) { try { el.pause(); } catch (e) {} }); subBox.classList.remove("show"); }
+        if (!voiceOn) { voicePending = null; if (voiceSrc) { try { voiceSrc.onended = null; voiceSrc.stop(); } catch (e) {} voiceSrc = null; } try { voiceAudio.pause(); } catch (e) {} sloganEls.forEach(function (el) { try { el.pause(); } catch (e) {} }); }
       });
       document.getElementById("tglNext").addEventListener("click", function () {
         audio();
@@ -6594,6 +7271,30 @@
 
       /* ================= Minimap ================= */
       var mm = document.getElementById("minimap").getContext("2d");
+      /* ----- মিশনের গন্তব্যের লোকেশন পিন: বড় মানচিত্র-পিন (📌-স্টাইল)
+         — পিনটা হালকা ওঠানামা করে, গোড়ায় ঢেউয়ের বলয় ছড়ায়, যাতে
+         ম্যাপে এক নজরেই বোঝা যায় কোথায় যেতে হবে। রাস্তায় কোনো
+         তীর/দাগ নেই — শুধু ম্যাপেই এই পিন ----- */
+      function drawMissionPin(g, x, y, s, now) {
+        var pu = (now % 1200) / 1200;
+        g.strokeStyle = "rgba(255,46,99," + (1 - pu).toFixed(2) + ")"; g.lineWidth = 2.5;
+        g.beginPath(); g.ellipse(x, y, s * (0.35 + pu * 0.75), s * (0.13 + pu * 0.28), 0, 0, 6.29); g.stroke();
+        var bob = Math.sin(now * 0.005) * s * 0.07;
+        var sc = 1 + 0.1 * Math.sin(now * 0.01);
+        g.save();
+        g.translate(x, y + bob); g.scale(sc, sc);
+        g.beginPath(); // পিনের গায়ের আকৃতি: গোল মাথা + নিচে সূচালো ডগা
+        g.arc(0, -s, s * 0.54, 0, 6.29);
+        g.fillStyle = "#ff2e63"; g.fill();
+        g.beginPath();
+        g.moveTo(-s * 0.4, -s * 0.68); g.lineTo(s * 0.4, -s * 0.68); g.lineTo(0, s * 0.12);
+        g.closePath(); g.fillStyle = "#ff2e63"; g.fill();
+        g.lineWidth = 2.2; g.strokeStyle = "#ffffff";
+        g.beginPath(); g.arc(0, -s, s * 0.54, 0, 6.29); g.stroke();
+        g.beginPath(); g.arc(0, -s, s * 0.25, 0, 6.29); g.fillStyle = "#ffffff"; g.fill();
+        g.beginPath(); g.arc(0, -s, s * 0.12, 0, 6.29); g.fillStyle = "#ff2e63"; g.fill();
+        g.restore();
+      }
       function drawMinimap() {
         var S = 300, W2 = HALF + 62; // দক্ষিণের নদীটাও যেন মিনিম্যাপে ধরে
         function mx(x) { return (x + W2) / (2 * W2) * S; }
@@ -6616,6 +7317,13 @@
         // Mim's Avenue শপিং মল (গোলাপি ব্লক)
         mm.fillStyle = "#ff5d9e";
         mm.fillRect(mx(-51 - 13), mz(51 - 11), 26 / (2 * W2) * S, 22 / (2 * W2) * S);
+        // গ্যারেজগুলো (কমলা বিন্দু)
+        mm.fillStyle = "#ffa63d";
+        garages.forEach(function (gr) {
+          mm.beginPath(); mm.arc(mx(gr.x), mz(gr.z), 4.4, 0, 6.29); mm.fill();
+          mm.strokeStyle = "#0d1b2e"; mm.lineWidth = 1.4;
+          mm.beginPath(); mm.arc(mx(gr.x), mz(gr.z), 4.4, 0, 6.29); mm.stroke();
+        });
         // দক্ষিণের নদী আর হরিপুর ব্রিজ (অর্ধেক পর্যন্ত)
         mm.fillStyle = "#2b6fd6";
         mm.fillRect(0, mz(182), S, 32 / (2 * W2) * S);
@@ -6659,6 +7367,11 @@
         mm.beginPath(); mm.arc(mx(checkState.x), mz(checkState.z), 7, 0, 6.29); mm.fill();
         mm.fillStyle = "#fff";
         mm.beginPath(); mm.arc(mx(checkState.x), mz(checkState.z), 3, 0, 6.29); mm.fill();
+        // চলমান মিশনের গন্তব্য — ম্যাপে বড় লোকেশন পিন, পালস করে।
+        // রাস্তা ধরে কোনো দাগ/তীর নেই — পথ খেলোয়াড়ের নিজের পছন্দ
+        if (mission && mission.active && mission.tx != null) {
+          drawMissionPin(mm, mx(mission.tx), mz(mission.tz), 13, performance.now());
+        }
         var px = driving ? driving.mesh.position.x : player.position.x;
         var pz = driving ? driving.mesh.position.z : player.position.z;
         var hd = driving ? driving.heading : playerState.heading;
@@ -6695,6 +7408,9 @@
         { x: -11, z: 135, name: "কুষ্টিয়া মজমপুর জামে মসজিদ", col: "#2eff8a" },
         { x: -11, z: -11, name: "কুষ্টিয়া পৌরসভা ভবন", col: "#ffd23f" },
         { x: 31, z: 186, name: "হরিপুর ব্রিজ", col: "#4cc9f0" },
+        { x: 11, z: -51, name: "গ্যারেজ (মেরামত ৳১০০)", col: "#ffa63d" },
+        { x: 51, z: 51, name: "গ্যারেজ (মেরামত ৳১০০)", col: "#ffa63d" },
+        { x: -73, z: -51, name: "গ্যারেজ (মেরামত ৳১০০)", col: "#ffa63d" },
         { x: -100, z: 198, name: "নদী", col: "#2b6fd6" }
       ];
       var bigMapState = { open: false, zoom: 1, cx: 31, cz: 31 };
@@ -6780,6 +7496,10 @@
         g.beginPath(); g.arc(X(checkState.x), Z(checkState.z), 7.5, 0, 6.29); g.fill();
         g.fillStyle = "#fff";
         g.beginPath(); g.arc(X(checkState.x), Z(checkState.z), 3.2, 0, 6.29); g.fill();
+        // চলমান মিশনের গন্তব্য — বড় ম্যাপেও বড় লোকেশন পিন, পালস করে
+        if (mission && mission.active && mission.tx != null) {
+          drawMissionPin(g, X(mission.tx), Z(mission.tz), 21, performance.now());
+        }
         // জায়গার নাম
         g.font = "700 20px 'Hind Siliguri', sans-serif";
         g.textAlign = "left"; g.textBaseline = "middle";
@@ -6821,6 +7541,9 @@
         bigMapWrap.classList.remove("open");
       }
       document.getElementById("minimap").addEventListener("click", openBigMap);
+      document.getElementById("btnRotateOk").addEventListener("click", function () {
+        document.getElementById("rotatePrompt").classList.add("gone");
+      });
       document.getElementById("btnMapClose").addEventListener("click", closeBigMap);
       bigMapWrap.addEventListener("click", function (e) { if (e.target === bigMapWrap) closeBigMap(); });
       document.getElementById("btnZoomIn").addEventListener("click", function () {
@@ -6864,6 +7587,475 @@
       var camTarget = new THREE.Vector3();
       var tmpV = new THREE.Vector3();
 
+      /* ---------- ছোট ছোট মিশন: পার্সেল/খাবার ডেলিভারি, যাত্রী পৌঁছে
+         দেওয়া, টাকার নোট জমানো আর চেকপয়েন্ট রেস — সময়ের মধ্যে শেষ
+         করলেই বাড়তি টাকা। কোনো রুটের দাগ বা তীর নেই: গন্তব্য শুধু
+         ম্যাপে জ্বলজ্বলে লাল বাতি হয়ে দেখা যায়, আর জায়গাটায়
+         মাটিতে গোলাপি গোল ওঠে — পায়ে হেঁটে হোক বা গাড়ি নিয়ে,
+         সেই গোলটায় ঢুকলেই মিশন শেষ, যেদিক দিয়ে ইচ্ছা যাওয়া যায় ---------- */
+      var missionDone = 0;
+      var mBox = document.getElementById("missionBox");
+      var mText = document.getElementById("mText"), mMeta = document.getElementById("mMeta"),
+          mBtn = document.getElementById("mBtn"), mBtn2 = document.getElementById("mBtn2"),
+          missionVal = document.getElementById("missionVal");
+      var PINK = 0xff5da2;
+      var mRingMat = new THREE.MeshStandardMaterial({ color: PINK, emissive: PINK, emissiveIntensity: 1.7, roughness: 0.4 });
+      var mMarker = new THREE.Group();
+      var mRing = new THREE.Mesh(new THREE.TorusGeometry(4.3, 0.3, 12, 44), mRingMat);
+      mRing.rotation.x = Math.PI / 2; // মাটিতে শোয়ানো জ্বলজ্বলে গোল
+      mRing.position.y = 0.35;
+      mMarker.add(mRing);
+      var mDisc = new THREE.Mesh(new THREE.CircleGeometry(4.3, 44),
+        new THREE.MeshBasicMaterial({ color: PINK, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false }));
+      mDisc.rotation.x = -Math.PI / 2; mDisc.position.y = 0.14; mDisc.renderOrder = 3;
+      mMarker.add(mDisc);
+      var mPulseMat = new THREE.MeshBasicMaterial({ color: PINK, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false });
+      var mPulse = new THREE.Mesh(new THREE.TorusGeometry(4.3, 0.16, 10, 44), mPulseMat);
+      mPulse.rotation.x = Math.PI / 2; mPulse.position.y = 0.4; mPulse.renderOrder = 4;
+      mMarker.add(mPulse);
+      var mBeamMat = new THREE.MeshBasicMaterial({ color: PINK, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false });
+      var mBeam = new THREE.Mesh(new THREE.CylinderGeometry(4.3, 4.3, 42, 24, 1, true), mBeamMat);
+      mBeam.position.y = 21; mBeam.renderOrder = 5;
+      mMarker.add(mBeam);
+      // গোলের ওপর ঘুরতে থাকা চারটে জ্বলজ্বলে বল — ঘূর্ণনটা চোখে পড়ে,
+      // তাই দূর থেকেও বোঝা যায় এটাই মিশনের জায়গা
+      var mOrbs = new THREE.Group();
+      var mOrbMat = new THREE.MeshBasicMaterial({ color: 0xffd7ea });
+      [[4.3, 0], [-4.3, 0], [0, 4.3], [0, -4.3]].forEach(function (op) {
+        var orb = new THREE.Mesh(new THREE.SphereGeometry(0.34, 10, 8), mOrbMat);
+        orb.position.set(op[0], 0.4, op[1]);
+        mOrbs.add(orb);
+      });
+      mMarker.add(mOrbs);
+      mMarker.visible = false;
+      scene.add(mMarker);
+      var mWarned = false; // সময় ফুরানোর সতর্ক টোস্ট একবারই দেখানো হয়
+      var mission = null; // {kind, active, stage, tx, tz, col, colHex, drop, need, base, timeLeft, timeTotal, reward, label}
+      /* ----- মিশনের গন্তব্য: ভবনের কেন্দ্রে নয় — প্রতিটা জায়গার
+         গেটের সামনে, রাস্তা/ফুটপাতের ওপরে, যেখানে পায়ে হেঁটে বা
+         গাড়ি নিয়ে সহজে পৌঁছে দাঁড়ানো যায় (হাসপাতাল-কলেজ-মলের
+         ভিতরে ঢোকা যায় না, তাই গোলটা তাদের গেটের ঠিক সামনে)।
+         ম্যাপের পিন আর মাটির গোলাপি গোল হুবহু একই mission.tx/tz
+         থেকে বসে — ম্যাপ দেখে গেলেই গোলটা সামনে পাওয়া যাবে ----- */
+      var mSpots = [
+        { x: 97, z: 124, name: "কুষ্টিয়া পলিটেকনিক ইনস্টিটিউটের গেট" },
+        { x: -97, z: 0, name: "কুষ্টিয়া সরকারি কলেজের গেট" },
+        { x: -35.5, z: 51, name: "Mim's Avenue শপিং মলের সামনে" },
+        { x: -103, z: -113, name: "আকাশ টাওয়ারের সামনে" },
+        { x: 37, z: 99, name: "কাটাইখানা মোড়" },
+        { x: -66, z: 99, name: "মিছিল চত্বর" },
+        { x: -2, z: -58, name: "দক্ষিণ বাঁকা সড়ক" },
+        { x: 48, z: 16, name: "পূর্ব বাঁকা সড়ক" },
+        { x: -108, z: 100, name: "উত্তর বাঁকা লুপ" },
+        { x: 73, z: -24, name: "কুষ্টিয়া জেনারেল হসপিটালের গেট" },
+        { x: 11, z: 84.5, name: "সনো টাওয়ার ১-এর সামনে" },
+        { x: -23, z: 51, name: "সনো টাওয়ার ২-এর সামনে" },
+        { x: 100.5, z: 51, name: "পপুলার ডায়াগনস্টিকের সামনে" },
+        { x: -39.5, z: 11, name: "লাভলি টাওয়ারের সামনে" },
+        { x: 101, z: -11, name: "পরিমল টাওয়ারের সামনে" },
+        { x: 135, z: 51, name: "ফুড কোর্ট" },
+        { x: -26.5, z: 135, name: "কুষ্টিয়া মজমপুর জামে মসজিদের সামনে" },
+        { x: -26.5, z: -11, name: "কুষ্টিয়া পৌরসভা ভবনের সামনে" },
+        { x: 11, z: -51, name: "গ্যারেজ (মাঝখানেরটা)" },
+        { x: 51, z: 51, name: "গ্যারেজ (উত্তর-পূর্বেরটা)" },
+        { x: -73, z: -51, name: "গ্যারেজ (পশ্চিমেরটা)" }
+      ];
+      function mDistTo(tx, tz) { return Math.hypot(tx - player.position.x, tz - player.position.z); }
+      function mTimeFor(d) { return clamp(Math.round(d / 3.2), 75, 300); }
+      function setMarker(tx, tz) {
+        // গন্তব্যের চিহ্ন সবসময় গোলাপি — মাটির গোল, ওঠানামা করা
+        // বলয় আর হালকা আলোর খুঁটি, দূর থেকেও চোখে পড়ে। গোলটা বসে
+        // ওই জায়গার আসল মাটির উচ্চতায় (রাস্তায় ০, ফুটপাতে ০.৩)
+        mMarker.position.set(tx, groundY(tx, tz, 0), tz);
+        mMarker.visible = true;
+      }
+      function makeMission() {
+        var kind = pick(["visit", "visit", "passenger", "collect", "checks"]);
+        var m = { kind: kind, active: false, stage: 0, tx: null, tz: null, col: "#22d3ee", colHex: 0x22d3ee, drop: null, need: 0, base: 0, timeLeft: 0, timeTotal: 0, reward: 0, label: "" };
+        if (kind === "visit") {
+          var s = pick(mSpots);
+          var d = mDistTo(s.x, s.z);
+          m.tx = s.x; m.tz = s.z;
+          m.reward = 120 + Math.round(d * 0.6);
+          m.timeTotal = m.timeLeft = mTimeFor(d);
+          m.label = pick(["পার্সেল ডেলিভারি", "খাবার ডেলিভারি", "ওষুধ ডেলিভারি", "চিঠি পৌঁছে দাও"]) + ": " + s.name;
+        } else if (kind === "passenger") {
+          var a = pick(mSpots), b = pick(mSpots), guard = 0;
+          while (b === a && guard++ < 8) b = pick(mSpots);
+          var d1 = mDistTo(a.x, a.z);
+          m.tx = a.x; m.tz = a.z; m.col = "#ffc53d"; m.colHex = 0xffc53d;
+          m.drop = { x: b.x, z: b.z, name: b.name };
+          m.reward = 180 + Math.round((d1 + Math.hypot(b.x - a.x, b.z - a.z)) * 0.5);
+          m.timeTotal = m.timeLeft = mTimeFor(d1);
+          m.label = "যাত্রী অপেক্ষা করছে: " + a.name + " — তুলে নাও";
+        } else if (kind === "collect") {
+          m.need = 5; m.timeTotal = m.timeLeft = 120; m.reward = 150;
+          m.label = "টাকার নোট জমাও: ৫টা নোট তোলো";
+        } else {
+          m.need = 2; m.timeTotal = m.timeLeft = 180; m.reward = 250;
+          m.label = "চেকপয়েন্ট রেস: ২টা চেকপয়েন্ট পার হও";
+        }
+        return m;
+      }
+      function showMissionOffer() {
+        mission = makeMission();
+        mMarker.visible = false;
+        mBox.classList.add("show");
+        mText.textContent = mission.label;
+        mMeta.textContent = "পুরস্কার ৳" + bn(mission.reward);
+        mBtn.textContent = "মিশন নাও";
+        mBtn.style.display = "";
+        mBtn2.textContent = "অন্য মিশন";
+      }
+      function startMission() {
+        if (!mission || mission.active) return;
+        mission.active = true;
+        mWarned = false;
+        mission.base = mission.kind === "collect" ? noteCount : checkCount;
+        if (mission.tx != null) {
+          // সময়টা নেওয়ার মুহূর্তের দূরত্ব অনুযায়ী — অফারের সময়ের নয়
+          mission.timeTotal = mission.timeLeft = mTimeFor(mDistTo(mission.tx, mission.tz));
+          setMarker(mission.tx, mission.tz);
+        }
+        // মিশন নিলেই ওপরের স্ট্রিপটা হারিয়ে যায় — খেলার সময়
+        // স্ক্রিনে আর কোনো বাক্স থাকে না
+        mBox.classList.remove("show");
+        sfxClick();
+        if (mission.tx != null) {
+          showToast("মিশন শুরু! ম্যাপের পিনের জায়গায় যাও — গোলাপি গোলটায় দাঁড়ালেই হবে • সময় " + bn(Math.ceil(mission.timeLeft)) + " সেকেন্ড");
+        } else {
+          showToast("মিশন শুরু! সময় " + bn(Math.ceil(mission.timeLeft)) + " সেকেন্ড");
+        }
+      }
+      function finishMission(ok) {
+        if (ok) {
+          money += mission.reward;
+          missionDone++;
+          missionVal.textContent = bn(missionDone);
+          sfxCheck();
+          say("check", 1500);
+          showToast("মিশন শেষ! +৳" + bn(mission.reward));
+          refreshHUD();
+        } else {
+          sfxBump();
+          showToast("মিশন ব্যর্থ! সময় শেষ হয়ে গেছে", true);
+        }
+        showMissionOffer();
+      }
+      function updateMission(dt) {
+        if (!mission || !mission.active) return;
+        mission.timeLeft -= dt;
+        if (mission.timeLeft <= 0) { finishMission(false); return; }
+        // বাক্স তো লুকানোই থাকে — সময় প্রায় শেষ হলে একবার সতর্ক করা হয়
+        if (mission.timeLeft <= 10 && !mWarned) {
+          mWarned = true;
+          showToast("আর মাত্র ১০ সেকেন্ড বাকি!");
+        }
+        if (mission.kind === "collect" || mission.kind === "checks") {
+          var got = (mission.kind === "collect" ? noteCount : checkCount) - mission.base;
+          if (got >= mission.need) finishMission(true);
+          return;
+        }
+        var d = mDistTo(mission.tx, mission.tz);
+        // গোলাপি বলয়টা মাটি থেকে ওপরে উঠে মিলিয়ে যায়, আবার ওঠে;
+        // বলগুলো গোলের ওপর দিয়ে ঘুরতে থাকে, মূল গোলটাও হালকা পালস করে
+        var pu = (performance.now() % 1600) / 1600;
+        mPulse.position.y = 0.4 + pu * 3.4;
+        mPulseMat.opacity = 0.55 * (1 - pu);
+        var psc = 1 + pu * 0.12;
+        mPulse.scale.set(psc, psc, 1);
+        mDisc.material.opacity = 0.26 + 0.1 * Math.sin(performance.now() * 0.005);
+        mOrbs.rotation.y += dt * 1.3;
+        var rsc = 1 + 0.045 * Math.sin(performance.now() * 0.006);
+        mRing.scale.set(rsc, rsc, 1);
+        // গোলটার ভেতরে ঢুকলেই শেষ — পায়ে হেঁটে হোক, গাড়ি নিয়েই হোক
+        // (গাড়ি চালানোর সময় player-এর অবস্থান গাড়ির সাথেই থাকে)
+        if (d < 5) {
+          if (mission.kind === "passenger" && mission.stage === 0) {
+            mission.stage = 1;
+            mission.tx = mission.drop.x; mission.tz = mission.drop.z;
+            mission.label = "যাত্রীকে পৌঁছে দাও: " + mission.drop.name;
+            mission.timeTotal = mission.timeLeft = mTimeFor(mDistTo(mission.tx, mission.tz));
+            mWarned = false;
+            setMarker(mission.tx, mission.tz);
+            sfxCoin();
+            showToast("যাত্রী উঠেছে! এখন গন্তব্যে চলো — ম্যাপের পিন আর গোলাপি গোল দেখো");
+          } else {
+            finishMission(true);
+          }
+        }
+      }
+      function resetMission() { showMissionOffer(); }
+      mBtn.addEventListener("click", function () { startMission(); });
+      mBtn2.addEventListener("click", function () {
+        if (mission && mission.active) { sfxClick(); showToast("মিশন বাদ দিলে"); }
+        showMissionOffer();
+      });
+      window.addEventListener("keydown", function (e) {
+        if (e.code !== "KeyM" || state !== "play") return;
+        if (mission && !mission.active) startMission();
+        else if (mission && mission.active) showMissionOffer();
+      });
+      showMissionOffer();
+
+      /* ---------- পোশাকের দোকান: গেমের টাকা দিয়ে শার্ট, প্যান্ট,
+         জুতা আর ক্যাপ কেনা যায়; কিনে পরলেই চরিত্রের গায়ে সেটা
+         দেখা যায়। একটা শার্টে বাংলাদেশের পতাকার ডিজাইন আছে —
+         সবুজ কাপড়ে লাল গোল সূর্য, ক্যানভাস টেক্সচারে আঁকা ---------- */
+      var SHOP = {
+        shirt: [
+          { id: "shirt0", name: "ডিফল্ট শার্ট", price: 0, color: null, css: "#e8437e" },
+          { id: "shirtBlue", name: "নীল শার্ট", price: 150, color: 0x2f6fd0, css: "#2f6fd0" },
+          { id: "shirtGreen", name: "সবুজ শার্ট", price: 150, color: 0x1f9d55, css: "#1f9d55" },
+          { id: "shirtStripe", name: "ডোরাকাটা শার্ট", price: 250, tex: "stripe", css: "repeating-linear-gradient(0deg,#f4f1de 0 10px,#2f6fd0 10px 20px)" },
+          { id: "shirtCheck", name: "চেক শার্ট", price: 300, tex: "check", css: "repeating-linear-gradient(0deg, rgba(214,40,57,.55) 0 8px, transparent 8px 24px), repeating-linear-gradient(90deg, rgba(20,33,61,.55) 0 8px, transparent 8px 24px), #e8e0cc" },
+          { id: "shirtFlag", name: "বাংলাদেশের পতাকা শার্ট", price: 400, tex: "flag", css: "radial-gradient(circle at 46% 50%, #f42a41 0 30%, transparent 31%), #006a4e" },
+          { id: "shirtGold", name: "সোনালি শার্ট", price: 600, color: 0xd9a821, css: "linear-gradient(135deg,#f6d365,#d9a821)" }
+        ],
+        pants: [
+          { id: "pants0", name: "ডিফল্ট প্যান্ট", price: 0, color: null, css: "#27356e" },
+          { id: "pantsJeans", name: "জিন্স প্যান্ট", price: 200, color: 0x35507a, css: "#35507a" },
+          { id: "pantsBlack", name: "কালো প্যান্ট", price: 180, color: 0x1d1d24, css: "#1d1d24" },
+          { id: "pantsKhaki", name: "খাকি প্যান্ট", price: 220, color: 0xa68a5b, css: "#a68a5b" },
+          { id: "pantsWhite", name: "সাদা প্যান্ট", price: 260, color: 0xefe8d8, css: "#efe8d8" },
+          { id: "pantsCheck", name: "গামছা-চেক প্যান্ট", price: 320, tex: "check", css: "repeating-linear-gradient(0deg, rgba(214,40,57,.55) 0 8px, transparent 8px 24px), repeating-linear-gradient(90deg, rgba(20,33,61,.55) 0 8px, transparent 8px 24px), #e8e0cc" }
+        ],
+        shoes: [
+          { id: "shoes0", name: "ডিফল্ট জুতা", price: 0, color: null, css: "#3a2c20" },
+          { id: "shoesWhite", name: "সাদা স্নিকার", price: 250, color: 0xf2f2f2, css: "#f2f2f2" },
+          { id: "shoesRed", name: "লাল জুতা", price: 300, color: 0xd62828, css: "#d62828" },
+          { id: "shoesBlue", name: "নীল রানিং জুতা", price: 350, color: 0x1d6fd1, css: "#1d6fd1" },
+          { id: "shoesBoot", name: "বাদামি বুট", price: 450, color: 0x6b4423, css: "#6b4423" }
+        ],
+        cap: [
+          { id: "cap0", name: "ডিফল্ট ক্যাপ (টিল)", price: 0, color: 0x19d3c5, css: "#19d3c5" },
+          { id: "capNone", name: "ক্যাপ নেই", price: 0, none: true, css: "repeating-linear-gradient(45deg,#4a4a55 0 6px,#33333d 6px 12px)" },
+          { id: "capRed", name: "লাল ক্যাপ", price: 120, color: 0xe03131, css: "#e03131" },
+          { id: "capBlack", name: "কালো ক্যাপ", price: 150, color: 0x17181c, css: "#17181c" },
+          { id: "capFlag", name: "বাংলাদেশ ক্যাপ", price: 250, tex: "flag", css: "radial-gradient(circle at 46% 50%, #f42a41 0 30%, transparent 31%), #006a4e" },
+          { id: "capGold", name: "সোনালি ক্যাপ", price: 350, color: 0xd9a821, css: "linear-gradient(135deg,#f6d365,#d9a821)" }
+        ]
+      };
+      var owned = { shirt: ["shirt0"], pants: ["pants0"], shoes: ["shoes0"], cap: ["cap0", "capNone"] };
+      var worn = { shirt: "shirt0", pants: "pants0", shoes: "shoes0", cap: "cap0" };
+      var capChosen = false; // খেলোয়াড় নিজে ক্যাপ বেছে নিলে true — তখন লিঙ্গ বদলালেও সেটাই থাকে
+      function shopItem(cat, id) {
+        var list = SHOP[cat] || [];
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+        return list[0];
+      }
+      var texCache = {};
+      function clothTexture(kind) {
+        if (texCache[kind]) return texCache[kind];
+        var c = document.createElement("canvas"); c.width = c.height = 128;
+        var g = c.getContext("2d");
+        if (kind === "flag") {
+          g.fillStyle = "#006a4e"; g.fillRect(0, 0, 128, 128);
+          g.fillStyle = "#f42a41"; g.beginPath(); g.arc(58, 64, 36, 0, 6.3); g.fill();
+        } else if (kind === "stripe") {
+          g.fillStyle = "#f4f1de"; g.fillRect(0, 0, 128, 128);
+          g.fillStyle = "#2f6fd0";
+          for (var sy = 0; sy < 128; sy += 32) g.fillRect(0, sy, 128, 14);
+        } else { // check
+          g.fillStyle = "#e8e0cc"; g.fillRect(0, 0, 128, 128);
+          g.fillStyle = "rgba(214,40,57,.5)";
+          for (var cx1 = 0; cx1 < 128; cx1 += 32) g.fillRect(cx1, 0, 13, 128);
+          g.fillStyle = "rgba(20,33,61,.5)";
+          for (var cy1 = 0; cy1 < 128; cy1 += 32) g.fillRect(0, cy1, 128, 13);
+        }
+        var t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        texCache[kind] = t;
+        return t;
+      }
+      function applyCap(it) {
+        var u = player.userData;
+        if (!u.capParts) {
+          // মেয়ে ক্যারেক্টারের গায়ে আগে ক্যাপ ছিল না — মাথায় নতুন
+          // ক্যাপ বসানো হলো, মাথা নড়লেই ক্যাপও সাথে নড়বে
+          var capMat = new THREE.MeshStandardMaterial({ color: 0x19d3c5, roughness: 0.7 });
+          var ncap = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.178, 0.095, 14), capMat);
+          ncap.position.y = 0.185; ncap.castShadow = true;
+          var nbrim = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.03, 0.19), capMat);
+          nbrim.position.set(0, 0.145, 0.21);
+          u.parts.head.add(ncap); u.parts.head.add(nbrim);
+          u.capParts = [ncap, nbrim]; u.capMat = capMat;
+        }
+        var hide = !it || it.none;
+        u.capParts.forEach(function (m) { m.visible = !hide; });
+        if (!hide) {
+          u.capMat.color.setHex(it.tex ? 0xffffff : (it.color != null ? it.color : 0x19d3c5));
+          u.capMat.map = it.tex ? clothTexture(it.tex) : null;
+          u.capMat.needsUpdate = true;
+        }
+      }
+      function applyOutfit() {
+        var u = player.userData;
+        if (!u.mats) return;
+        var s = shopItem("shirt", worn.shirt);
+        var scol = s.color;
+        if (scol == null) scol = playerGender === "girl" ? 0xef476f : 0xe8437e;
+        u.mats.shirt.color.setHex(s.tex ? 0xffffff : scol);
+        u.mats.shirt.map = s.tex ? clothTexture(s.tex) : null;
+        u.mats.shirt.needsUpdate = true;
+        var p = shopItem("pants", worn.pants);
+        var pcol = p.color;
+        if (pcol == null) pcol = playerGender === "girl" ? 0x7b2ff7 : 0x27356e;
+        u.mats.pants.color.setHex(p.tex ? 0xffffff : pcol);
+        u.mats.pants.map = p.tex ? clothTexture(p.tex) : null;
+        u.mats.pants.needsUpdate = true;
+        var sh = shopItem("shoes", worn.shoes);
+        if (sh.color != null) u.mats.shoe.color.setHex(sh.color);
+        // মেয়ে ক্যারেক্টার ডিফল্টে খালি মাথায় থাকে — নিজে ক্যাপ
+        // না বাছলে ডিফল্ট ক্যাপটা তার গায়ে ওঠে না
+        var capItem = shopItem("cap", worn.cap);
+        if (playerGender === "girl" && worn.cap === "cap0" && !capChosen) capItem = shopItem("cap", "capNone");
+        applyCap(capItem);
+      }
+      var shopWrap = document.getElementById("shopWrap");
+      var shopGrid = document.getElementById("shopGrid");
+      var shopCat = "shirt";
+      function renderShop() {
+        document.getElementById("shopMoney").textContent = "তোমার টাকা: ৳" + bn(money);
+        var tabs = document.querySelectorAll("#shopTabs .tgl");
+        for (var ti = 0; ti < tabs.length; ti++) tabs[ti].classList.toggle("sel", tabs[ti].getAttribute("data-cat") === shopCat);
+        shopGrid.innerHTML = "";
+        SHOP[shopCat].forEach(function (it) {
+          var has = owned[shopCat].indexOf(it.id) >= 0;
+          var wearing = worn[shopCat] === it.id;
+          var d = document.createElement("div");
+          d.className = "shopItem" + (wearing ? " wornNow" : "");
+          d.innerHTML = '<div class="sw"></div><div class="nm"></div><div class="pr"></div><button type="button" class="shopBtn"></button>';
+          d.querySelector(".sw").style.background = it.css;
+          d.querySelector(".nm").textContent = it.name;
+          d.querySelector(".pr").textContent = has ? "কেনা হয়েছে" : "দাম ৳" + bn(it.price);
+          var b = d.querySelector("button");
+          b.textContent = wearing ? "পরা আছে ✓" : has ? "পরো" : "কেনো";
+          b.disabled = wearing;
+          (function (cat, item) {
+            b.addEventListener("click", function () { shopBuyWear(cat, item); });
+          })(shopCat, it);
+          shopGrid.appendChild(d);
+        });
+      }
+      function shopBuyWear(cat, it) {
+        if (owned[cat].indexOf(it.id) < 0) {
+          if (money < it.price) { showToast("টাকা কম আছে! আরও ৳" + bn(it.price - money) + " জমাও", true); return; }
+          money -= it.price;
+          owned[cat].push(it.id);
+          sfxCoin();
+          showToast(it.name + " কিনলে!");
+        } else {
+          sfxClick();
+        }
+        worn[cat] = it.id;
+        if (cat === "cap") capChosen = true;
+        applyOutfit();
+        refreshHUD();
+        renderShop();
+        saveGame();
+      }
+      function openShop() { if (state !== "play") return; renderShop(); shopWrap.classList.add("open"); sfxClick(); }
+      function closeShop() { shopWrap.classList.remove("open"); }
+      document.getElementById("tglShop").addEventListener("click", openShop);
+      document.getElementById("btnShopClose").addEventListener("click", function () { sfxClick(); closeShop(); });
+      shopWrap.addEventListener("click", function (e) { if (e.target === shopWrap) closeShop(); });
+      var shopTabBtns = document.querySelectorAll("#shopTabs .tgl");
+      for (var stbi = 0; stbi < shopTabBtns.length; stbi++) {
+        (function (btn) {
+          btn.addEventListener("click", function () { shopCat = btn.getAttribute("data-cat"); sfxClick(); renderShop(); });
+        })(shopTabBtns[stbi]);
+      }
+      window.addEventListener("keydown", function (e) {
+        if (state !== "play") return;
+        if (e.code === "KeyB") { if (shopWrap.classList.contains("open")) closeShop(); else openShop(); }
+        if (e.code === "Escape") closeShop();
+      });
+      applyOutfit();
+
+      /* ---------- অটো-সেভ: টাকা, অবস্থান, শেষ করা মিশন আর কেনা/পরা
+         পোশাক ব্রাউজারে (localStorage) নিজে নিজে সেভ হয়। গেম আবার
+         খুললে স্টার্ট স্ক্রিনে "আগের খেলা চালিয়ে যাও" আর "নতুন খেলা"
+         — দুটো অপশনই থাকে। সেভ থাকা অবস্থায় না বেছে খেলা শুরু
+         করলে পুরোনো সেভ যেন মুছে না যায়, তাই progressActive
+         পতাকা ছাড়া অটো-সেভ লেখে না ---------- */
+      var SAVE_KEY = "cityRun3d.save.v1";
+      var savedData = null;
+      try { savedData = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch (e) { savedData = null; }
+      if (savedData && typeof savedData.money !== "number") savedData = null;
+      var progressActive = !savedData;
+      function saveGame() {
+        if (!progressActive) return;
+        try {
+          var ap = (typeof actorPos === "function") ? actorPos() : player.position;
+          localStorage.setItem(SAVE_KEY, JSON.stringify({
+            money: money, notes: noteCount, checks: checkCount, missions: missionDone,
+            x: Math.round(ap.x * 10) / 10, z: Math.round(ap.z * 10) / 10,
+            heading: playerState.heading, gender: playerGender, name: playerName,
+            owned: owned, worn: worn, capChosen: capChosen
+          }));
+        } catch (e) {}
+      }
+      setInterval(function () { if (state === "play") saveGame(); }, 4000);
+      window.addEventListener("beforeunload", function () { if (state === "play") saveGame(); });
+      function menuEnter() {
+        if (savedData) document.getElementById("btnContinue").click();
+        else document.getElementById("btnStart").click();
+      }
+      var btnContinueEl = document.getElementById("btnContinue");
+      var btnStartEl = document.getElementById("btnStart");
+      if (savedData) {
+        btnContinueEl.style.display = "block";
+        var saveInfoEl = document.getElementById("saveInfo");
+        saveInfoEl.style.display = "block";
+        saveInfoEl.textContent = "তোমার আগের খেলা সেভ করা আছে — টাকা ৳" + bn(savedData.money | 0) + ", শেষ করা মিশন " + bn(savedData.missions | 0) + "টা, পরা পোশাকসহ সব আগের মতোই পাবে।";
+        btnStartEl.textContent = "নতুন খেলা শুরু করো";
+      }
+      btnContinueEl.addEventListener("click", function () {
+        if (!savedData) return;
+        money = savedData.money | 0;
+        noteCount = savedData.notes | 0;
+        checkCount = savedData.checks | 0;
+        missionDone = savedData.missions | 0;
+        if (savedData.owned) owned = savedData.owned;
+        if (savedData.worn) worn = savedData.worn;
+        capChosen = !!savedData.capChosen;
+        selectedGender = savedData.gender === "girl" ? "girl" : "boy";
+        refreshCharPick();
+        if (savedData.name) document.getElementById("nameInput").value = savedData.name;
+        missionVal.textContent = bn(missionDone);
+        progressActive = true;
+        startGame();
+        // startGame শুরুর জায়গায় বসায় — সেভ করা জায়গায় ফিরিয়ে বসাও
+        player.position.set(savedData.x != null ? savedData.x : 31, 0, savedData.z != null ? savedData.z : 31);
+        playerState.heading = savedData.heading != null ? savedData.heading : Math.PI;
+        camYaw = 0;
+        applyOutfit();
+        refreshHUD();
+        showToast("আগের খেলা চালিয়ে যাচ্ছো — ফিরে আসায় স্বাগতম!");
+      });
+      var newArm = false;
+      btnStartEl.removeEventListener("click", startGame);
+      btnStartEl.addEventListener("click", function () {
+        if (savedData && !newArm) {
+          newArm = true;
+          btnStartEl.textContent = "নিশ্চিত তো? পুরোনো সেভ মুছে যাবে — নতুন খেলতে আবার চাপো";
+          return;
+        }
+        if (savedData) {
+          try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+          savedData = null;
+        }
+        progressActive = true;
+        startGame();
+      });
+
+      /* ---------- মিশনের গন্তব্য এখন শুধু ম্যাপে: রাস্তার ওপর কোনো
+         দাগ বা তীরচিহ্ন নেই — মিনিম্যাপ ও বড় ম্যাপে গন্তব্যে লাল
+         বাতি জ্বলে-নেভে, আর জায়গাটায় গোলাপি গোল ওঠে; খেলোয়াড়
+         নিজের ইচ্ছামতো যেকোনো রাস্তা দিয়ে যেতে পারে ---------- */
+      function actorPos() { return driving ? driving.mesh.position : player.position; }
+
       function updateThrown(dt) {
         // flying off the bike: tumble through the air, land, stand still
         thrown.t += dt;
@@ -6873,12 +8065,12 @@
         thrown.vz *= Math.pow(0.1, dt);
         collideCircle(player.position, 0.55);
         var k = clamp(thrown.t / 0.85, 0, 1);
-        player.position.y = groundY(player.position.x, player.position.z) + Math.sin(k * Math.PI) * 1.6;
+        player.position.y = groundY(player.position.x, player.position.z, player.position.y) + Math.sin(k * Math.PI) * 1.6;
         player.rotation.y = playerState.heading;
         player.rotation.x = -k * Math.PI * 2;
         if (k >= 1) {
           player.rotation.x = 0;
-          player.position.y = groundY(player.position.x, player.position.z);
+          player.position.y = groundY(player.position.x, player.position.z, player.position.y);
           thrown = null;
           stunT = 1.3; // a beat standing still — he does NOT run off by himself
           animatePerson(player, 0, 0);
@@ -6963,9 +8155,36 @@
         }
         bumpCooldown -= dt;
         pedHitCd -= dt;
-        player.position.y = groundY(player.position.x, player.position.z) + (moving ? Math.abs(Math.sin(playerState.walkPhase)) * 0.07 : 0);
+        // মাটির উচ্চতা অনুসরণ: ওপরে ওঠা আর ছোট ধাপে নামা সাথে সাথে হয়,
+        // কিন্তু বড় ধাপে নিচে গেলে (ব্রিজের ধার, উঁচু জায়গার কিনারা)
+        // চরিত্র টেলিপোর্ট হয়ে পড়ে না — অভিকর্ষে সত্যিকারের মতো পড়ে
+        // গিয়ে মাটিতে নামে। এটাই ওঠা-নামার গ্লিচের মূল ঠিক।
+        var targetY = groundY(player.position.x, player.position.z, player.position.y) + (moving ? Math.abs(Math.sin(playerState.walkPhase)) * 0.07 : 0);
+        if (targetY >= player.position.y - 0.45) {
+          player.position.y = targetY;
+          playerVY = 0;
+        } else {
+          playerVY = Math.max(playerVY - 26 * dt, -17);
+          player.position.y += playerVY * dt;
+          if (player.position.y <= targetY) {
+            player.position.y = targetY;
+            playerVY = 0;
+            if (!reducedMotion) shake = Math.max(shake, 0.1);
+          }
+        }
         player.rotation.y = playerState.heading;
+        // হাঁটার সময় শরীর সামান্য সামনে ঝুঁকে থাকে, দৌড়ালে আরও বেশি —
+        // হঠাৎ না বদলে ধীরে ধীরে ঝোঁক আসে-যায়, যাতে চলাটা জীবন্ত লাগে
+        var leanTgt = moving ? (sprint ? 0.1 : 0.04) : 0;
+        playerLean += (leanTgt - playerLean) * Math.min(1, dt * 7);
+        player.rotation.x = playerLean;
         animatePerson(player, playerState.walkPhase, moving ? 0.62 : 0);
+        // দাঁড়িয়ে থাকলেও বুক ওঠানামা করে — নিঃশ্বাসের মতো হালকা নড়াচড়া
+        var pchest = player.userData.parts.chest;
+        if (pchest) {
+          var brA = Math.sin(performance.now() * 0.0016) * (moving ? 0.006 : 0.02);
+          pchest.scale.set(1 + brA * 0.5, 1 + brA, 0.68 * (1 + brA * 0.7));
+        }
         if (!moving) animatePerson(player, 0, 0);
         if (aimT > 0) {
           // firing pose: right arm levels the pistol at the target, left
@@ -7010,6 +8229,40 @@
         var fx = -Math.sin(c.heading), fz = -Math.cos(c.heading);
         c.mesh.position.x += fx * c.speed * dt;
         c.mesh.position.z += fz * c.speed * dt;
+        // গাড়ি দিয়ে মানুষকে ধাক্কা: গাড়ি থামে না — মানুষটা ছিটকে
+        // পড়ে যায়; বেশি গতিতে ধাক্কা লাগলে মারাই যায় (টাকা রাস্তায়
+        // পড়ে থাকে), কম গতিতে পড়ে গিয়ে কিছুক্ষণ পর উঠে দাঁড়ায়।
+        // রাস্তায় পড়ে থাকা লোককে চাপা দিলেও সে মারা যায়। পুলিশ এই
+        // তালিকায় নেই — পুলিশ আগের মতোই অভেদ্য। এই পরীক্ষা দেয়ালের
+        // ধাক্কার আগেই হয়, যাতে বসা/শুয়ে থাকা ভিক্ষুকের (যাদের পায়ের
+        // কাছে ছোট কলাইডার আছে) গায়েও গাড়ি পৌঁছাতে পারে — ধাক্কা
+        // লাগলেই সেই কলাইডার সরিয়ে দেওয়া হয়
+        if (driving === c) {
+          [peds, roadPeds, protestPeds, ejected, curvePeds, beggars].forEach(function (list) {
+            list.forEach(function (p) {
+              if (!p || p.dead || (p.hitCd > 0)) return;
+              var pdx = c.mesh.position.x - p.mesh.position.x, pdz = c.mesh.position.z - p.mesh.position.z;
+              var reach = (c.colR || 2.2) * 0.85 + 0.85;
+              if (pdx * pdx + pdz * pdz >= reach * reach || Math.abs(c.speed) <= 3) return;
+              var spd = Math.abs(c.speed);
+              p.hitCd = 1.1;
+              if (p.col) {
+                var ci9 = colliders.indexOf(p.col);
+                if (ci9 >= 0) colliders.splice(ci9, 1);
+                p.col = null;
+              }
+              flashPed(p.mesh);
+              sfxBump(); say("bump", 7000);
+              if (!reducedMotion) shake = Math.max(shake, 0.4);
+              damageCar(c, 2);
+              c.speed *= 0.72; // একটা ঝাঁকুনি মাত্র — গাড়ি থেমে যায় না
+              if (p.down) { killPed(p); return; } // রাস্তায় পড়ে ছিল — চাপা পড়ে মারা গেল
+              p.hp -= spd > 15 ? 200 : 60;
+              if (p.hp <= 0) killPed(p);
+              else { p.down = true; p.downT = rand(3, 5); showToast("লোকটা ছিটকে পড়ে গেছে!"); }
+            });
+          });
+        }
         var hit = collideCircle(c.mesh.position, c.isBike ? 1.05 : 1.7);
         if (hit && Math.abs(c.speed) > 7) {
           sfxBump(); say("bump", 9000);
@@ -7060,11 +8313,11 @@
                 flashPed(su.h.mesh);
                 su.h.hp -= 70;
                 if (su.h.hp <= 0) { killPed(su.h); }
-                else { su.h.stunT = 0.9; showToast("ফেরিওয়ালাকে ধাক্কা দিলে!"); }
+                else { su.h.down = true; su.h.downT = rand(3, 5); showToast("ফেরিওয়ালা ছিটকে পড়ে গেছে!"); }
                 sfxBump(); say("bump", 7000);
                 if (!reducedMotion) shake = Math.max(shake, 0.35);
-                damageCar(c, 3);
-                c.speed *= 0.5;
+                damageCar(c, 2);
+                c.speed *= 0.72;
               }
               var cp2 = su.h.cart.position;
               var cdx3 = c.mesh.position.x - cp2.x, cdz3 = c.mesh.position.z - cp2.z;
@@ -7100,28 +8353,6 @@
               }
             }
           }
-        }
-        // গাড়ি দিয়ে মানুষকে মারলেও সে পড়ে যায় — মারা গেলে আর ওঠে
-        // না, তার টাকা রাস্তায় পড়ে থাকে তোলার জন্য
-        if (driving === c) {
-          [peds, roadPeds, protestPeds, ejected, curvePeds, beggars].forEach(function (list) {
-            list.forEach(function (p) {
-              if (!p || p.down || p.dead || (p.hitCd > 0)) return;
-              var pdx = c.mesh.position.x - p.mesh.position.x, pdz = c.mesh.position.z - p.mesh.position.z;
-              var reach = (c.colR || 2.2) * 0.85 + 0.85;
-              if (pdx * pdx + pdz * pdz < reach * reach && Math.abs(c.speed) > 3) {
-                p.hitCd = 1.1;
-                p.hp -= 60;
-                flashPed(p.mesh);
-                sfxBump(); say("bump", 7000);
-                if (!reducedMotion) shake = Math.max(shake, 0.4);
-                damageCar(c, 3);
-                c.speed *= 0.45;
-                if (p.hp <= 0) killPed(p);
-                else { p.stunT = 0.9; showToast("লোকটাকে ধাক্কা দিলে!"); }
-              }
-            });
-          });
         }
         c.mesh.rotation.y = c.heading;
         var wr = c.speed * dt / 0.38;
@@ -7199,9 +8430,12 @@
         });
         updateStreetLife(dt, t);
         updateBeggars(dt);
+        updateAnimals(dt, t);
         updateCurveWorld(dt, t);
         updateSpecialVehicles(dt, t);
         updateCampusPeople(dt, t);
+        updateMallShoppers(dt, t);
+        updateGarages(dt);
         updateBridgeWalkers(dt);
         updateFoodPeople(dt, t);
         updateSkyLife(dt, t);
@@ -7259,7 +8493,7 @@
           c.mesh.userData.wheels.forEach(function (w) { w.rotation.x += wr; });
           if (c.kind === "bus" && c.route && es > 0 && state === "play") {
             // the helper shouts his destination as the bus rolls — only
-            // audible (and subtitled) when the bus is near the player
+            // audible (sound only, no on-screen text) when the bus is near the player
             c.callT -= dt;
             if (c.callT <= 0) {
               c.callT = rand(9, 15);
@@ -7290,7 +8524,8 @@
           o.mesh.position.y += (ty - o.mesh.position.y) * Math.min(1, dt * 3);
           if (o.burning && !o.burnt && state === "play") {
             // on fire below 10%: the car's life drains away, then it blasts
-            o.damage = Math.min(100, o.damage + dt * 4);
+            // (drain slowed down too — a burning car lasts much longer now)
+            o.damage = Math.min(100, o.damage + dt * 1.6);
             if (o === driving) refreshHUD();
             if (o.damage >= 100) explode(o);
           }
@@ -7326,7 +8561,7 @@
             ed.phase += dt * 6;
             ed.mesh.position.x += Math.sin(ed.heading) * 2.3 * dt;
             ed.mesh.position.z += Math.cos(ed.heading) * 2.3 * dt;
-            ed.mesh.position.y = groundY(ed.mesh.position.x, ed.mesh.position.z) + Math.abs(Math.sin(ed.phase)) * 0.05;
+            ed.mesh.position.y = groundY(ed.mesh.position.x, ed.mesh.position.z, ed.mesh.position.y) + Math.abs(Math.sin(ed.phase)) * 0.05;
             animatePerson(ed.mesh, ed.phase, 0.5);
           }
           if (ed.life <= 0) { scene.remove(ed.mesh); ejected.splice(edi, 1); }
@@ -7478,6 +8713,7 @@
             if (aimT > 0) aimT -= dt;
             checkPickups();
             updateDonatePrompt();
+            updateMission(dt);
             playSeconds += dt;
             if ((mmTick & 3) === 0) refreshHUD();
             updateAmbience(dt);
