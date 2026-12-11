@@ -4597,62 +4597,154 @@
         makeGate(["আপনার প্রিয় মানুষকে", "সময় দিন"], "#fff3d6", "#7a4a12", "#ff8c42", false, -31, 70, 0);
       })();
 
-      /* ----- আকাশের নিজের বড় ওভারহেড ব্যানার: খেলা শুরুর জায়গা
-         (31, 31) থেকে সোজা সামনে প্রধান সড়কের ওপর টানানো, যাতে
-         খেলা শুরু করলেই চোখে পড়ে — বাম পাশে তার আসল ছবি
-         (নেভি স্যুট, লাল টাই পরা পোর্ট্রেট), পাশে বড় করে নাম ----- */
-      (function akashGate() {
-        var akashBigImg = new Image();
-        var bc = document.createElement("canvas"); bc.width = 2560; bc.height = 400;
-        var btex = new THREE.CanvasTexture(bc);
-        btex.colorSpace = THREE.SRGBColorSpace;
-        btex.anisotropy = 4;
-        function drawAkashBanner() {
-          var g = bc.getContext("2d");
-          g.fillStyle = "#0d2149"; g.fillRect(0, 0, 2560, 400);
-          g.strokeStyle = "#ffd23f"; g.lineWidth = 12; g.strokeRect(14, 14, 2532, 372);
-          if (akashBigImg.complete && akashBigImg.naturalWidth > 0) {
-            var iw = akashBigImg.naturalWidth, ih = akashBigImg.naturalHeight;
-            var tw = 300, th = 336, ratio = tw / th;
-            var sw = iw, sh = iw / ratio;
-            if (sh > ih) { sh = ih; sw = ih * ratio; }
-            g.save();
-            g.beginPath(); g.rect(40, 32, tw, th); g.clip();
-            g.drawImage(akashBigImg, (iw - sw) / 2, (ih - sh) * 0.15, sw, sh, 40, 32, tw, th);
-            g.restore();
-            g.strokeStyle = "#ffd23f"; g.lineWidth = 7; g.strokeRect(40, 32, tw, th);
+      /* ----- আকাশের বড় ছবির ব্যানার শহরের কয়েকটা জায়গায় -----
+         তার আসল পোর্ট্রেট (নেভি স্যুট, লাল টাই — assets/akash-banner.png)
+         বড় করে, পাশে/নিচে বড় করে নাম "মোঃ আরিফুল ইসলাম আকাশ":
+         ১) খেলা শুরুর সামনে মূল রাস্তার ওভারহেড ব্যানার (আগের চেয়ে বড়)
+         ২) শহরের আরেকটা বড় মোড়ে ওভারহেড ব্যানার
+         ৩) আকাশ টাওয়ারের দুই দেয়ালে বিশাল পোর্ট্রেট ব্যানার
+         ৪) শপিং মলের প্রবেশমুখের ওপরে বড় ব্যানার
+         ৫) কুষ্টিয়া পলিটেকনিকের গেটের বাইরে রাস্তার পাশে বিলবোর্ড
+         ছবি সব জায়গায় আসল অনুপাতে (cover-crop) বসে, চ্যাপ্টা হয় না। */
+      (function akashBigBanners() {
+        var NAME = "মোঃ আরিফুল ইসলাম আকাশ";
+        var img = new Image();
+        var redraws = [];
+        img.onload = function () { redraws.forEach(function (f) { f(); }); };
+        img.src = "assets/akash-banner.png";
+
+        // ছবি আসল অনুপাত ঠিক রেখে নির্দিষ্ট জায়গা ভরে বসায়
+        function drawPhoto(g, x, y, w, h, focusY) {
+          if (!(img.complete && img.naturalWidth > 0)) {
+            g.fillStyle = "#16305e"; g.fillRect(x, y, w, h);
+            return;
           }
-          g.textAlign = "center"; g.textBaseline = "middle";
-          var name = "মোঃ আরিফুল ইসলাম আকাশ";
-          var fs = 190;
+          var iw = img.naturalWidth, ih = img.naturalHeight, ratio = w / h;
+          var sw = iw, sh = iw / ratio;
+          if (sh > ih) { sh = ih; sw = ih * ratio; }
+          g.save();
+          g.beginPath(); g.rect(x, y, w, h); g.clip();
+          g.drawImage(img, (iw - sw) / 2, (ih - sh) * (focusY || 0), sw, sh, x, y, w, h);
+          g.restore();
+          g.strokeStyle = "#ffd23f"; g.lineWidth = 8; g.strokeRect(x, y, w, h);
+        }
+        function fitFont(g, text, maxW, start) {
+          var fs = start;
           g.font = "800 " + fs + "px 'Hind Siliguri', sans-serif";
-          while (g.measureText(name).width > 2080 && fs > 60) {
+          while (g.measureText(text).width > maxW && fs > 40) {
             fs -= 4;
             g.font = "800 " + fs + "px 'Hind Siliguri', sans-serif";
           }
-          g.fillStyle = "#ffffff";
-          g.fillText(name, 1430, 200);
-          btex.needsUpdate = true;
+          return fs;
         }
-        akashBigImg.onload = drawAkashBanner;
-        akashBigImg.src = "assets/akash-banner.png";
-        drawAkashBanner();
-        posterRedraws.push(drawAkashBanner);
-        var grp = new THREE.Group();
-        var poleM = new THREE.MeshStandardMaterial({ color: 0x6b4f35, roughness: 0.9 });
-        var span = ROAD + 7; // poles on the two sidewalks, banner over the road
-        [-span / 2, span / 2].forEach(function (px) {
-          var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.21, 10.4, 8), poleM);
-          pole.position.set(px, 5.2, 0); pole.castShadow = true; grp.add(pole);
-          addCollider(31 + px, 6, 0.7, 0.7);
+        function bannerCanvas(w, h, draw) {
+          var c = document.createElement("canvas"); c.width = w; c.height = h;
+          var tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = 8;
+          function render() {
+            var g = c.getContext("2d");
+            g.fillStyle = "#0d2149"; g.fillRect(0, 0, w, h);
+            g.strokeStyle = "#ffd23f"; g.lineWidth = 14;
+            g.strokeRect(16, 16, w - 32, h - 32);
+            g.textAlign = "center"; g.textBaseline = "middle";
+            draw(g);
+            tex.needsUpdate = true;
+          }
+          render();
+          redraws.push(render);
+          posterRedraws.push(render);
+          return tex;
+        }
+        // চওড়া ব্যানার (ওভারহেড): বামে বড় ছবি, ডানে এক লাইনে বড় নাম
+        var wideTex = bannerCanvas(2300, 540, function (g) {
+          drawPhoto(g, 40, 24, 440, 492, 0.08);
+          g.fillStyle = "#ffffff";
+          fitFont(g, NAME, 1720, 218);
+          g.fillText(NAME, 1395, 272);
         });
-        var edgeM = new THREE.MeshStandardMaterial({ color: 0x3a3f47, roughness: 0.7 });
-        var faceM = new THREE.MeshStandardMaterial({ map: btex, roughness: 0.75 });
-        var banner = new THREE.Mesh(new THREE.BoxGeometry(span, 3.6, 0.12),
-          [edgeM, edgeM, edgeM, edgeM, faceM, faceM]);
-        banner.position.y = 7.9; banner.castShadow = true; grp.add(banner);
-        grp.position.set(31, 0, 6);
-        scene.add(grp);
+        // লম্বা ব্যানার (টাওয়ার/বিলবোর্ড): ওপরে পুরো ছবি, নিচে বড় নাম
+        var portraitTex = bannerCanvas(1024, 1600, function (g) {
+          drawPhoto(g, 52, 48, 920, 1150, 0);
+          g.fillStyle = "#ffffff";
+          fitFont(g, "মোঃ আরিফুল ইসলাম", 920, 152);
+          g.fillText("মোঃ আরিফুল ইসলাম", 512, 1332);
+          g.fillStyle = "#ffd23f";
+          fitFont(g, "আকাশ", 920, 205);
+          g.fillText("আকাশ", 512, 1492);
+        });
+        // মলের ব্যানার: বামে বড় ছবি, ডানে দুই লাইনে বড় নাম
+        var mallTex = bannerCanvas(2048, 1328, function (g) {
+          drawPhoto(g, 48, 44, 992, 1240, 0);
+          g.fillStyle = "#ffffff";
+          fitFont(g, "মোঃ আরিফুল", 900, 200);
+          g.fillText("মোঃ আরিফুল", 1548, 520);
+          g.fillStyle = "#ffd23f";
+          fitFont(g, "ইসলাম আকাশ", 900, 200);
+          g.fillText("ইসলাম আকাশ", 1548, 790);
+        });
+        function faceMat(tex) {
+          return new THREE.MeshStandardMaterial({
+            map: tex, roughness: 0.65,
+            emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.32
+          });
+        }
+        var edgeM = new THREE.MeshStandardMaterial({ color: 0x0d2149, roughness: 0.7 });
+        var poleM = new THREE.MeshStandardMaterial({ color: 0x6b4f35, roughness: 0.9 });
+
+        // রাস্তার ওপর টানানো বড় ওভারহেড ব্যানার (দুই পাশেই পড়া যায়)
+        function overheadBanner(x, z, ry) {
+          var grp = new THREE.Group();
+          var span = ROAD + 7; // খুঁটি দুই পাশের ফুটপাতে, ব্যানার রাস্তার ওপরে
+          [-span / 2, span / 2].forEach(function (px) {
+            var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 13.4, 8), poleM);
+            pole.position.set(px, 6.7, 0); pole.castShadow = true; grp.add(pole);
+            addCollider(x + px * Math.cos(ry), z - px * Math.sin(ry), 0.7, 0.7);
+          });
+          var fm = faceMat(wideTex);
+          var banner = new THREE.Mesh(new THREE.BoxGeometry(span, 5.4, 0.12),
+            [edgeM, edgeM, edgeM, edgeM, fm, fm]);
+          banner.position.y = 9.9; banner.castShadow = true; grp.add(banner);
+          grp.position.set(x, 0, z);
+          grp.rotation.y = ry;
+          scene.add(grp);
+        }
+        // খেলা শুরুর জায়গা (31, 31) থেকে সোজা সামনে প্রধান সড়কের ওপরে
+        overheadBanner(31, 6, 0);
+        // শহরের দক্ষিণ-পূর্বের বড় মোড়ের কাছে আরেকটা ওভারহেড ব্যানার
+        overheadBanner(93, -18, 0);
+
+        // আকাশ টাওয়ার (-113, -113): মোড়ের দিকে দুই দেয়ালেই বিশাল ব্যানার
+        [[-113, -104.32, 0], [-104.32, -113, Math.PI / 2]].forEach(function (f) {
+          var p = new THREE.Mesh(new THREE.PlaneGeometry(12.8, 20), faceMat(portraitTex));
+          p.position.set(f[0], 17.6, f[1]);
+          p.rotation.y = f[2];
+          scene.add(p);
+        });
+
+        // শপিং মল (-51, 51): প্রবেশমুখের (পূর্ব দিক) ওপরে বড় ব্যানার
+        var mallBanner = new THREE.Mesh(new THREE.PlaneGeometry(17, 11), faceMat(mallTex));
+        mallBanner.position.set(-37.32, 10.2, 51);
+        mallBanner.rotation.y = Math.PI / 2;
+        scene.add(mallBanner);
+
+        // কুষ্টিয়া পলিটেকনিকের গেটের বাইরে রাস্তার পাশে বড় বিলবোর্ড
+        // (গেট x=101, z=124; বিলবোর্ডটা গেটের দক্ষিণে দেয়ালের সামনে,
+        //  দুই পাশ থেকেই ছবি আর নাম পড়া যায়)
+        (function gateBillboard() {
+          var grp = new THREE.Group();
+          [-2.3, 2.3].forEach(function (pz) {
+            var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 4.6, 8), poleM);
+            pole.position.set(0, 2.3, pz); pole.castShadow = true; grp.add(pole);
+            addCollider(100.4, 111 + pz, 0.7, 0.7);
+          });
+          var fm = faceMat(portraitTex);
+          var board = new THREE.Mesh(new THREE.BoxGeometry(0.16, 9.5, 6.1),
+            [fm, fm, edgeM, edgeM, edgeM, edgeM]);
+          board.position.y = 7.9; board.castShadow = true; grp.add(board);
+          grp.position.set(100.4, 0, 111);
+          scene.add(grp);
+        })();
       })();
 
       /* ----- poster poles at street corners: a pole plastered with
