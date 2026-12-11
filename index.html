@@ -229,12 +229,8 @@
       @media (prefers-reduced-motion: reduce) { #rotatePrompt .rpIcon { animation: none; } }
       #rotatePrompt .rpTitle { font-size: 21px; font-weight: 800; }
       #rotatePrompt .rpText { font-size: 15px; color: #cfc4e8; max-width: 300px; line-height: 1.55; }
-      #btnRotateOk {
-        margin-top: 6px; padding: 9px 20px; border-radius: 999px; cursor: pointer;
-        font-family: inherit; font-size: 14px; font-weight: 700; color: #cfc4e8;
-        background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.3);
-      }
-      #rotatePrompt.gone { display: none !important; }
+      /* খাড়া করে খেলার কোনো উপায় নেই — আড়াআড়ি না করা পর্যন্ত
+         এই পর্দাটাই থাকবে, গেমও থেমে থাকবে (frame()-এ pause) */
       @media (orientation: portrait) and (max-width: 700px) {
         body.touch #rotatePrompt { display: flex; }
       }
@@ -459,8 +455,7 @@
         <path d="M60 17l-1.5 8L51 22.5z" fill="#ff8fb8"/>
       </svg>
       <div class="rpTitle">ফোনটা আড়াআড়ি করে ধরো</div>
-      <div class="rpText">ল্যান্ডস্কেপ মোডে স্ক্রিন বড় আর চওড়া হয় — দুই পাশে কন্ট্রোল থাকে, মাঝখানে পুরো রাস্তা পরিষ্কার দেখা যায়, কোন দিকে যেতে হবে সহজে বোঝা যায়।</div>
-      <button id="btnRotateOk" type="button">এভাবেই খেলবো</button>
+      <div class="rpText">খাড়া করে ধরে এই গেম খেলা যাবে না। ফোনটা আড়াআড়ি (ল্যান্ডস্কেপ) করে ধরলেই খেলা শুরু হবে — দুই পাশে কন্ট্রোল থাকবে, মাঝখানে পুরো রাস্তা পরিষ্কার দেখা যাবে।</div>
     </div>
 
     <div class="cardWrap" id="startCard">
@@ -682,15 +677,18 @@
         colliders.push(colObj);
         return colObj;
       }
-      /* ---------- ফুট ওভারব্রিজের তথ্য: দুটো ওভারব্রিজ — একটা পপুলার
-         ডায়াগনস্টিকের সামনে x=93 রাস্তার ওপর (আগে এটা কুষ্টিয়া
-         পলিটেকনিক ইনস্টিটিউটের গেটের সামনে ছিল — সেখান থেকে সরিয়ে
-         এখানে আনা হয়েছে), আরেকটা কুষ্টিয়া সরকারি কলেজের গেটের সামনে
-         x=-93 রাস্তার ওপর। সিঁড়ি বেয়ে উঠে ডেক দিয়ে রাস্তা পার
-         হওয়া যায় ---------- */
+      /* ---------- মীর মোশাররফ হোসেন রোড: আসল কুষ্টিয়ার মতোই সব
+         জায়গা এক সোজা রাস্তায় (গেমে x=93 রাস্তাটা, উত্তর থেকে দক্ষিণে
+         আসল ম্যাপের উত্তর-পশ্চিম থেকে দক্ষিণ-পূর্ব সিরিয়াল):
+         কলেজ মোড় (পপুলার ডায়াগনস্টিক + সনো টাওয়ার ১ ও ২) →
+         কুষ্টিয়া সরকারি কলেজ → কাটাইখানা মোড় (পলিটেকনিকের
+         উত্তর-পশ্চিম কোণের মোড়টাই) → কুষ্টিয়া পলিটেকনিক ইনস্টিটিউট।
+         দুটো ফুট ওভারব্রিজই এই রাস্তার ওপর: একটা কলেজ মোড়ে পপুলার
+         ডায়াগনস্টিকের সামনে, আরেকটা সরকারি কলেজের গেটের সামনে।
+         সিঁড়ি বেয়ে উঠে ডেক দিয়ে রাস্তা পার হওয়া যায় ---------- */
       var OVERBRIDGES = [
-        { fixed: 62, from: 73, to: 113, deckFrom: 83, deckTo: 103, h: 5.0 },
-        { fixed: 0, from: -113, to: -73, deckFrom: -103, deckTo: -83, h: 5.0 }
+        { fixed: -102, from: 73, to: 113, deckFrom: 83, deckTo: 103, h: 5.0 },
+        { fixed: 3, from: 73, to: 113, deckFrom: 83, deckTo: 103, h: 5.0 }
       ];
       function bridgeHeight(x, z) {
         for (var i = 0; i < OVERBRIDGES.length; i++) {
@@ -1323,11 +1321,11 @@
         p.rotation.z = rand(-0.02, 0.02); // হাতে সাঁটানো, সামান্য বাঁকা
         scene.add(p);
       }
-      shamimWallPoster(103.8, 2.4, -11, -Math.PI / 2); // পরিমল টাওয়ার — পশ্চিম দেয়াল, রাস্তা x=৯৩-এর দিকে
+      shamimWallPoster(103.8, 2.4, 51, -Math.PI / 2);  // পরিমল টাওয়ার — পশ্চিম দেয়াল, রাস্তা x=৯৩-এর দিকে
       shamimWallPoster(73, 2.4, -21.2, Math.PI);       // কুষ্টিয়া জেনারেল হসপিটাল — উত্তর দেয়াল, রাস্তা z=-৩১-এর দিকে
-      shamimWallPoster(-20.2, 2.4, 73, -Math.PI / 2);  // সনো টাওয়ার ২ — পশ্চিম দেয়াল, রাস্তা x=-৩১-এর দিকে
-      shamimWallPoster(101.8, 2.4, 51, -Math.PI / 2);  // পপুলার ডায়াগনস্টিক — পশ্চিম দেয়াল, রাস্তা x=৯৩-এর দিকে
-      shamimWallPoster(1.8, 2.4, 73, -Math.PI / 2);    // সনো টাওয়ার ১ — পশ্চিম দেয়াল
+      shamimWallPoster(82.2, 2.4, -135, Math.PI / 2);  // সনো টাওয়ার ২ — পূর্ব দেয়াল, কলেজ মোড়ের রাস্তা x=৯৩-এর দিকে
+      shamimWallPoster(101.8, 2.4, -113, -Math.PI / 2); // পপুলার ডায়াগনস্টিক — পশ্চিম দেয়াল, কলেজ মোড়ের রাস্তা x=৯৩-এর দিকে
+      shamimWallPoster(82.2, 2.4, -113, Math.PI / 2);  // সনো টাওয়ার ১ — পূর্ব দেয়াল, কলেজ মোড়ের রাস্তা x=৯৩-এর দিকে
 
       /* ---------- নামের পোস্টার: শহরের দুই জায়গায় রাস্তার পাশের
          দেয়ালে বড় করে — এক জায়গায় "মিজান ভাই", আরেক জায়গায়
@@ -1340,8 +1338,8 @@
         p.rotation.z = rand(-0.02, 0.02); // হাতে সাঁটানো, সামান্য বাঁকা
         scene.add(p);
       }
-      nameWallPoster(["মিজান ভাই"], "#fff3d6", "#7a1f1f", "#e63946", 103.8, 2.4, -3.5, -Math.PI / 2); // পরিমল টাওয়ার — পশ্চিম দেয়াল, রাস্তা x=৯৩-এর দিকে
-      nameWallPoster(["শামীম", "+ সামিয়া"], "#ffe9f3", "#7a1f3d", "#ff2e7e", 1.8, 2.4, 65.5, -Math.PI / 2); // সনো টাওয়ার ১ — পশ্চিম দেয়াল, রাস্তা x=-৩১-এর দিকে
+      nameWallPoster(["মিজান ভাই"], "#fff3d6", "#7a1f1f", "#e63946", 103.8, 2.4, 58.5, -Math.PI / 2); // পরিমল টাওয়ার — পশ্চিম দেয়াল, রাস্তা x=৯৩-এর দিকে
+      nameWallPoster(["শামীম", "+ সামিয়া"], "#ffe9f3", "#7a1f3d", "#ff2e7e", 82.2, 2.4, -120.5, Math.PI / 2); // সনো টাওয়ার ১ — পূর্ব দেয়াল, কলেজ মোড়ের রাস্তা x=৯৩-এর দিকে
 
       var foodCourtSpots = []; // filled by buildCity hooks, built later (needs the people factory)
       var mallShoppers = []; // মলের ভেতরে ঘুরে বেড়ানো ক্রেতারা (buildCity আগেই চলে বলে এখানে ঘোষণা)
@@ -1351,7 +1349,7 @@
         GRID.forEach(function (i) {
           GRID.forEach(function (j) {
             if (i === 2 && j === 2) return; // এই ব্লকে কুষ্টিয়া পলিটেকনিক ইনস্টিটিউট ক্যাম্পাস (নিচে আলাদা করে বানানো)
-            if (i === -2 && j === 0) return; // এই ব্লকে কুষ্টিয়া সরকারি কলেজ (নিচে আলাদা করে বানানো)
+            if (i === 2 && j === 0) return;  // এই ব্লকে কুষ্টিয়া সরকারি কলেজ (নিচে আলাদা করে বানানো) — মীর মোশাররফ হোসেন রোডের (x=৯৩) পূর্ব পাশে, কলেজ মোড় আর কাটাইখানা মোড়ের মাঝখানে
             var cx = i * PITCH, cz = j * PITCH;
             var spots = [[-11, -11], [11, -11], [-11, 11], [11, 11]];
             spots.forEach(function (s) {
@@ -1361,11 +1359,11 @@
               if (i === 1 && j === 1 && s[0] === -11 && s[1] === -11) { buildGarage(cx + s[0], cz + s[1], Math.PI / 2); return; }
               if (i === -1 && j === -1 && s[0] === -11 && s[1] === 11) { buildGarage(cx + s[0], cz + s[1], Math.PI); return; }
               if (i === 1 && j === 0 && s[0] === 11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "কুষ্টিয়া জেনারেল হসপিটাল", sub: "KUSHTIA GENERAL HOSPITAL", col: "#eef4f6", bg: "#f4f6f8", fg: "#123a6b", accent: "#d7263d", cross: true, w: 26, d: 20, h: 22 }); return; }
-              if (i === 0 && j === 1 && s[0] === 11 && s[1] === 11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "সনো টাওয়ার ১", sub: "SONO TOWER 1", col: "#a8c3cf", bg: "#0d2b45", fg: "#ffd23f", accent: "#3861ff", w: 18, d: 18, h: 44 }); return; }
-              if (i === 0 && j === 1 && s[0] === -11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "সনো টাওয়ার ২", sub: "SONO TOWER 2", col: "#cbb8dd", bg: "#2b1d4d", fg: "#ffd23f", accent: "#9b5de5", w: 18, d: 18, h: 38 }); return; }
-              if (i === 2 && j === 1 && s[0] === -11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "পপুলার ডায়াগনস্টিক", sub: "POPULAR DIAGNOSTIC", col: "#d9e8dd", bg: "#0e3d2e", fg: "#ffffff", accent: "#2a9d8f", w: 22, d: 18, h: 26 }); return; }
+              if (i === 1 && j === -2 && s[0] === 11 && s[1] === 11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "সনো টাওয়ার ১", sub: "SONO TOWER 1", col: "#a8c3cf", bg: "#0d2b45", fg: "#ffd23f", accent: "#3861ff", w: 18, d: 18, h: 44 }); return; }
+              if (i === 1 && j === -2 && s[0] === 11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "সনো টাওয়ার ২", sub: "SONO TOWER 2", col: "#cbb8dd", bg: "#2b1d4d", fg: "#ffd23f", accent: "#9b5de5", w: 18, d: 18, h: 38 }); return; }
+              if (i === 2 && j === -2 && s[0] === -11 && s[1] === 11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "পপুলার ডায়াগনস্টিক", sub: "POPULAR DIAGNOSTIC", col: "#d9e8dd", bg: "#0e3d2e", fg: "#ffffff", accent: "#2a9d8f", w: 22, d: 18, h: 26 }); return; }
               if (i === -1 && j === 0 && s[0] === 11 && s[1] === 11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "লাভলি টাওয়ার", sub: "LOVELY TOWER", col: "#f3d9e2", bg: "#5b2333", fg: "#ffb3cd", accent: "#e8437e", w: 18, d: 18, h: 40 }); return; }
-              if (i === 2 && j === 0 && s[0] === -11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "পরিমল টাওয়ার", sub: "PORIMOL TOWER", col: "#e5c07a", bg: "#3d2b63", fg: "#ffd23f", accent: "#ff8c42", w: 18, d: 18, h: 34 }); return; }
+              if (i === 2 && j === 1 && s[0] === -11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "পরিমল টাওয়ার", sub: "PORIMOL TOWER", col: "#e5c07a", bg: "#3d2b63", fg: "#ffd23f", accent: "#ff8c42", w: 18, d: 18, h: 34 }); return; }
               if (i === 0 && j === 2 && s[0] === -11 && s[1] === 11) { buildMosque(cx + s[0], cz + s[1]); return; }
               if (i === 0 && j === 0 && s[0] === -11 && s[1] === -11) { buildPourashava(cx + s[0], cz + s[1]); return; }
               if ((i === 1 && j === -2 && s[0] === 11 && s[1] === -11) ||
@@ -4817,9 +4815,9 @@
         return t;
       }
       (function garbageAndVan() {
-        garbagePile(29.5, 103.5, 1);      // কাটাইখানা মোড়ের কোনায়
+        garbagePile(80, 103.5, 1);        // কাটাইখানা মোড়ের (৯৩,৯৩) দক্ষিণ-পশ্চিম কোনায়, পলিটেকনিকের গেটের উল্টো দিকে
         garbagePile(-84, -40.5, 1.15);
-        garbagePile(84, 84.5, 0.9);
+        garbagePile(29.5, 103.5, 0.9);
         garbagePile(-39, -101, 1.05);
         garbagePile(70, -38.5, 0.85);
         // the municipality van parked by the Kataikhana pile, its open
@@ -4857,13 +4855,13 @@
           w.position.set(wp[0], 0.36, wp[1]);
           van.add(w);
         });
-        van.position.set(16, 0, 99.3);
+        van.position.set(72, 0, 99.3);
         van.rotation.y = Math.PI / 2;
         scene.add(van);
-        addCollider(16, 99.3, 5.6, 2.6);
+        addCollider(72, 99.3, 5.6, 2.6);
         // the sweeper, broom in both hands, mid-shift beside the van
         var worker = makePerson(0x2a9d8f, 0x333a45, 0x8a5a34);
-        worker.position.set(21.5, groundY(21.5, 97), 97);
+        worker.position.set(77.5, groundY(77.5, 97), 97);
         worker.rotation.y = -2.2;
         var wp2 = worker.userData.parts;
         wp2.armR.rotation.x = -0.7; wp2.foreR.rotation.x = -0.3;
@@ -4942,7 +4940,7 @@
       }
       (function garbageAnimals() {
         // প্রতিটা ময়লার স্তূপের পাশে — স্তূপের কলাইডারের বাইরে বসে/ঘোরে
-        var piles = [[29.5, 103.5], [-84, -40.5], [84, 84.5], [-39, -101], [70, -38.5]];
+        var piles = [[80, 103.5], [-84, -40.5], [29.5, 103.5], [-39, -101], [70, -38.5]];
         var dogCols = [0x8a6844, 0x3a3f47, 0xd8cfc0, 0xb08954];
         var catCols = [0xe8912d, 0x5a5f6a, 0x22262c, 0xf0ead8];
         piles.forEach(function (pl, i) {
@@ -5000,8 +4998,12 @@
         });
       }
 
-      /* ----- কাটাইখানা মোড়: the named crossing by the municipality van ----- */
-      (function kataikhanaMor() {
+      /* ----- মোড়ের নামের বোর্ড: মীর মোশাররফ হোসেন রোডের (x=93)
+         দুই মোড় — উত্তরে কলেজ মোড় (পপুলার + সনো টাওয়ারের সামনের
+         মোড়), দক্ষিণে কাটাইখানা মোড় (পলিটেকনিকের উত্তর-পশ্চিম
+         কোণের মোড়, পৌরসভার ভ্যানটা যার পাশে দাঁড়িয়ে থাকে) — আর
+         রাস্তার ধারে রাস্তার নামের বোর্ড ----- */
+      function morSign(lines, x, z, ry) {
         var grp = new THREE.Group();
         var poleM = new THREE.MeshStandardMaterial({ color: 0x3a3f47, roughness: 0.6, metalness: 0.5 });
         [-1.6, 1.6].forEach(function (px) {
@@ -5011,16 +5013,20 @@
         var boardM = new THREE.MeshStandardMaterial({ color: 0x14532d, roughness: 0.6 });
         var board = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.5, 0.1), boardM);
         board.position.y = 3.6; board.castShadow = true; grp.add(board);
-        var faceM = new THREE.MeshStandardMaterial({ map: signTexture(["কাটাইখানা মোড়"], "#14532d", "#ffffff", "#ffd23f"), roughness: 0.6 });
+        var faceM = new THREE.MeshStandardMaterial({ map: signTexture(lines, "#14532d", "#ffffff", "#ffd23f"), roughness: 0.6 });
         var f1 = new THREE.Mesh(new THREE.PlaneGeometry(4.05, 1.35), faceM);
         f1.position.set(0, 3.6, 0.06); grp.add(f1);
         var f2 = new THREE.Mesh(new THREE.PlaneGeometry(4.05, 1.35), faceM);
         f2.position.set(0, 3.6, -0.06); f2.rotation.y = Math.PI; grp.add(f2);
-        grp.position.set(37.5, groundY(37.5, 99.5), 99.5);
-        grp.rotation.y = Math.PI / 4;
+        grp.position.set(x, groundY(x, z), z);
+        grp.rotation.y = ry;
         scene.add(grp);
-        addCollider(37.5, 99.5, 1.2, 1.2);
-      })();
+        addCollider(x, z, 1.2, 1.2);
+      }
+      morSign(["কলেজ মোড়"], 83, -83, Math.PI * 0.75);
+      morSign(["কাটাইখানা মোড়"], 83.5, 102.5, Math.PI * 0.75);
+      morSign(["মীর মোশাররফ", "হোসেন রোড"], 83.5, -55, Math.PI / 2);
+      morSign(["মীর মোশাররফ", "হোসেন রোড"], 83.5, 45, Math.PI / 2);
 
       /* ---------- ক্যাম্পাসের ভেতরে হাঁটাচলা করা ছাত্রছাত্রী ----------
          দুই ক্যাম্পাসেই ছাত্রছাত্রীরা এখন শুধু দাঁড়িয়ে থাকে না — তারা
@@ -5492,7 +5498,7 @@
          বিশাল সবুজ মাঠ, দক্ষিণ-পূর্বে পুকুর, শহীদ মিনার আর মুক্ত মঞ্চ।
          পুরো একটা ব্লক জুড়ে, গেট দিয়ে ভেতরে হেঁটে ঢোকা যায়। */
       (function buildCollege() {
-        var CX = -2 * PITCH, CZ = 0, GY = 0.3; // block (-2,0)
+        var CX = 2 * PITCH, CZ = 0, GY = 0.3; // block (2,0) — মীর মোশাররফ হোসেন রোডের পূর্ব পাশে, কলেজ মোড় থেকে দক্ষিণে, কাটাইখানা মোড়ের আগে
         function wx(lx) { return CX + lx; }
         function wz(lz) { return CZ + lz; }
         var brickM = new THREE.MeshStandardMaterial({ color: 0x9e5a44, roughness: 0.95 });
@@ -5518,21 +5524,22 @@
         }
         wall(0, -23, 46.6, 0.6);
         wall(0, 23, 46.6, 0.6);
-        wall(-23, 0, 0.6, 46.6);
-        wall(23, -13.75, 0.6, 18.5);
-        wall(23, 13.75, 0.6, 18.5);
+        wall(23, 0, 0.6, 46.6);
+        wall(-23, -13.75, 0.6, 18.5);
+        wall(-23, 13.75, 0.6, 18.5);
 
-        /* ----- main gate on the east side: white pillars, deep-red name board ----- */
+        /* ----- main gate on the west side, facing Mir Mosharraf
+           Hossain Road: white pillars, deep-red name board ----- */
         [-5.1, 5.1].forEach(function (lz) {
           var pil = new THREE.Mesh(new THREE.BoxGeometry(1.4, 5.4, 1.4), whiteM);
-          pil.position.set(wx(23), GY + 2.7, wz(lz));
+          pil.position.set(wx(-23), GY + 2.7, wz(lz));
           pil.castShadow = true;
           scene.add(pil);
           var capTop = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.5, 1.8), redM);
-          capTop.position.set(wx(23), GY + 5.65, wz(lz));
+          capTop.position.set(wx(-23), GY + 5.65, wz(lz));
           capTop.castShadow = true;
           scene.add(capTop);
-          addCollider(wx(23), wz(lz), 1.5, 1.5);
+          addCollider(wx(-23), wz(lz), 1.5, 1.5);
         });
         var gateSignMat = new THREE.MeshStandardMaterial({
           map: gateTexture(["কুষ্টিয়া সরকারি কলেজ", "স্থাপিতঃ ১৯৪৭"], "#8c2b1d", "#ffffff", "#ffd23f", false),
@@ -5540,20 +5547,20 @@
         });
         var gateBoard = new THREE.Mesh(new THREE.BoxGeometry(0.5, 2.1, 11.6),
           [gateSignMat, gateSignMat, redM, redM, redM, redM]);
-        gateBoard.position.set(wx(23), GY + 5.4, wz(0));
+        gateBoard.position.set(wx(-23), GY + 5.4, wz(0));
         gateBoard.castShadow = true;
         scene.add(gateBoard);
         var ironM = new THREE.MeshStandardMaterial({ color: 0x22262c, roughness: 0.5, metalness: 0.6 });
-        [[-3.6, -0.5], [3.6, 0.5]].forEach(function (gd) {
+        [[-3.6, 0.5], [3.6, -0.5]].forEach(function (gd) {
           var leaf = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.6, 3.4), ironM);
-          leaf.position.set(wx(21.6), GY + 1.3, wz(gd[0]));
+          leaf.position.set(wx(-21.6), GY + 1.3, wz(gd[0]));
           leaf.rotation.y = gd[1];
           scene.add(leaf);
         });
         var walk = new THREE.Mesh(new THREE.PlaneGeometry(14, 5),
           new THREE.MeshStandardMaterial({ color: 0xa5714f, roughness: 1 }));
         walk.rotation.x = -Math.PI / 2;
-        walk.position.set(wx(16), GY + 0.04, wz(0));
+        walk.position.set(wx(-16), GY + 0.04, wz(0));
         walk.receiveShadow = true;
         scene.add(walk);
 
@@ -5679,12 +5686,12 @@
 
         /* ----- students walking the college grounds: in through the
            gate, round the big field, past the Minar and the stage ----- */
-        var loopC = [[19, 0], [10, -6], [0, -7.5], [-12, -4], [-13, 4], [-4, 7.5], [7, 7], [15, 3]].map(function (p) { return [wx(p[0]), wz(p[1])]; });
+        var loopC = [[-19, 0], [-10, -6], [0, -7.5], [12, -4], [13, 4], [4, 7.5], [-7, 7], [-15, 3]].map(function (p) { return [wx(p[0]), wz(p[1])]; });
         var loopC2 = loopC.slice().reverse();
         addCampusWalker(loopC, GY, true);
         addCampusWalker(loopC, GY, false, 0.92);
         addCampusWalker(loopC2, GY, false);
-        var loopC3 = [[18, 1.5], [8, 6.5], [-6, 6], [-11, -1], [-2, -6.5], [9, -5]].map(function (p) { return [wx(p[0]), wz(p[1])]; });
+        var loopC3 = [[-18, 1.5], [-8, 6.5], [6, 6], [11, -1], [2, -6.5], [-9, -5]].map(function (p) { return [wx(p[0]), wz(p[1])]; });
         addCampusWalker(loopC3, GY, false, 1.08);
         addCampusWalker(loopC3.slice().reverse(), GY, true, 0.88);
         addCampusIdler(wx(4), wz(6.5), GY, -0.8, false);
@@ -6574,29 +6581,40 @@
         if (AC && AC.state === "suspended") AC.resume();
         return AC;
       }
-      // --- background music: Akash's own songs, played ONLY while the
-      //     player is driving (radio in the vehicle). The list is
-      //     deliberately NOT in file order — the tracks are shuffled
-      //     up, and every vehicle type has its OWN assigned song:
-      //     get into a car and the car's song plays, get into a bus
-      //     and the bus's song plays, and so on ---
+      // --- background music: Akash's own 18 songs, played ONLY while
+      //     the player is driving (radio in the vehicle; a bicycle has
+      //     no radio, so it stays silent). The songs play as a shuffled
+      //     playlist: one after another in random order, reshuffled
+      //     when the list runs out, and the same song never plays
+      //     twice in a row -- including files whose content is
+      //     identical (SONG_GROUP marks those as the same song) ---
       var SONGS = [
-        "assets/music/reels-audio__6.mp3",
-        "assets/music/reels-audio__2.mp3",
-        "assets/music/reels-audio__9.mp3",
-        "assets/music/reels-audio__4.mp3",
         "assets/music/reels-audio.mp3",
-        "assets/music/reels-audio__8.mp3",
-        "assets/music/reels-audio__3.mp3",
-        "assets/music/reels-audio__7.mp3",
         "assets/music/reels-audio__1.mp3",
-        "assets/music/reels-audio__5.mp3"
+        "assets/music/reels-audio__2.mp3",
+        "assets/music/reels-audio__3.mp3",
+        "assets/music/reels-audio__4.mp3",
+        "assets/music/reels-audio__5.mp3",
+        "assets/music/reels-audio__6.mp3",
+        "assets/music/reels-audio__7.mp3",
+        "assets/music/reels-audio__8.mp3",
+        "assets/music/reels-audio__9.mp3",
+        "assets/music/reels-audio__10.mp3",
+        "assets/music/reels-audio__11.mp3",
+        "assets/music/reels-audio__12.mp3",
+        "assets/music/reels-audio__13.mp3",
+        "assets/music/reels-audio__14.mp3",
+        "assets/music/reels-audio__15.mp3",
+        "assets/music/reels-audio__16.mp3",
+        "assets/music/reels-audio__17.mp3"
       ];
-      // যানবাহনের ধরন → SONGS তালিকায় সেই যানের নিজের গানের নম্বর।
-      // সাইকেলে রেডিও নেই, তাই সাইকেলে কোনো গান বাজে না
-      var VEHICLE_SONGS = {
-        car: 0, rickshaw: 3, bus: 7, truck: 2, bike: 5,
-        cng: 1, auto: 8, police: 6, ambulance: 9, courier: 4
+      // কোন ফাইলগুলো হুবহু একই গান: reels-audio আর __1 এক, __6/__7/__8
+      // এক, __14 আর __15 এক — একই নম্বর মানে একই গান, পরপর বাজবে না
+      var SONG_GROUP = [0, 0, 1, 2, 3, 4, 5, 5, 5, 6, 7, 8, 9, 10, 11, 11, 12, 13];
+      // যেসব যানে রেডিও আছে; সাইকেলে রেডিও নেই, তাই সাইকেলে গান বাজে না
+      var RADIO_TYPES = {
+        car: true, rickshaw: true, bus: true, truck: true, bike: true,
+        cng: true, auto: true, police: true, ambulance: true, courier: true
       };
       function vehicleType(v) {
         if (!v) return null;
@@ -6605,12 +6623,7 @@
         if (v.isBike) return "bike";
         return "car";
       }
-      function vehicleSongIdx(v) {
-        var t = vehicleType(v);
-        if (t == null) return -1;
-        var i = VEHICLE_SONGS[t];
-        return i == null ? -1 : i;
-      }
+      function vehicleHasRadio(v) { return !!RADIO_TYPES[vehicleType(v)]; }
       // every song is preloaded up front, so switching tracks is instant —
       // and a fresh track starts from its lively middle part, not the
       // slow beginning, so "next song" never makes the player wait
@@ -6619,7 +6632,29 @@
         a.preload = "auto"; a.volume = 0.55; a.src = s;
         return a;
       });
-      var songIdx = 0;
+      // শাফল করা প্লেলিস্ট: সব গান একবার করে, এলোমেলো সিরিয়ালে;
+      // পাশাপাশি দুটো একই গান (একই গ্রুপ) কখনোই নয়, আর নতুন
+      // শাফলের প্রথম গানটা আগের শেষ গানটার মতো হবে না
+      function shuffledPlaylist(avoidFirstGroup) {
+        var idx = SONGS.map(function (_, i) { return i; });
+        for (var attempt = 0; attempt < 300; attempt++) {
+          var list = idx.slice();
+          for (var i = list.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = list[i]; list[i] = list[j]; list[j] = t;
+          }
+          if (avoidFirstGroup != null && SONG_GROUP[list[0]] === avoidFirstGroup) continue;
+          var ok = true;
+          for (var k = 1; k < list.length; k++) {
+            if (SONG_GROUP[list[k]] === SONG_GROUP[list[k - 1]]) { ok = false; break; }
+          }
+          if (ok) return list;
+        }
+        return idx; // কার্যত কখনোই এখানে পৌঁছায় না
+      }
+      var playlist = shuffledPlaylist(null);
+      var playlistPos = 0;
+      var songIdx = playlist[0];
       function curSong() { return songEls[songIdx]; }
       function seekMiddle(el) {
         function go() {
@@ -6631,29 +6666,37 @@
         else el.addEventListener("loadedmetadata", go, { once: true });
       }
       songEls.forEach(function (el, i) {
-        el.addEventListener("ended", function () { if (i === songIdx) nextSong(); });
+        el.addEventListener("ended", function () { if (i === songIdx) { manualPick = false; advanceSong(); } });
       });
-      function playSongAt(i) {
+      // প্লেলিস্টের পরের গানে যাও; তালিকা শেষ হলে আবার শাফল —
+      // তবে আগের গানটাই যেন আবার প্রথমে না আসে
+      function advanceSong() {
         var old = curSong();
         if (old && !old.paused) old.pause();
-        songIdx = ((i % SONGS.length) + SONGS.length) % SONGS.length;
+        playlistPos++;
+        if (playlistPos >= playlist.length) {
+          playlist = shuffledPlaylist(SONG_GROUP[songIdx]);
+          playlistPos = 0;
+        }
+        songIdx = playlist[playlistPos];
+        curSong()._begun = true;
         seekMiddle(curSong());
         refreshMusic();
       }
-      function nextSong() { manualPick = true; playSongAt(songIdx + 1); }
-      function musicShouldPlay() { return musicOn && state === "play" && !!driving && vehicleSongIdx(driving) >= 0; }
-      // গাড়ি বদলালেই সেই গাড়ির নিজের গান — তবে খেলোয়াড় নিজে
-      // "পরের গান" চেপে অন্য গান নিলে, গাড়ি না বদলানো পর্যন্ত
-      // সেটাই চলতে থাকে
-      var manualPick = false, lastDriveRef = null;
+      function nextSong() { manualPick = true; advanceSong(); }
+      function musicShouldPlay() { return musicOn && state === "play" && !!driving && vehicleHasRadio(driving); }
+      // গাড়িতে উঠলেই পরের গান (প্রতিবার আলাদা, শাফল সিরিয়ালে) —
+      // তবে খেলোয়াড় নিজে "পরের গান" চেপে গান বেছে নিলে গাড়িতে
+      // ওঠার সময় সেটাই বাজবে, আবার বদলে যাবে না
+      var manualPick = false, lastDriveRef = null, songStarted = false;
       function refreshMusic() {
-        if (driving !== lastDriveRef) { lastDriveRef = driving; manualPick = false; }
-        if (musicShouldPlay() && !manualPick) {
-          var di = vehicleSongIdx(driving);
-          if (di !== songIdx) {
-            var old2 = curSong();
-            if (old2 && !old2.paused) old2.pause();
-            songIdx = di;
+        if (driving !== lastDriveRef) {
+          var entered = !!driving && vehicleHasRadio(driving);
+          lastDriveRef = driving;
+          if (entered && state === "play") {
+            if (songStarted && !manualPick) { advanceSong(); return; }
+            songStarted = true;
+            manualPick = false;
           }
         }
         var el = curSong();
@@ -7768,7 +7811,7 @@
         mm.beginPath(); mm.arc(mx(-113), mz(-113), 5, 0, 6.29); mm.stroke();
         // কুষ্টিয়া সরকারি কলেজ (লাল-ইট রঙের ব্লক)
         mm.fillStyle = "#c96f4a";
-        mm.fillRect(mx(-2 * PITCH - 25), mz(-25), 50 / (2 * W2) * S, 50 / (2 * W2) * S);
+        mm.fillRect(mx(2 * PITCH - 25), mz(-25), 50 / (2 * W2) * S, 50 / (2 * W2) * S);
         // Mim's Avenue শপিং মল (গোলাপি ব্লক)
         mm.fillStyle = "#ff5d9e";
         mm.fillRect(mx(-51 - 13), mz(51 - 11), 26 / (2 * W2) * S, 22 / (2 * W2) * S);
@@ -7789,7 +7832,12 @@
           mm.beginPath(); mm.moveTo(0, mz(p)); mm.lineTo(S, mz(p)); mm.stroke();
           mm.beginPath(); mm.moveTo(mx(p), 0); mm.lineTo(mx(p), S); mm.stroke();
         });
+        // মীর মোশাররফ হোসেন রোড (x=93) সোনালি দাগে — কলেজ মোড় থেকে
+        // সরকারি কলেজ, কাটাইখানা মোড় হয়ে পলিটেকনিক পর্যন্ত এক সোজা রাস্তা
+        mm.strokeStyle = "#ffd23f"; mm.lineWidth = 3;
+        mm.beginPath(); mm.moveTo(mx(93), mz(-147)); mm.lineTo(mx(93), mz(147)); mm.stroke();
         // গোল রিং রোড — মিনিম্যাপেও শহরটা গোল
+        mm.strokeStyle = "#565d6e"; mm.lineWidth = 13;
         mm.beginPath(); mm.arc(mx(0), mz(0), 166 / (2 * W2) * S, 0, 6.29); mm.stroke();
         mm.strokeStyle = "#ffd23f"; mm.lineWidth = 1.5; mm.setLineDash([7, 7]);
         mm.beginPath(); mm.arc(mx(0), mz(0), 166 / (2 * W2) * S, 0, 6.29); mm.stroke();
@@ -7845,20 +7893,22 @@
          নাম কী দেখা যায়, আঙুল টেনে সরানো যায়, জুম করেও দেখা যায় ---------- */
       var PLACES = [
         { x: 124, z: 124, name: "কুষ্টিয়া পলিটেকনিক ইনস্টিটিউট", col: "#7fb2d9" },
-        { x: -124, z: 0, name: "কুষ্টিয়া সরকারি কলেজ", col: "#e08a5a" },
+        { x: 124, z: 0, name: "কুষ্টিয়া সরকারি কলেজ", col: "#e08a5a" },
         { x: -51, z: 51, name: "Mim's Avenue শপিং মল", col: "#ff5d9e" },
         { x: -113, z: -113, name: "আকাশ টাওয়ার", col: "#ffd23f" },
-        { x: 37, z: 99, name: "কাটাইখানা মোড়", col: "#80ed99" },
+        { x: 93, z: 93, name: "কাটাইখানা মোড়", col: "#80ed99" },
+        { x: 93, z: -93, name: "কলেজ মোড়", col: "#80ed99" },
+        { x: 93, z: -62, name: "মীর মোশাররফ হোসেন রোড", col: "#ffd23f" },
         { x: -66, z: 99, name: "মিছিল চত্বর", col: "#ff8fb8" },
         { x: -2, z: -58, name: "দক্ষিণ বাঁকা সড়ক", col: "#c77dff" },
         { x: 48, z: 16, name: "পূর্ব বাঁকা সড়ক", col: "#4cc9f0" },
         { x: -108, z: 100, name: "উত্তর বাঁকা লুপ", col: "#80b918" },
         { x: 73, z: -11, name: "কুষ্টিয়া জেনারেল হসপিটাল", col: "#ffffff" },
-        { x: 11, z: 73, name: "সনো টাওয়ার ১", col: "#ffd23f" },
-        { x: -11, z: 51, name: "সনো টাওয়ার ২", col: "#c77dff" },
-        { x: 113, z: 51, name: "পপুলার ডায়াগনস্টিক", col: "#2eff8a" },
+        { x: 73, z: -113, name: "সনো টাওয়ার ১", col: "#ffd23f" },
+        { x: 73, z: -135, name: "সনো টাওয়ার ২", col: "#c77dff" },
+        { x: 113, z: -113, name: "পপুলার ডায়াগনস্টিক", col: "#2eff8a" },
         { x: -51, z: 11, name: "লাভলি টাওয়ার", col: "#ff8fb8" },
-        { x: 113, z: -11, name: "পরিমল টাওয়ার", col: "#ff8c42" },
+        { x: 113, z: 51, name: "পরিমল টাওয়ার", col: "#ff8c42" },
         { x: 135, z: 51, name: "ফুড কোর্ট", col: "#ffc53d" },
         { x: -11, z: 135, name: "কুষ্টিয়া মজমপুর জামে মসজিদ", col: "#2eff8a" },
         { x: -11, z: -11, name: "কুষ্টিয়া পৌরসভা ভবন", col: "#ffd23f" },
@@ -7893,7 +7943,7 @@
         g.fillStyle = "#7fb2d9";
         g.fillRect(X(2 * PITCH - 25), Z(2 * PITCH - 25), 50 * u, 50 * u);
         g.fillStyle = "#c96f4a";
-        g.fillRect(X(-2 * PITCH - 25), Z(-25), 50 * u, 50 * u);
+        g.fillRect(X(2 * PITCH - 25), Z(-25), 50 * u, 50 * u);
         g.fillStyle = "#ff5d9e";
         g.fillRect(X(-51 - 13), Z(51 - 11), 26 * u, 22 * u);
         // দক্ষিণের নদী আর হরিপুর ব্রিজ (অর্ধেক পর্যন্ত)
@@ -7913,6 +7963,9 @@
           g.beginPath(); g.moveTo(X(-190), Z(p)); g.lineTo(X(190), Z(p)); g.stroke();
           g.beginPath(); g.moveTo(X(p), Z(-190)); g.lineTo(X(p), Z(190)); g.stroke();
         });
+        // মীর মোশাররফ হোসেন রোড (x=93) সোনালি দাগে
+        g.strokeStyle = "#ffd23f"; g.lineWidth = 4 * u;
+        g.beginPath(); g.moveTo(X(93), Z(-147)); g.lineTo(X(93), Z(147)); g.stroke();
         // বাঁকা রাস্তাগুলো — বড় ম্যাপেও কার্ভ ধরে আঁকা
         g.strokeStyle = "#565d6e"; g.lineWidth = 13 * u;
         CURVES.forEach(function (cd) {
@@ -7996,9 +8049,6 @@
         bigMapWrap.classList.remove("open");
       }
       document.getElementById("minimap").addEventListener("click", openBigMap);
-      document.getElementById("btnRotateOk").addEventListener("click", function () {
-        document.getElementById("rotatePrompt").classList.add("gone");
-      });
       document.getElementById("btnMapClose").addEventListener("click", closeBigMap);
       bigMapWrap.addEventListener("click", function (e) { if (e.target === bigMapWrap) closeBigMap(); });
       document.getElementById("btnZoomIn").addEventListener("click", function () {
@@ -8094,20 +8144,21 @@
          থেকে বসে — ম্যাপ দেখে গেলেই গোলটা সামনে পাওয়া যাবে ----- */
       var mSpots = [
         { x: 97, z: 124, name: "কুষ্টিয়া পলিটেকনিক ইনস্টিটিউটের গেট" },
-        { x: -97, z: 0, name: "কুষ্টিয়া সরকারি কলেজের গেট" },
+        { x: 97, z: 0, name: "কুষ্টিয়া সরকারি কলেজের গেট" },
         { x: -35.5, z: 51, name: "Mim's Avenue শপিং মলের সামনে" },
         { x: -103, z: -113, name: "আকাশ টাওয়ারের সামনে" },
-        { x: 37, z: 99, name: "কাটাইখানা মোড়" },
+        { x: 93, z: 93, name: "কাটাইখানা মোড়" },
+        { x: 93, z: -93, name: "কলেজ মোড়" },
         { x: -66, z: 99, name: "মিছিল চত্বর" },
         { x: -2, z: -58, name: "দক্ষিণ বাঁকা সড়ক" },
         { x: 48, z: 16, name: "পূর্ব বাঁকা সড়ক" },
         { x: -108, z: 100, name: "উত্তর বাঁকা লুপ" },
         { x: 73, z: -24, name: "কুষ্টিয়া জেনারেল হসপিটালের গেট" },
-        { x: 11, z: 84.5, name: "সনো টাওয়ার ১-এর সামনে" },
-        { x: -23, z: 51, name: "সনো টাওয়ার ২-এর সামনে" },
-        { x: 100.5, z: 51, name: "পপুলার ডায়াগনস্টিকের সামনে" },
+        { x: 87, z: -113, name: "সনো টাওয়ার ১-এর সামনে" },
+        { x: 87, z: -135, name: "সনো টাওয়ার ২-এর সামনে" },
+        { x: 100.5, z: -113, name: "পপুলার ডায়াগনস্টিকের সামনে" },
         { x: -39.5, z: 11, name: "লাভলি টাওয়ারের সামনে" },
-        { x: 101, z: -11, name: "পরিমল টাওয়ারের সামনে" },
+        { x: 101, z: 51, name: "পরিমল টাওয়ারের সামনে" },
         { x: 135, z: 51, name: "ফুড কোর্ট" },
         { x: -26.5, z: 135, name: "কুষ্টিয়া মজমপুর জামে মসজিদের সামনে" },
         { x: -26.5, z: -11, name: "কুষ্টিয়া পৌরসভা ভবনের সামনে" },
@@ -9184,8 +9235,12 @@
         requestAnimationFrame(frame);
         var dt = Math.min(clock.getDelta(), 0.05);
         var t = clock.elapsedTime;
+        // ফোন খাড়া (পোর্ট্রেট) ধরে থাকলে খেলা যাবে না: ঘোরানোর
+        // পর্দা দেখায় আর গেম থেমে থাকে; আড়াআড়ি করলেই আবার চলে
+        var portraitBlocked = document.body.classList.contains("touch") &&
+          window.innerWidth <= 700 && window.innerHeight > window.innerWidth;
         try {
-          if (state === "play") {
+          if (state === "play" && !portraitBlocked) {
             if (thrown) updateThrown(dt); else if (boarding) updateBoarding(dt); else if (driving) updateCar(dt); else updatePlayer(dt);
             // ফোনে: গাড়িতে উঠলেই ড্রাইভিং বাটনের সেট, নামলেই হাঁটার সেট
             document.body.classList.toggle("driving", !!driving);
@@ -9211,8 +9266,8 @@
           }
           if (state !== "play") donateBox.classList.remove("show");
           updateAim(t);
-          updateWorld(dt, t);
-          updateCamera(dt, t);
+          updateWorld(portraitBlocked ? 0 : dt, t);
+          updateCamera(portraitBlocked ? 0 : dt, t);
           mmTick++;
           if ((mmTick & 1) === 0) drawMinimap();
           if (bigMapState.open && (mmTick & 1) === 0) drawBigMap(t);
