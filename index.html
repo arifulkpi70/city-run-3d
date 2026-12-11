@@ -4299,7 +4299,7 @@
       }
       function registerCrash(o, impact) {
         var sev = clamp((impact - 4) * 1.5, 4, 30);
-        sfxBump(); say("bump", 7000);
+        sfxBump(); say("bump", 7000); playRagKorla();
         if (!reducedMotion) shake = Math.max(shake, 0.65);
         // both cars take the damage — the player's own life never drops in a car
         damageCar(o, sev);
@@ -6825,6 +6825,23 @@
       function sfxCoin() { beep(1320, 0, 0.09, "square", 0.06); beep(1760, 0.07, 0.14, "square", 0.06); }
       function sfxCheck() { [660, 880, 1108, 1318].forEach(function (f, i) { beep(f, i * 0.08, 0.16, "triangle", 0.12); }); }
       function sfxBump() { beep(120, 0, 0.18, "sine", 0.3, 45); }
+      // এক্সিডেন্টের অডিও: গাড়ি/বাইক দিয়ে অন্য গাড়ি বা মানুষকে
+      // ধাক্কা দিলেই একবার "রাগ করলা?" বাজে — আকাশের দেওয়া অডিওতে
+      // কয়েকবার বলা ছিল, সেখান থেকে একবারের অংশটুকু crop করা।
+      // গাড়িতে গান চলতে থাকে, তার ওপরেই বাজে; এক ধাক্কায় একবারই,
+      // চলতে থাকা অবস্থায় আবার শুরু হয় না। দেয়ালে ধাক্কায় বাজে না।
+      var ragKorlaAudio = new Audio("assets/rag-korla.mp3");
+      ragKorlaAudio.preload = "auto";
+      ragKorlaAudio.volume = 1;
+      function playRagKorla() {
+        if (!voiceOn) return;
+        if (!ragKorlaAudio.paused && !ragKorlaAudio.ended) return;
+        try {
+          ragKorlaAudio.currentTime = 0;
+          var rp = ragKorlaAudio.play();
+          if (rp && rp.catch) rp.catch(function () {});
+        } catch (e) {}
+      }
       function sfxClick() { beep(880, 0, 0.06, "triangle", 0.08); }
       function engineStart() {
         var ac = audio(); if (!ac || engineNodes) return;
@@ -8813,7 +8830,7 @@
                 p.col = null;
               }
               flashPed(p.mesh);
-              sfxBump(); say("bump", 7000);
+              sfxBump(); say("bump", 7000); playRagKorla();
               if (!reducedMotion) shake = Math.max(shake, 0.4);
               damageCar(c, 2);
               c.speed *= 0.72; // একটা ঝাঁকুনি মাত্র — গাড়ি থেমে যায় না
@@ -8872,7 +8889,7 @@
                 su.h.hp -= 70;
                 if (su.h.hp <= 0) { killPed(su.h); }
                 else { su.h.down = true; su.h.downT = rand(3, 5); showToast("ফেরিওয়ালা ছিটকে পড়ে গেছে!"); }
-                sfxBump(); say("bump", 7000);
+                sfxBump(); say("bump", 7000); playRagKorla();
                 if (!reducedMotion) shake = Math.max(shake, 0.35);
                 damageCar(c, 2);
                 c.speed *= 0.72;
@@ -8883,7 +8900,7 @@
                 c.mesh.position.x += pushCart.nx * pushCart.depth;
                 c.mesh.position.z += pushCart.nz * pushCart.depth;
                 if (Math.abs(c.speed) > 6 && su.hitCd <= 0) {
-                  su.hitCd = 1.2; sfxBump(); damageCar(c, 5);
+                  su.hitCd = 1.2; sfxBump(); playRagKorla(); damageCar(c, 5);
                   showToast("ঠেলাগাড়িতে ধাক্কা লাগলো!");
                 }
                 c.speed *= -0.2;
@@ -8896,7 +8913,7 @@
                 c.mesh.position.z += pushSu.nz * pushSu.depth;
                 if (Math.abs(c.speed) > 6 && su.hitCd <= 0) {
                   su.hitCd = 1.0;
-                  sfxBump(); say("bump", 8000);
+                  sfxBump(); say("bump", 8000); playRagKorla();
                   if (!reducedMotion) shake = Math.max(shake, 0.4);
                   damageCar(c, su.kind === "van" ? 8 : 4);
                   showToast(su.kind === "van" ? "মিশুকে ধাক্কা লাগলো!" : "সাইকেলে ধাক্কা লাগলো!");
