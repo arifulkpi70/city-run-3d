@@ -6884,6 +6884,23 @@
          once the clips are decoded into buffers they can be played at
          any moment, for every note and event. ----- */
       var voiceBuffers = {}, voiceSrc = null, voiceLoadTried = false;
+      /* ----- গাড়ি চালানোর সময় শুধু গান: রেডিওওয়ালা যানে (গাড়ি, বাইক,
+         বাস, ট্রাক, রিকশা, সিএনজি...) ওঠা থেকে নামা পর্যন্ত কোনো ভয়েস
+         লাইন বাজবে না — "উড়ে যাচ্ছি রে ভাই, ব্রেক কই?", "টাকা! টাকা!",
+         গাড়িতে ওঠার লাইন, এমনকি পাশের বাসের হেলপারের ডাকও নয়।
+         সাইকেলে রেডিও নেই, গানও বাজে না, তাই সাইকেলে আর পায়ে হাঁটার
+         সময় ভয়েস আগের মতোই চলবে। ----- */
+      function musicOnlyNow() {
+        if (state !== "play") return false;
+        var v = driving || (boarding && boarding.mode === "in" ? boarding.car : null);
+        return !!(v && vehicleHasRadio(v));
+      }
+      function stopVoice() {
+        voicePending = null;
+        voiceBusyUntil = 0;
+        if (voiceSrc) { try { voiceSrc.onended = null; voiceSrc.stop(); } catch (e) {} voiceSrc = null; }
+        try { voiceAudio.pause(); } catch (e) {}
+      }
       function loadVoiceBuffers() {
         if (voiceLoadTried) return;
         var ac = audio(); if (!ac) return;
@@ -6904,6 +6921,7 @@
         });
       }
       function playVoice(key, vol) {
+        if (musicOnlyNow()) { voicePending = null; return; } // গাড়িতে শুধু গান
         var line = VOICE[key];
         if (!line) return;
         var now = performance.now();
@@ -6943,7 +6961,7 @@
         if (voicePending) { var k = voicePending; voicePending = null; playVoice(k); }
       });
       function say(key, cooldown) {
-        if (!voiceOn) return;
+        if (!voiceOn || musicOnlyNow()) return; // গাড়ি চালানোর সময় ভয়েস নয়, শুধু গান
         loadVoiceBuffers();
         var line = VOICE[key];
         if (!line) return;
@@ -6964,7 +6982,7 @@
          sound reaches the player. It never talks over the player's
          own lines. ----- */
       function busSay(route, vol) {
-        if (!voiceOn || !route) return;
+        if (!voiceOn || !route || musicOnlyNow()) return; // নিজে গাড়িতে থাকলে হেলপারের ডাকও নয়
         loadVoiceBuffers();
         var line = VOICE[route.key];
         if (!line) return;
@@ -7523,6 +7541,9 @@
             faceHeading: Math.atan2(-side2.x, -side2.z),
             seatHeading: c2.heading + Math.PI
           };
+          // রেডিওওয়ালা যানে উঠছো: চলমান ভয়েস লাইনটা এখনই থামাও,
+          // যাতে গান শুরু হলে তার ওপর কোনো কথা না বাজে
+          if (vehicleHasRadio(c2)) stopVoice();
           sfxClick();
         }
       }
