@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>সিটি রান 3D — 3D City Game</title>
+    <title>কুষ্টিয়া সিটি রান 3D</title>
     <style>
       * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
       html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1030; }
@@ -286,6 +286,7 @@
         -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
       }
       .card p { margin: 6px 0; font-size: 15.5px; line-height: 1.55; color: #e9e2f7; }
+      #playerCount { text-align: center; font-size: 17px; font-weight: 700; color: #ffe066; margin: 2px 0 4px; }
       .card .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; margin: 10px 0 4px; font-size: 14.5px; color: #cfc4e8; }
       .card .rules b { color: #7dfce9; font-weight: 600; }
       .bigbtn {
@@ -464,8 +465,11 @@
 
     <div class="cardWrap" id="startCard">
       <div class="card">
-        <h1>সিটি রান 3D</h1>
-        <p>ঢাকার খোলা শহরে যতক্ষণ ইচ্ছা ঘোরো — টাকার নোট (+৫০) আর চেকপয়েন্ট (+২০০) জমাও, গাড়ি-বাইক-রিকশা চালাও। মোড়ে মোড়ে ট্রাফিক লাইট আর ট্রাফিক পুলিশ — লাল বাতিতে গাড়ি থামে, জ্যামও লাগে! আর স্ক্রিনে একের পর এক ছোট ছোট মিশন আসবে — ডেলিভারি, যাত্রী পৌঁছে দেওয়া, নোট জমানো — সময়ের মধ্যে শেষ করলেই বাড়তি টাকা! কোনো সময়সীমা নেই!</p>
+        <p id="playerCount" style="display:none"></p>
+        <h1>কুষ্টিয়া সিটি রান 3D</h1>
+        <button class="bigbtn" id="btnContinue" type="button" style="display:none">আগের খেলা চালিয়ে যাও</button>
+        <button class="bigbtn" id="btnStart" type="button">নতুন খেলা শুরু করো</button>
+        <p id="saveInfo" style="display:none"></p>
         <input id="nameInput" type="text" maxlength="20" placeholder="তোমার নাম লেখো" autocomplete="off" />
         <div class="charLabel">ক্যারেক্টার বেছে নাও — যেটা নেবে, সেটা নিয়েই খেলবে</div>
         <div class="charPick" role="radiogroup" aria-label="ক্যারেক্টার বেছে নাও">
@@ -491,13 +495,9 @@
           <span><b>G / দান বাটন</b> — ভিক্ষুককে ৫ টাকা দান</span>
           <span><b>M / মিশন বাটন</b> — ছোট মিশন নেওয়া ও বদলানো</span>
           <span><b>B / দোকান বাটন</b> — পোশাকের দোকান: টাকা দিয়ে শার্ট, প্যান্ট, জুতা, ক্যাপ কিনে পরো</span>
-          <span><b>অটো-সেভ</b> — টাকা, জায়গা আর পোশাক নিজে নিজে সেভ থাকে; আবার খুললেই আগের জায়গা থেকে খেলা যাবে</span>
           <span><b>ম্যাপের লাল বাতি</b> — মিশন নিলে গন্তব্য ম্যাপে লাল বাতি হয়ে জ্বলবে-নিভবে; জায়গায় মাটিতে গোলাপি গোল উঠবে — গোলটায় ঢুকলেই মিশন শেষ, যেদিক দিয়ে ইচ্ছা যেতে পারো</span>
           <span class="touchOnly"><b>ফোনে</b> — বামে জয়স্টিক দিয়ে চলো, ডানে বড় বাটন; গাড়িতে উঠলেই গ্যাস, ব্রেক আর স্টিয়ারিং বাটন আসবে, ক্যামেরা ঘোরাতে ◀ ▶ বাটন</span>
         </div>
-        <p id="saveInfo" style="display:none"></p>
-        <button class="bigbtn" id="btnContinue" type="button" style="display:none">আগের খেলা চালিয়ে যাও</button>
-        <button class="bigbtn" id="btnStart" type="button">খেলা শুরু করো</button>
       </div>
     </div>
 
@@ -544,6 +544,7 @@
     <div id="err"></div>
 
     <script src="assets/three.min.js"></script>
+    <script src="assets/players-counter.js"></script>
     <script>
       "use strict";
       var errBox = document.getElementById("err");
@@ -558,7 +559,7 @@
     </script>
     <script>
       "use strict";
-      /* ================= সিটি রান 3D =================
+      /* ================= কুষ্টিয়া সিটি রান 3D =================
          খোলা 3D শহর: হাঁটা, দৌড়, গাড়ি চালানো, কয়েন আর চেকপয়েন্ট।
          পুরো শহর তৈরি হতে সময় লাগে, তাই bootGame DOMContentLoaded-এর
          পরে চালানো হয় — স্টার্ট স্ক্রিন আগে দেখা যায়, পেজ আটকে থাকে না। */
@@ -760,6 +761,118 @@
           }
         }
         // ব্রিজের গলিপথ ধরে নদীর মাঝখান পর্যন্ত যাওয়া যায়, তার বেশি নয়
+        pos.z = clamp(pos.z, -HALF - 20, Math.abs(pos.x - 31) < 5.5 ? 196 : HALF + 20);
+        return hit;
+      }
+
+      /* ---------- যানবাহনের আসল গায়ের মাপে কলিশন ----------
+         আগে সব যানবাহনের ধাক্কা মাপা হতো মাঝখান থেকে বড় গোল
+         ব্যাসার্ধ (colR) দিয়ে — গাড়ির পাশে আসল গা থেকে প্রায়
+         এক মিটার ফাঁকা জায়গাতেও ধাক্কা লেগে যেত, গা ঘেঁষে পাশ
+         কাটানো যেত না। এখন প্রতিটা যানের আসল প্রস্থ-দৈর্ঘ্যের
+         বাক্স (OBB) ধরে ধাক্কা মাপা হয়: শুধু সত্যিকারের গায়ে
+         ছোঁয়া লাগলেই ধাক্কা লাগে, বাড়তি ফাঁকা মার্জিন নেই। */
+      function vehicleHalfExtents(kind, isBike, isBicycle) {
+        if (isBicycle) return { hw: 0.30, hl: 1.00 };
+        if (isBike) return { hw: 0.35, hl: 1.05 };
+        switch (kind) {
+          case "truck": return { hw: 1.23, hl: 3.70 };
+          case "bus": return { hw: 1.25, hl: 4.80 };
+          case "bike": return { hw: 0.35, hl: 1.05 };
+          case "rickshaw": return { hw: 0.68, hl: 1.25 };
+          case "cng": return { hw: 0.76, hl: 1.42 };
+          case "auto": return { hw: 0.81, hl: 1.55 };
+          default: return { hw: 1.03, hl: 2.27 }; // সাধারণ গাড়ি
+        }
+      }
+      function vehExtents(v) {
+        if (!v._ext) v._ext = vehicleHalfExtents(v.kind, v.isBike, v.isBicycle);
+        return v._ext;
+      }
+      // একটা বিন্দু (পথচারী) কোনো যানের গায়ের বাক্সে ঢুকেছে কিনা;
+      // ঢুকলে বাক্সের বাইরে ঠেলে দেওয়া নতুন অবস্থান {x, z} দেয়,
+      // নইলে null। pad = বিন্দুর নিজের গায়ের মাপ (মানুষের ~০.৩৫)
+      function pointVsVehicle(px, pz, v, pad) {
+        var e = vehExtents(v);
+        var ry = v.mesh.rotation.y;
+        var sx = Math.cos(ry), sz = -Math.sin(ry);   // পাশের অক্ষ
+        var fx = -Math.sin(ry), fz = -Math.cos(ry);  // সামনের অক্ষ
+        var dx = px - v.mesh.position.x, dz = pz - v.mesh.position.z;
+        var lx = dx * sx + dz * sz, lz = dx * fx + dz * fz;
+        var bx = e.hw + pad, bz = e.hl + pad;
+        if (Math.abs(lx) >= bx || Math.abs(lz) >= bz) return null;
+        // যেদিক দিয়ে বের হতে ঠেলা সবচেয়ে কম, সেদিকেই বের করে দাও
+        if (bx - Math.abs(lx) < bz - Math.abs(lz)) lx = (lx < 0 ? -bx : bx);
+        else lz = (lz < 0 ? -bz : bz);
+        return {
+          x: v.mesh.position.x + sx * lx + fx * lz,
+          z: v.mesh.position.z + sz * lx + fz * lz
+        };
+      }
+      // দুটো যানের বাক্সে-বাক্সে ধাক্কা (SAT): লাগলে a-কে বাইরে
+      // ঠেলার দিক ও গভীরতা {nx, nz, depth} দেয়, নইলে null
+      function obbVsObb(a, b) {
+        var ea = vehExtents(a), eb = vehExtents(b);
+        var ax = a.mesh.position.x, az = a.mesh.position.z;
+        var bx = b.mesh.position.x, bz = b.mesh.position.z;
+        var ary = a.mesh.rotation.y, bry = b.mesh.rotation.y;
+        var aS = [Math.cos(ary), -Math.sin(ary)], aF = [-Math.sin(ary), -Math.cos(ary)];
+        var bS = [Math.cos(bry), -Math.sin(bry)], bF = [-Math.sin(bry), -Math.cos(bry)];
+        var axes = [aS, aF, bS, bF];
+        var best = null;
+        for (var i = 0; i < 4; i++) {
+          var ux = axes[i][0], uz = axes[i][1];
+          var ra = ea.hw * Math.abs(ux * aS[0] + uz * aS[1]) + ea.hl * Math.abs(ux * aF[0] + uz * aF[1]);
+          var rb = eb.hw * Math.abs(ux * bS[0] + uz * bS[1]) + eb.hl * Math.abs(ux * bF[0] + uz * bF[1]);
+          var d = (ax - bx) * ux + (az - bz) * uz;
+          var overlap = ra + rb - Math.abs(d);
+          if (overlap <= 0) return null;
+          if (!best || overlap < best.depth) {
+            var sgn = d < 0 ? -1 : 1;
+            best = { nx: ux * sgn, nz: uz * sgn, depth: overlap };
+          }
+        }
+        return best;
+      }
+      // চালকের গাড়ি দেয়াল/ভবনের স্থির বাক্সের সাথে: গাড়ির আসল
+      // বাক্স ধরেই ঠেলা হয়, যাতে দেয়ালের পাশ দিয়েও গা ঘেঁষে
+      // যাওয়া যায় (আগের ১.৭ গোল ব্যাসার্ধে পাশে ~০.৭ মিটার
+      // ফাঁকা জায়গাতেই আটকে যেত)
+      function collideVehicle(pos, v) {
+        var e = vehExtents(v);
+        var hit = false;
+        var ry = v.mesh.rotation.y;
+        var sx = Math.cos(ry), sz = -Math.sin(ry);
+        var fx = -Math.sin(ry), fz = -Math.cos(ry);
+        for (var i = 0; i < colliders.length; i++) {
+          var b = colliders[i];
+          if (b.topY != null && pos.y != null && pos.y > b.topY - 1.0) continue;
+          var bcx = (b.minX + b.maxX) / 2, bcz = (b.minZ + b.maxZ) / 2;
+          var bhw = (b.maxX - b.minX) / 2, bhl = (b.maxZ - b.minZ) / 2;
+          var dx = pos.x - bcx, dz = pos.z - bcz;
+          var rr = e.hl + Math.sqrt(bhw * bhw + bhl * bhl) + 0.5;
+          if (dx * dx + dz * dz > rr * rr) continue;
+          var axes = [[1, 0], [0, 1], [sx, sz], [fx, fz]];
+          var best = null, separated = false;
+          for (var ai = 0; ai < 4; ai++) {
+            var ux = axes[ai][0], uz = axes[ai][1];
+            var rv = e.hw * Math.abs(ux * sx + uz * sz) + e.hl * Math.abs(ux * fx + uz * fz);
+            var rb2 = bhw * Math.abs(ux) + bhl * Math.abs(uz);
+            var d = dx * ux + dz * uz;
+            var overlap = rv + rb2 - Math.abs(d);
+            if (overlap <= 0) { separated = true; break; }
+            if (!best || overlap < best.depth) {
+              var sgn2 = d < 0 ? -1 : 1;
+              best = { nx: ux * sgn2, nz: uz * sgn2, depth: overlap };
+            }
+          }
+          if (separated || !best) continue;
+          hit = true;
+          pos.x += best.nx * best.depth;
+          pos.z += best.nz * best.depth;
+          dx = pos.x - bcx; dz = pos.z - bcz;
+        }
+        pos.x = clamp(pos.x, -HALF - 20, HALF + 20);
         pos.z = clamp(pos.z, -HALF - 20, Math.abs(pos.x - 31) < 5.5 ? 196 : HALF + 20);
         return hit;
       }
@@ -1006,6 +1119,38 @@
         archSign.position.set(31, 4.1, 169.5);
         archSign.castShadow = true;
         scene.add(archSign);
+        /* ----- ব্রিজের নামের ঠিক নিচে ঝোলানো নোটিশ সাইনবোর্ড:
+           "কাপলরা অতিরিক্ত যায় এজন্য বন্ধ আছে" — ব্রিজের মুখে,
+           কাছে এলেই পড়া যায়, দুই দিক থেকেই ----- */
+        (function bridgeNotice() {
+          var c = document.createElement("canvas"); c.width = 1024; c.height = 128;
+          var g = c.getContext("2d");
+          g.fillStyle = "#fff8e7"; g.fillRect(0, 0, 1024, 128);
+          g.strokeStyle = "#c1121f"; g.lineWidth = 10; g.strokeRect(6, 6, 1012, 116);
+          g.fillStyle = "#c1121f"; g.textAlign = "center"; g.textBaseline = "middle";
+          var msg = "কাপলরা অতিরিক্ত যায় এজন্য বন্ধ আছে";
+          var fs = 58;
+          g.font = "800 " + fs + "px 'Hind Siliguri', sans-serif";
+          while (g.measureText(msg).width > 960 && fs > 28) {
+            fs -= 2;
+            g.font = "800 " + fs + "px 'Hind Siliguri', sans-serif";
+          }
+          g.fillText(msg, 512, 68);
+          var t = new THREE.CanvasTexture(c);
+          t.colorSpace = THREE.SRGBColorSpace;
+          t.anisotropy = 4;
+          var sign = new THREE.Mesh(new THREE.BoxGeometry(8.6, 1.05, 0.16),
+            new THREE.MeshStandardMaterial({ map: t, roughness: 0.55, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.22 }));
+          sign.position.set(31, 2.55, 169.5);
+          sign.castShadow = true;
+          scene.add(sign);
+          // two short hanger rods up to the name board above
+          [27.6, 34.4].forEach(function (hx) {
+            var rod = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.62, 6), archM);
+            rod.position.set(hx, 3.32, 169.5);
+            scene.add(rod);
+          });
+        })();
         // the end barrier at mid-river: striped barricade + name board —
         // nobody crosses past this point
         var bc = document.createElement("canvas"); bc.width = 256; bc.height = 64;
@@ -1102,8 +1247,7 @@
         [["জরুরি নিয়োগ", "ডেলিভারি ম্যান চাই", "বাইক থাকতে হবে"], "#fff8e7", "#7a4a12", "#2a9d8f"],
         [["মেলা! মেলা!", "বাণিজ্য মেলা চলছে", "সার্কাস ও নাগরদোলা"], "#ffe9f3", "#7a1f3d", "#ff2e7e"],
         [["সাইকেল মেরামত", "পাংচার সারানো হয়", "সস্তায় পার্টস পাবেন"], "#e7f6fb", "#0b3b54", "#ff8c42"],
-        [["আকাশ ভাইকে", "ভোট দিন"], "#fdf6e3", "#7a1f3d", "#e8437e"],
-        [["শামীমের", "টয়লেট ক্লিন", "সার্ভিস"], "#e7fbff", "#065a60", "#0e9bb5"]
+[["শামীমের","টয়লেট ক্লিন","সার্ভিস"],"#e7fbff","#065a60","#0e9bb5"]
       ].map(function (d) {
         return new THREE.MeshStandardMaterial({ map: posterTexture(d[0], d[1], d[2], d[3]), roughness: 0.92 });
       });
@@ -1933,7 +2077,7 @@
         // person instead of every head wearing the identical black cap
         var hairCols = [0x1d140d, 0x2a1a0e, 0x120d08, 0x3a2415, 0x59504a, 0x0e0e0e];
         var hairM = new THREE.MeshStandardMaterial({ color: opts.hairCol || pick(hairCols), roughness: 0.92 });
-        var shoeM = new THREE.MeshStandardMaterial({ color: pick([0x2b2119, 0x1c1c22, 0x4a2e1a, 0x5d4037, 0x263238]), roughness: 0.55 });
+        var shoeM = new THREE.MeshStandardMaterial({ color: opts.shoeCol != null ? opts.shoeCol : pick([0x2b2119, 0x1c1c22, 0x4a2e1a, 0x5d4037, 0x263238]), roughness: 0.55 });
         var beltM = new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.7 });
         var metalM = new THREE.MeshStandardMaterial({ color: 0xc9a227, roughness: 0.3, metalness: 0.85 });
         var eyeM = new THREE.MeshStandardMaterial({ color: 0x17100c, roughness: 0.25 });
@@ -2077,24 +2221,49 @@
       }
       function animatePerson(g, phase, amount) {
         var p = g.userData.parts;
-        var s = Math.sin(phase) * amount;
+        // leg swing is not a perfect sine in a real gait: the leg lingers
+        // a little in stance and whips through the swing — a touch of the
+        // second harmonic gives that loose, human rhythm
+        var s = (Math.sin(phase) + 0.14 * Math.sin(2 * phase)) * amount;
         p.legL.rotation.x = s; p.legR.rotation.x = -s;
-        // the knee bends as that leg swings through, straightens at footfall
-        p.shinL.rotation.x = amount * (0.1 + 0.9 * Math.max(0, -Math.cos(phase)));
-        p.shinR.rotation.x = amount * (0.1 + 0.9 * Math.max(0, Math.cos(phase)));
-        p.armL.rotation.x = -s * 0.85; p.armR.rotation.x = s * 0.85;
-        p.armL.rotation.z = 0.07; p.armR.rotation.z = -0.07;
-        // elbows stay softly bent, bending a little more as the arm swings back
-        p.foreL.rotation.x = -(0.16 + 0.3 * amount * Math.max(0, Math.sin(phase)));
-        p.foreR.rotation.x = -(0.16 + 0.3 * amount * Math.max(0, -Math.sin(phase)));
-        // a real walk rocks the whole body: hips sway side to side, the
-        // shoulders counter-sway, and the torso leans a touch forward
-        g.rotation.z = amount * 0.045 * Math.sin(phase);
+        // knees: soft at footfall, bending most as the leg swings through,
+        // with a small extra give just after the foot lands (weight settling)
+        p.shinL.rotation.x = amount * (0.07 + 1.0 * Math.pow(Math.max(0, Math.sin(phase - 2.25)), 1.4) + 0.22 * Math.pow(Math.max(0, Math.sin(phase + 0.5)), 3));
+        p.shinR.rotation.x = amount * (0.07 + 1.0 * Math.pow(Math.max(0, Math.sin(phase - 2.25 + Math.PI)), 1.4) + 0.22 * Math.pow(Math.max(0, Math.sin(phase + 0.5 + Math.PI)), 3));
+        // feet stay alive too: the ankle rolls a little through each step
+        p.legL.rotation.z = 0.025 + amount * 0.02 * Math.sin(phase);
+        p.legR.rotation.z = -0.025 - amount * 0.02 * Math.sin(phase);
+        // arms swing opposite to the same-side leg, looser than the legs,
+        // drifting slightly in and out instead of hanging like planks
+        p.armL.rotation.x = -s * 0.8; p.armR.rotation.x = s * 0.8;
+        p.armL.rotation.z = 0.08 + amount * 0.035 * Math.sin(phase + 0.7);
+        p.armR.rotation.z = -0.08 + amount * 0.035 * Math.sin(phase + 0.7);
+        // elbows stay softly bent, bending a little more as the arm comes forward
+        p.foreL.rotation.x = -(0.22 + 0.34 * amount * Math.max(0, -Math.sin(phase)));
+        p.foreR.rotation.x = -(0.22 + 0.34 * amount * Math.max(0, Math.sin(phase)));
+        // a real walk rocks the whole body: hips sway side to side and
+        // roll a little with each step, shoulders counter-sway
+        g.rotation.z = amount * 0.05 * Math.sin(phase);
+        // a slight shoulder/hip twist over the caller's heading — the
+        // previous frame's twist is backed out first, so headings that
+        // callers set or ease toward never drift
+        var lastTwist = g.userData.animTwist || 0;
+        var twist = amount * 0.05 * Math.sin(phase);
+        g.rotation.y = g.rotation.y - lastTwist + twist;
+        g.userData.animTwist = twist;
         if (p.head) {
-          p.head.rotation.x = amount * 0.05 * Math.sin(phase * 2);
-          p.head.rotation.y = amount * 0.06 * Math.sin(phase * 0.5);
-          p.head.rotation.z = -amount * 0.04 * Math.sin(phase);
-          p.head.position.y = 1.78 + amount * 0.014 * Math.abs(Math.sin(phase));
+          // the head stays almost level against the body's rock — small
+          // counter-tilt, a gentle nod at each double-step, slow glances
+          p.head.rotation.x = amount * 0.04 * Math.sin(phase * 2 + 0.6);
+          p.head.rotation.y = amount * 0.07 * Math.sin(phase * 0.5);
+          p.head.rotation.z = -amount * 0.05 * Math.sin(phase);
+          p.head.position.y = 1.78 + amount * 0.016 * Math.abs(Math.sin(phase));
+        }
+        // breathing never fully stops: the chest rises and falls softly,
+        // a little faster with the stride mixed in
+        if (p.chest) {
+          var brw = Math.sin(phase * 0.5) * 0.006 + Math.sin(phase * 2) * 0.003;
+          p.chest.scale.set(1 + brw * 0.5, 1 + brw, 0.68 * (1 + brw * 0.7));
         }
       }
       // a standing person is not a statue: gentle breathing, weight
@@ -2328,6 +2497,9 @@
       // পড়ে যাওয়ার বেগ আর দৌড়ের সময় সামনে ঝুঁকে থাকার পরিমাণ —
       // মাটির উচ্চতা হঠাৎ বদলালে টেলিপোর্ট না করে মসৃণভাবে নামতে হয়
       var playerVY = 0, playerLean = 0;
+      // হাঁটার ভঙ্গির পরিমাণ: চলা শুরু/থামায় হঠাৎ লাফ না দিয়ে ধীরে
+      // ধীরে বাড়ে-কমে, যাতে থামাটা মানুষের মতো মসৃণ হয়
+      var playerAnimAmt = 0;
       // বেছে নেওয়া ক্যারেক্টারে প্লেয়ারের মডেল বদলে দেওয়া: পুরোনো
       // মডেল সরিয়ে নতুনটা ঠিক একই জায়গায় বসে, পিস্তলটা নতুন
       // ক্যারেক্টারের হাতে চলে যায় — বাকি সব গেম-লজিক একই `player`
@@ -3314,8 +3486,8 @@
             var odx = ob2.x - cp0.x, odz = ob2.z - cp0.z;
             var oahead = odx * cp0.tx + odz * cp0.tz;
             var olat = Math.abs(odx * cp0.tz - odz * cp0.tx);
-            if (oahead > 0 && olat <= c.colR * 0.45 + ob2.r * 0.5 + 0.25) {
-              var ogap = oahead - (c.colR + ob2.r) * 0.95;
+            if (oahead > 0 && olat <= vehExtents(c).hw + ob2.r + 0.15) {
+              var ogap = oahead - (vehExtents(c).hl + ob2.r);
               if (ogap < 18) target = Math.min(target, clamp((ogap - 2.6) * 1.15, 0, target));
             }
           }
@@ -3936,15 +4108,18 @@
           // gentle collision: slow street traffic pushes the player aside
           // instead of passing through him (a van still costs a little life)
           if (state === "play" && !driving) {
-            var pts = u.kind === "hawker" ? [[px, pz, 0.95], [u.h.cart.position.x, u.h.cart.position.z, u.colR]] : [[u.mesh.position.x, u.mesh.position.z, u.colR]];
-            for (var qi = 0; qi < pts.length; qi++) {
-              var dx = player.position.x - pts[qi][0], dz = player.position.z - pts[qi][1];
-              var rr = pts[qi][2] + 0.55;
-              var d2 = dx * dx + dz * dz;
-              if (d2 < rr * rr && d2 > 0.0001) {
-                var d = Math.sqrt(d2);
-                player.position.x = pts[qi][0] + (dx / d) * rr;
-                player.position.z = pts[qi][1] + (dz / d) * rr;
+            // এখানেও ধাক্কা আসল গায়ের বাক্সে মাপা হয় — ফেরিওয়ালা,
+            // ঠেলাগাড়ি, সাইকেল বা ভ্যানের গা ঘেঁষে হেঁটে যাওয়া যায়
+            if (!u._peds) {
+              u._peds = u.kind === "hawker"
+                ? [{ mesh: u.h.mesh, _ext: { hw: 0.38, hl: 0.38 } }, { mesh: u.h.cart, _ext: { hw: 0.85, hl: 0.85 } }]
+                : [{ mesh: u.mesh, _ext: u.kind === "van" ? { hw: 0.85, hl: 1.72 } : { hw: 0.30, hl: 1.00 } }];
+            }
+            for (var qi = 0; qi < u._peds.length; qi++) {
+              var pushU = pointVsVehicle(player.position.x, player.position.z, u._peds[qi], 0.35);
+              if (pushU) {
+                player.position.x = pushU.x;
+                player.position.z = pushU.z;
                 if (u.kind === "van" && pedHitCd <= 0) {
                   pedHitCd = 1.6;
                   health = Math.max(0, health - 7);
@@ -4316,10 +4491,6 @@
       akashImg.src = "assets/akash-poster.jpg";
       var protestPeds = [];
       (function streetDressing() {
-        // election posters — আকাশ ভাইকে ভোট দিন (with his photo):
-        // দাঁড়ানো বোর্ডগুলো রাস্তার মাঝে গাড়ির পথে বাধা হতো, তাই
-        // সেগুলো এখন নিচের gates()-এ রাস্তার ওপর দিয়ে টাঙানো
-        // গেট-ব্যানার হয়ে গেছে — গাড়ি নিচ দিয়ে চলে যায়
         // admission poster — BUET, Polytechnic Institute
         billboard(["BUET, Polytechnic Institute", "এ ভর্তি চলছে"], "#e8f6ff", "#123a6b", "#3861ff", 41.5, 40, -Math.PI / 2);
         billboard(["BUET, Polytechnic Institute", "এ ভর্তি চলছে"], "#e8f6ff", "#123a6b", "#3861ff", -82, 20.5, -Math.PI / 2);
@@ -4420,19 +4591,68 @@
         scene.add(grp);
       }
       (function gates() {
-        // election gates with Akash's photo, stretched over the road —
-        // আগের দাঁড়ানো ভোট-পোস্টার বোর্ডগুলোও এখন এই গেট-ব্যানার:
-        // রাস্তার এক পাশ থেকে আরেক পাশে ওপর দিয়ে টাঙানো, যাতে
-        // গাড়ি-বাস নিচ দিয়ে বিনা বাধায় যেতে পারে
-        makeGate(["আকাশ ভাইকে ভোট দিন"], "#fdf6e3", "#7a1f3d", "#e8437e", true, -31, 31, Math.PI / 2);
-        makeGate(["আকাশ ভাইকে ভোট দিন"], "#fdf6e3", "#7a1f3d", "#e8437e", true, 93, -40, 0);
-        makeGate(["আকাশ ভাইকে ভোট দিন"], "#fdf6e3", "#7a1f3d", "#e8437e", true, -31, -14, 0);
-        makeGate(["আকাশ ভাইকে ভোট দিন"], "#fdf6e3", "#7a1f3d", "#e8437e", true, 0, -93, Math.PI / 2);
-        makeGate(["আকাশ ভাইকে ভোট দিন"], "#fdf6e3", "#7a1f3d", "#e8437e", true, -93, 41, 0);
         // admission gate
         makeGate(["BUET, Polytechnic Institute", "এ ভর্তি চলছে"], "#e8f6ff", "#123a6b", "#3861ff", false, 31, -93, Math.PI / 2);
         // a gentle reminder over the road
         makeGate(["আপনার প্রিয় মানুষকে", "সময় দিন"], "#fff3d6", "#7a4a12", "#ff8c42", false, -31, 70, 0);
+      })();
+
+      /* ----- আকাশের নিজের বড় ওভারহেড ব্যানার: খেলা শুরুর জায়গা
+         (31, 31) থেকে সোজা সামনে প্রধান সড়কের ওপর টানানো, যাতে
+         খেলা শুরু করলেই চোখে পড়ে — বাম পাশে তার আসল ছবি
+         (নেভি স্যুট, লাল টাই পরা পোর্ট্রেট), পাশে বড় করে নাম ----- */
+      (function akashGate() {
+        var akashBigImg = new Image();
+        var bc = document.createElement("canvas"); bc.width = 2560; bc.height = 400;
+        var btex = new THREE.CanvasTexture(bc);
+        btex.colorSpace = THREE.SRGBColorSpace;
+        btex.anisotropy = 4;
+        function drawAkashBanner() {
+          var g = bc.getContext("2d");
+          g.fillStyle = "#0d2149"; g.fillRect(0, 0, 2560, 400);
+          g.strokeStyle = "#ffd23f"; g.lineWidth = 12; g.strokeRect(14, 14, 2532, 372);
+          if (akashBigImg.complete && akashBigImg.naturalWidth > 0) {
+            var iw = akashBigImg.naturalWidth, ih = akashBigImg.naturalHeight;
+            var tw = 300, th = 336, ratio = tw / th;
+            var sw = iw, sh = iw / ratio;
+            if (sh > ih) { sh = ih; sw = ih * ratio; }
+            g.save();
+            g.beginPath(); g.rect(40, 32, tw, th); g.clip();
+            g.drawImage(akashBigImg, (iw - sw) / 2, (ih - sh) * 0.15, sw, sh, 40, 32, tw, th);
+            g.restore();
+            g.strokeStyle = "#ffd23f"; g.lineWidth = 7; g.strokeRect(40, 32, tw, th);
+          }
+          g.textAlign = "center"; g.textBaseline = "middle";
+          var name = "মোঃ আরিফুল ইসলাম আকাশ";
+          var fs = 190;
+          g.font = "800 " + fs + "px 'Hind Siliguri', sans-serif";
+          while (g.measureText(name).width > 2080 && fs > 60) {
+            fs -= 4;
+            g.font = "800 " + fs + "px 'Hind Siliguri', sans-serif";
+          }
+          g.fillStyle = "#ffffff";
+          g.fillText(name, 1430, 200);
+          btex.needsUpdate = true;
+        }
+        akashBigImg.onload = drawAkashBanner;
+        akashBigImg.src = "assets/akash-banner.png";
+        drawAkashBanner();
+        posterRedraws.push(drawAkashBanner);
+        var grp = new THREE.Group();
+        var poleM = new THREE.MeshStandardMaterial({ color: 0x6b4f35, roughness: 0.9 });
+        var span = ROAD + 7; // poles on the two sidewalks, banner over the road
+        [-span / 2, span / 2].forEach(function (px) {
+          var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.21, 10.4, 8), poleM);
+          pole.position.set(px, 5.2, 0); pole.castShadow = true; grp.add(pole);
+          addCollider(31 + px, 6, 0.7, 0.7);
+        });
+        var edgeM = new THREE.MeshStandardMaterial({ color: 0x3a3f47, roughness: 0.7 });
+        var faceM = new THREE.MeshStandardMaterial({ map: btex, roughness: 0.75 });
+        var banner = new THREE.Mesh(new THREE.BoxGeometry(span, 3.6, 0.12),
+          [edgeM, edgeM, edgeM, edgeM, faceM, faceM]);
+        banner.position.y = 7.9; banner.castShadow = true; grp.add(banner);
+        grp.position.set(31, 0, 6);
+        scene.add(grp);
       })();
 
       /* ----- poster poles at street corners: a pole plastered with
@@ -4720,12 +4940,32 @@
         var skin = pick([0xc98a5e, 0x8a5a34, 0xe8b48c]);
         var s;
         if (uniform) {
-          /* পলিটেকনিকের নির্দিষ্ট ড্রেস: সবার একই পোশাক — আকাশি-নীল
-             শার্ট/কামিজ, ছেলেদের নেভি প্যান্ট, মেয়েদের সাদা সালোয়ার
-             আর সাদা ওড়না, আর গলায় নীল ফিতেয় ঝোলানো আইডি কার্ড */
-          s = female
-            ? makeWoman(0x5b9bd5, 0xf2f0e6, skin, { ornaCol: 0xffffff })
-            : makePerson(0x5b9bd5, 0x27356e, skin);
+          /* পলিটেকনিকের নির্দিষ্ট ড্রেস: ছেলেদের সাদা শার্ট, কালো প্যান্ট,
+             কালো জুতা; মেয়েদের নেভি ব্লু বোরকা — মাথা ঢাকা হিজাবসহ
+             গোড়ালি পর্যন্ত লম্বা পোশাক, পায়ে কালো জুতা। আর সবার গলায়
+             নীল ফিতেয় ঝোলানো আইডি কার্ড */
+          if (female) {
+            s = makePerson(0x10264f, 0x10264f, skin, { female: true, facial: 0, hairStyle: 3, shoeCol: 0x121212, noShirtDetail: true });
+            var burqaM = new THREE.MeshStandardMaterial({ color: 0x10264f, roughness: 0.92, side: THREE.DoubleSide });
+            // লম্বা বোরকা: কাঁধ থেকে গোড়ালি পর্যন্ত ঢিলেঢালা পোশাক,
+            // হাঁটার সময় পা ভেতরে স্বাভাবিকভাবে নড়ে, জুতা নিচে দেখা যায়
+            var dress = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.50, 1.48, 14, 1, true), burqaM);
+            dress.position.y = 0.82;
+            dress.castShadow = true;
+            s.add(dress);
+            // হিজাব: মাথার ওপর ও পেছন ঢাকা, মুখ খোলা, কাঁধ পর্যন্ত ঝুল
+            var headG = s.userData.parts.head;
+            var scarf = new THREE.Mesh(new THREE.SphereGeometry(0.185, 14, 12), burqaM);
+            scarf.position.set(0, 0.03, -0.06);
+            scarf.scale.set(1, 1.08, 1.0);
+            headG.add(scarf);
+            var drape = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.31, 0.36, 12, 1, true), burqaM);
+            drape.position.set(0, -0.26, -0.03);
+            headG.add(drape);
+            s.userData.burqa = true; // ব্যাকপ্যাকটা বোরকার বাইরে বসবে
+          } else {
+            s = makePerson(0xffffff, 0x101013, skin, { shoeCol: 0x121212 });
+          }
           var strapM = new THREE.MeshStandardMaterial({ color: 0x14418c, roughness: 0.7 });
           var strap = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.36, 0.015), strapM);
           strap.position.set(0, 1.46, 0.2); strap.rotation.x = 0.1;
@@ -4747,12 +4987,12 @@
         if (Math.random() < 0.55) {
           var bag = new THREE.Mesh(new THREE.RoundedBoxGeometry(0.36, 0.44, 0.18, 2, 0.05),
             new THREE.MeshStandardMaterial({ color: pick([0xe63946, 0x3861ff, 0x2a9d8f, 0x23262c, 0xff8c42]), roughness: 0.75 }));
-          bag.position.set(0, 1.32, -0.24);
+          bag.position.set(0, 1.32, s.userData.burqa ? -0.52 : -0.24);
           bag.castShadow = true;
           s.add(bag);
           var flap = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.03),
             new THREE.MeshStandardMaterial({ color: 0xf4f1de, roughness: 0.8 }));
-          flap.position.set(0, 1.42, -0.34);
+          flap.position.set(0, 1.42, s.userData.burqa ? -0.62 : -0.34);
           s.add(flap);
         } else if (Math.random() < 0.6) {
           var book = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.05, 0.32),
@@ -4833,8 +5073,8 @@
 
       /* ---------- কুষ্টিয়া পলিটেকনিক ইনস্টিটিউট ক্যাম্পাস ----------
          আসল ক্যাম্পাসের আদলে (স্থাপিত ১৯৬৪): নীল সাইনবোর্ডের প্রধান গেট,
-         চারতলা প্রধান একাডেমিক ভবন, ওয়ার্কশপ ভবন, লাইব্রেরি-অডিটোরিয়াম,
-         লালন শাহ ছাত্রাবাস, শহীদ মিনার, বড় সবুজ মাঠ আর পুকুর।
+         চারতলা প্রশাসনিক ভবন, একাডেমিক ভবন, কম্পিউটার সায়েন্স এন্ড
+         টেকনোলজি ভবন, লালন শাহ ছাত্রাবাস, শহীদ মিনার, বড় সবুজ মাঠ আর পুকুর।
          পুরো একটা ব্লক জুড়ে, গেট দিয়ে ভেতরে হেঁটে ঢোকা যায়। */
       (function buildCampus() {
         var CX = 2 * PITCH, CZ = 2 * PITCH, GY = 0.3; // block (2,2)
@@ -4893,11 +5133,65 @@
         gateBoard.position.set(wx(-23), GY + 5.6, wz(0));
         gateBoard.castShadow = true;
         scene.add(gateBoard);
-        // open iron gates, swung inward
+        /* ----- দুই পাল্লার লোহার গেট: বাম পাল্লায় প্রতিষ্ঠানের আসল
+           লোগোর বাম অর্ধেক, ডান পাল্লায় ডান অর্ধেক — দুই পাল্লা বন্ধ
+           হলে মাঝখানে পুরো গোল লোগোটা মিলে যায়। পাল্লা দুটো আগের
+           মতোই ভেতরের দিকে খোলা (হেলে) থাকে, যাতে গেট দিয়ে ঢোকা যায় ----- */
         var ironM = new THREE.MeshStandardMaterial({ color: 0x22262c, roughness: 0.5, metalness: 0.6 });
-        [[-3.6, 0.5], [3.6, -0.5]].forEach(function (gd) {
-          var leaf = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.6, 3.4), ironM);
-          leaf.position.set(wx(-21.6), GY + 1.3, wz(gd[0]));
+        var kpiLogoImg = new Image();
+        var kpiLogoRedraws = [];
+        function gateLeafTexture(isLeft, flip) {
+          var c = document.createElement("canvas"); c.width = 512; c.height = 384;
+          var tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = 4;
+          function draw() {
+            var g = c.getContext("2d");
+            g.fillStyle = "#23272e"; g.fillRect(0, 0, 512, 384);
+            // vertical iron bars + frame
+            g.fillStyle = "#31363f";
+            for (var bx = 28; bx < 512; bx += 44) g.fillRect(bx, 14, 13, 356);
+            g.fillStyle = "#14161a"; g.fillRect(0, 0, 512, 16); g.fillRect(0, 368, 512, 16);
+            g.fillRect(0, 0, 16, 384); g.fillRect(496, 0, 16, 384);
+            g.fillStyle = "#3d434d"; g.fillRect(0, 182, 512, 20);
+            if (kpiLogoImg.complete && kpiLogoImg.naturalWidth > 0) {
+              // full logo disc is centred on the meeting edge of the two
+              // leaves: left leaf shows its left half, right leaf its right
+              var cxp = (isLeft !== flip) ? 512 : 0, cyp = 192, r = 168;
+              g.save();
+              g.beginPath(); g.arc(cxp, cyp, r, 0, 6.29); g.clip();
+              g.drawImage(kpiLogoImg, cxp - r, cyp - r, r * 2, r * 2);
+              g.restore();
+              g.strokeStyle = "#c9a227"; g.lineWidth = 6;
+              g.beginPath(); g.arc(cxp, cyp, r, 0, 6.29); g.stroke();
+            }
+            tex.needsUpdate = true;
+          }
+          draw();
+          kpiLogoRedraws.push(draw);
+          return tex;
+        }
+        kpiLogoImg.onload = function () { kpiLogoRedraws.forEach(function (f) { f(); }); };
+        kpiLogoImg.src = "assets/kpi-logo.jpg";
+        [[-3.6, 0.5, true], [3.6, -0.5, false]].forEach(function (gd) {
+          var leaf = new THREE.Group();
+          var frame = new THREE.Mesh(new THREE.BoxGeometry(0.09, 2.7, 3.6), ironM);
+          frame.castShadow = true;
+          leaf.add(frame);
+          // street side (-x): texture reads exactly as drawn
+          var front = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.7),
+            new THREE.MeshStandardMaterial({ map: gateLeafTexture(gd[2], false), roughness: 0.55, metalness: 0.35 }));
+          front.rotation.y = -Math.PI / 2;
+          front.position.x = -0.06;
+          leaf.add(front);
+          // campus side (+x): mirrored anchoring, so the halves still
+          // meet in the middle when seen from inside the campus
+          var back = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.7),
+            new THREE.MeshStandardMaterial({ map: gateLeafTexture(gd[2], true), roughness: 0.55, metalness: 0.35 }));
+          back.rotation.y = Math.PI / 2;
+          back.position.x = 0.06;
+          leaf.add(back);
+          leaf.position.set(wx(-21.6), GY + 1.35, wz(gd[0]));
           leaf.rotation.y = gd[1];
           scene.add(leaf);
         });
@@ -4909,6 +5203,72 @@
         walk.position.set(wx(-16.25), GY + 0.04, wz(0));
         walk.receiveShadow = true;
         scene.add(walk);
+
+        /* ----- এস এম ইয়াসিন আরাফাত ভাইয়ের ব্যানার: গেট দিয়ে ঢুকেই
+           হাঁটার পথের ওপরে দুই খুঁটির মাঝে টানানো, ছবিসহ ----- */
+        (function yasinBanner() {
+          var yasinImg = new Image();
+          var bc = document.createElement("canvas"); bc.width = 2048; bc.height = 640;
+          var btex = new THREE.CanvasTexture(bc);
+          btex.colorSpace = THREE.SRGBColorSpace;
+          btex.anisotropy = 4;
+          function drawBanner() {
+            var g = bc.getContext("2d");
+            g.fillStyle = "#fff8ea"; g.fillRect(0, 0, 2048, 640);
+            g.strokeStyle = "#006a4e"; g.lineWidth = 16; g.strokeRect(14, 14, 2020, 612);
+            g.strokeStyle = "#f42a41"; g.lineWidth = 5; g.strokeRect(34, 34, 1980, 572);
+            if (yasinImg.complete && yasinImg.naturalWidth > 0) {
+              var iw = yasinImg.naturalWidth, ih = yasinImg.naturalHeight;
+              var tw = 400, th = 512, ratio = tw / th;
+              var sw = iw, sh = iw / ratio;
+              if (sh > ih) { sh = ih; sw = ih * ratio; }
+              g.save();
+              g.beginPath(); g.rect(56, 64, tw, th); g.clip();
+              g.drawImage(yasinImg, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 56, 64, tw, th);
+              g.restore();
+              g.strokeStyle = "#006a4e"; g.lineWidth = 8; g.strokeRect(56, 64, tw, th);
+            }
+            g.textAlign = "center"; g.textBaseline = "middle";
+            // প্রথম লাইন (বড়): এস এম ইয়াসিন আরাফাত ভাই
+            g.fillStyle = "#0b3d2e";
+            g.font = "800 158px 'Hind Siliguri', sans-serif";
+            g.fillText("এস এম ইয়াসিন", 1270, 205);
+            g.fillStyle = "#a4133c";
+            g.fillText("আরাফাত ভাই", 1270, 378);
+            g.fillStyle = "#f42a41"; g.fillRect(700, 452, 1140, 8);
+            // দ্বিতীয় লাইন: মোঃ আরিফুল ইসলাম আকাশ ভাইয়ের পক্ষ থেকে
+            // শুভেচ্ছা ও অভিনন্দন। — পুরো লাইনটা এক লাইনে ধরাতে
+            // ফন্টের মাপ নিজে নিজে ঠিক করে নেয়
+            var line2 = "মোঃ আরিফুল ইসলাম আকাশ ভাইয়ের পক্ষ থেকে শুভেচ্ছা ও অভিনন্দন।";
+            var fs = 62;
+            g.font = "700 " + fs + "px 'Hind Siliguri', sans-serif";
+            while (g.measureText(line2).width > 1470 && fs > 30) {
+              fs -= 2;
+              g.font = "700 " + fs + "px 'Hind Siliguri', sans-serif";
+            }
+            g.fillStyle = "#5b2333";
+            g.fillText(line2, 1270, 535);
+            btex.needsUpdate = true;
+          }
+          yasinImg.onload = drawBanner;
+          yasinImg.src = "assets/yasin-arafat.jpg";
+          drawBanner();
+          var poleM = new THREE.MeshStandardMaterial({ color: 0x6b4f35, roughness: 0.9 });
+          [-3.6, 3.6].forEach(function (lz) {
+            var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 4.7, 8), poleM);
+            pole.position.set(wx(-11), GY + 2.35, wz(lz));
+            pole.castShadow = true;
+            scene.add(pole);
+            addCollider(wx(-11), wz(lz), 0.6, 0.6);
+          });
+          var edgeM = new THREE.MeshStandardMaterial({ color: 0x3a3f47, roughness: 0.7 });
+          var faceM = new THREE.MeshStandardMaterial({ map: btex, roughness: 0.8 });
+          var banner = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.2, 6.9),
+            [faceM, faceM, edgeM, edgeM, edgeM, edgeM]);
+          banner.position.set(wx(-11), GY + 3.35, wz(0));
+          banner.castShadow = true;
+          scene.add(banner);
+        })();
 
         /* ----- campus buildings: cream/blue institutional blocks with name boards ----- */
         function campusBuilding(lx, lz, w, h, d, facadeCol, signLines, signBg, signFg, signAccent, faceDir) {
@@ -4931,11 +5291,11 @@
           addCollider(wx(lx), wz(lz), w, d);
         }
         // four-storey main academic building along the north side
-        campusBuilding(-6, -15, 26, 11, 9, "#f0e7d3", ["প্রধান একাডেমিক ভবন"], "#e8f6ff", "#123a6b", "#3861ff", "s");
-        // library & auditorium
-        campusBuilding(15, -15, 13, 7.5, 9, "#dfe9f2", ["লাইব্রেরি ও অডিটোরিয়াম"], "#e8f6ff", "#123a6b", "#3861ff", "s");
-        // workshop building, front facing the field
-        campusBuilding(-13, 14, 17, 5.5, 9, "#cfd8dc", ["ওয়ার্কশপ ভবন"], "#fff8e7", "#5b2333", "#19d3c5", "n");
+        campusBuilding(-6, -15, 26, 11, 9, "#f0e7d3", ["প্রশাসনিক ভবন"], "#e8f6ff", "#123a6b", "#3861ff", "s");
+        // academic building
+        campusBuilding(15, -15, 13, 7.5, 9, "#dfe9f2", ["একাডেমিক ভবন"], "#e8f6ff", "#123a6b", "#3861ff", "s");
+        // computer science & technology building, front facing the field
+        campusBuilding(-13, 14, 17, 5.5, 9, "#cfd8dc", ["কম্পিউটার সায়েন্স এন্ড টেকনোলজি"], "#fff8e7", "#5b2333", "#19d3c5", "n");
         // Lalon Shah hostel
         campusBuilding(13, 14, 16, 9, 10, "#e9dfc8", ["লালন শাহ ছাত্রাবাস"], "#fff3d6", "#7a4a12", "#ff8c42", "n");
 
@@ -7207,6 +7567,9 @@
         audio(); loadVoiceBuffers(); ambStart(); refreshMusic();
         var nm = document.getElementById("nameInput").value.trim();
         playerName = nm || "খেলোয়াড়";
+        // নামটা ব্রাউজারে সেভ থাকে — পরের বার আর নাম চাইবে না,
+        // এই সেভ করা নামেই খেলা শুরু হবে
+        if (nm) { try { localStorage.setItem("cityRun3d.playerName", nm); } catch (e) {} }
         setPlayerGender(selectedGender);
         document.getElementById("nameVal").textContent = playerName;
         resetGame();
@@ -8004,6 +8367,17 @@
       }
       var btnContinueEl = document.getElementById("btnContinue");
       var btnStartEl = document.getElementById("btnStart");
+      // আগেই নাম দেওয়া থাকলে (নিজের কী-তে বা গেম-সেভে) নামের ঘরটা
+      // আর দেখাবে না — সেভ করা নামটাই ইনপুটে বসে থাকবে, খেলা সেই
+      // নামেই শুরু হবে; নাম শুধু প্রথমবারই দিতে হয়
+      var storedName = null;
+      try { storedName = localStorage.getItem("cityRun3d.playerName"); } catch (e) {}
+      if (!storedName && savedData && savedData.name) storedName = savedData.name;
+      if (storedName) {
+        var nameInputEl = document.getElementById("nameInput");
+        nameInputEl.value = storedName;
+        nameInputEl.style.display = "none";
+      }
       if (savedData) {
         btnContinueEl.style.display = "block";
         var saveInfoEl = document.getElementById("saveInfo");
@@ -8129,17 +8503,18 @@
           walkTime = Math.max(0, walkTime - dt * 2);
         }
         // on foot, cars are solid too — never walk through one.
+        // ধাক্কা মাপা হয় গাড়ির আসল গায়ের বাক্সে: পাশ দিয়ে গা
+        // ঘেঁষে হেঁটে যাওয়া যায়, শুধু সত্যি গায়ে লাগলেই আটকায়।
         // a moving traffic car that hits you costs YOUR OWN life (only on foot)
         for (var ci2 = 0; ci2 < carStates.length; ci2++) {
           var cs = carStates[ci2];
-          var co = cs.mesh.position;
-          var cdx2 = player.position.x - co.x, cdz2 = player.position.z - co.z;
-          var cd2 = cdx2 * cdx2 + cdz2 * cdz2;
-          var colR = cs.colR || 2.2;
-          if (cd2 < colR * colR && cd2 > 0.0001) {
-            var cd = Math.sqrt(cd2);
-            player.position.x = co.x + (cdx2 / cd) * colR;
-            player.position.z = co.z + (cdz2 / cd) * colR;
+          var pushP = pointVsVehicle(player.position.x, player.position.z, cs, 0.35);
+          if (pushP) {
+            var co = cs.mesh.position;
+            var cdx2 = player.position.x - co.x, cdz2 = player.position.z - co.z;
+            var cd = Math.hypot(cdx2, cdz2) || 1;
+            player.position.x = pushP.x;
+            player.position.z = pushP.z;
             if (cs.isTraffic && !cs.hijacked && !cs.flipped && !cs.burnt && pedHitCd <= 0 && state === "play") {
               pedHitCd = 1.6;
               health = Math.max(0, health - (cs.kind === "rickshaw" ? 7 : 14));
@@ -8178,14 +8553,36 @@
         var leanTgt = moving ? (sprint ? 0.1 : 0.04) : 0;
         playerLean += (leanTgt - playerLean) * Math.min(1, dt * 7);
         player.rotation.x = playerLean;
-        animatePerson(player, playerState.walkPhase, moving ? 0.62 : 0);
+        // চলার ভঙ্গি ধীরে ধীরে আসে-যায়: দৌড়ে বেশি দোল, হাঁটায় মাঝারি,
+        // থামলে হাত-পা আস্তে আস্তে স্বাভাবিক অবস্থায় ফেরে (আগের মতো
+        // এক ফ্রেমে পুতুলের মতো জমে যায় না)
+        var amtTgt = moving ? (sprint ? 0.82 : 0.62) : 0;
+        playerAnimAmt += (amtTgt - playerAnimAmt) * Math.min(1, dt * 8);
+        if (playerAnimAmt < 0.005 && !moving) playerAnimAmt = 0;
+        animatePerson(player, playerState.walkPhase, playerAnimAmt);
         // দাঁড়িয়ে থাকলেও বুক ওঠানামা করে — নিঃশ্বাসের মতো হালকা নড়াচড়া
         var pchest = player.userData.parts.chest;
         if (pchest) {
           var brA = Math.sin(performance.now() * 0.0016) * (moving ? 0.006 : 0.02);
           pchest.scale.set(1 + brA * 0.5, 1 + brA, 0.68 * (1 + brA * 0.7));
         }
-        if (!moving) animatePerson(player, 0, 0);
+        if (!moving && aimT <= 0) {
+          // দাঁড়িয়ে থাকা মানুষ মূর্তি নয়: হাতে হালকা দোল, মাথা
+          // এদিক-ওদিক তাকায়, ওজন এক পা থেকে আরেক পায়ে সরে
+          var pt2 = performance.now() * 0.001;
+          var pp2 = player.userData.parts;
+          var brI = Math.sin(pt2 * 1.6) * 0.02;
+          pp2.armL.rotation.x = brI; pp2.armR.rotation.x = -brI;
+          pp2.armL.rotation.z = 0.08 + Math.sin(pt2 * 0.9) * 0.02;
+          pp2.armR.rotation.z = -0.08 - Math.cos(pt2 * 0.8) * 0.02;
+          pp2.foreL.rotation.x = -0.22; pp2.foreR.rotation.x = -0.22;
+          player.rotation.z = Math.sin(pt2 * 0.55) * 0.012;
+          if (pp2.head) {
+            pp2.head.rotation.y = Math.sin(pt2 * 0.45) * 0.26;
+            pp2.head.rotation.x = 0.03 + Math.sin(pt2 * 1.6) * 0.02;
+            pp2.head.rotation.z = Math.sin(pt2 * 0.7) * 0.015;
+          }
+        }
         if (aimT > 0) {
           // firing pose: right arm levels the pistol at the target, left
           // hand comes up under it to steady the grip, then both lower again
@@ -8241,9 +8638,9 @@
           [peds, roadPeds, protestPeds, ejected, curvePeds, beggars].forEach(function (list) {
             list.forEach(function (p) {
               if (!p || p.dead || (p.hitCd > 0)) return;
-              var pdx = c.mesh.position.x - p.mesh.position.x, pdz = c.mesh.position.z - p.mesh.position.z;
-              var reach = (c.colR || 2.2) * 0.85 + 0.85;
-              if (pdx * pdx + pdz * pdz >= reach * reach || Math.abs(c.speed) <= 3) return;
+              // পথচারীকে ধাক্কা লাগে শুধু গাড়ির আসল গায়ে ছোঁয়া
+              // লাগলেই — পাশ দিয়ে গা ঘেঁষে গেলে কিছু হয় না
+              if (!pointVsVehicle(p.mesh.position.x, p.mesh.position.z, c, 0.32) || Math.abs(c.speed) <= 3) return;
               var spd = Math.abs(c.speed);
               p.hitCd = 1.1;
               if (p.col) {
@@ -8263,7 +8660,7 @@
             });
           });
         }
-        var hit = collideCircle(c.mesh.position, c.isBike ? 1.05 : 1.7);
+        var hit = collideVehicle(c.mesh.position, c);
         if (hit && Math.abs(c.speed) > 7) {
           sfxBump(); say("bump", 9000);
           if (!reducedMotion) shake = Math.max(shake, 0.4);
@@ -8275,19 +8672,17 @@
           if (c.isBike && Math.abs(c.speed) > 13) { damageCar(c, 10); throwOffBike(c); return; }
           c.speed *= -0.25;
         } else if (hit) c.speed *= 0.6;
-        // car-to-car collision: solid impact, never pass through another car
+        // car-to-car collision: solid impact, never pass through another
+        // car — বাক্সে-বাক্সে মাপা হয়, তাই পাশাপাশি দুই গাড়ির
+        // মাঝখান দিয়ে গা ঘেঁষে বেরিয়ে যাওয়া যায়
         for (var oi = 0; oi < carStates.length; oi++) {
           var o = carStates[oi];
           if (o === c) continue;
           if (o.isBicycle) continue; // street bicycles are handled with street life below
-          var odx = c.mesh.position.x - o.mesh.position.x;
-          var odz = c.mesh.position.z - o.mesh.position.z;
-          var od2 = odx * odx + odz * odz;
-          var sep = ((c.colR || 2.2) + (o.colR || 2.2)) * 0.88;
-          if (od2 < sep * sep && od2 > 0.0001) {
-            var od = Math.sqrt(od2);
-            c.mesh.position.x = o.mesh.position.x + (odx / od) * sep;
-            c.mesh.position.z = o.mesh.position.z + (odz / od) * sep;
+          var pushV = obbVsObb(c, o);
+          if (pushV) {
+            c.mesh.position.x += pushV.nx * pushV.depth;
+            c.mesh.position.z += pushV.nz * pushV.depth;
             var impact = Math.abs(c.speed);
             if (!o.burnt && impact > 5 && o.crashCd <= 0) {
               registerCrash(o, impact);
@@ -8304,11 +8699,10 @@
             var su = streetUnits[si2];
             if (su.driven || su.parked) continue;
             su.hitCd = Math.max(0, (su.hitCd || 0) - dt);
-            var reach = (c.colR || 2.2) * 0.85;
+            // এখানেও ধাক্কা গাড়ির আসল গায়ের বাক্সে মাপা হয়
             if (su.kind === "hawker") {
               var hp2 = su.h.mesh.position;
-              var hdx = c.mesh.position.x - hp2.x, hdz = c.mesh.position.z - hp2.z;
-              if (hdx * hdx + hdz * hdz < (reach + 0.9) * (reach + 0.9) && Math.abs(c.speed) > 3 && !su.h.down && su.hitCd <= 0) {
+              if (pointVsVehicle(hp2.x, hp2.z, c, 0.35) && Math.abs(c.speed) > 3 && !su.h.down && su.hitCd <= 0) {
                 su.hitCd = 1.2;
                 flashPed(su.h.mesh);
                 su.h.hp -= 70;
@@ -8319,13 +8713,11 @@
                 damageCar(c, 2);
                 c.speed *= 0.72;
               }
-              var cp2 = su.h.cart.position;
-              var cdx3 = c.mesh.position.x - cp2.x, cdz3 = c.mesh.position.z - cp2.z;
-              var cartD2 = cdx3 * cdx3 + cdz3 * cdz3;
-              if (cartD2 < (reach + 1.2) * (reach + 1.2) && cartD2 > 0.0001) {
-                var cd3 = Math.sqrt(cartD2);
-                c.mesh.position.x = cp2.x + (cdx3 / cd3) * (reach + 1.2);
-                c.mesh.position.z = cp2.z + (cdz3 / cd3) * (reach + 1.2);
+              if (!su._cartVeh) su._cartVeh = { mesh: su.h.cart, _ext: { hw: 0.85, hl: 0.85 } };
+              var pushCart = obbVsObb(c, su._cartVeh);
+              if (pushCart) {
+                c.mesh.position.x += pushCart.nx * pushCart.depth;
+                c.mesh.position.z += pushCart.nz * pushCart.depth;
                 if (Math.abs(c.speed) > 6 && su.hitCd <= 0) {
                   su.hitCd = 1.2; sfxBump(); damageCar(c, 5);
                   showToast("ঠেলাগাড়িতে ধাক্কা লাগলো!");
@@ -8333,14 +8725,11 @@
                 c.speed *= -0.2;
               }
             } else {
-              var op = su.mesh.position;
-              var odx2 = c.mesh.position.x - op.x, odz2 = c.mesh.position.z - op.z;
-              var sep2 = reach + su.colR;
-              var od2b = odx2 * odx2 + odz2 * odz2;
-              if (od2b < sep2 * sep2 && od2b > 0.0001) {
-                var od2c = Math.sqrt(od2b);
-                c.mesh.position.x = op.x + (odx2 / od2c) * sep2;
-                c.mesh.position.z = op.z + (odz2 / od2c) * sep2;
+              if (!su._ext) su._ext = su.kind === "van" ? { hw: 0.85, hl: 1.72 } : { hw: 0.30, hl: 1.00 };
+              var pushSu = obbVsObb(c, su);
+              if (pushSu) {
+                c.mesh.position.x += pushSu.nx * pushSu.depth;
+                c.mesh.position.z += pushSu.nz * pushSu.depth;
                 if (Math.abs(c.speed) > 6 && su.hitCd <= 0) {
                   su.hitCd = 1.0;
                   sfxBump(); say("bump", 8000);
@@ -8387,8 +8776,8 @@
          প্লেয়ারের চালানো গাড়ি কোনো চলন্ত গাড়ির সামনে থাকলে সেই গাড়ি
          ধাক্কা না দিয়ে আগেই ব্রেক করে থেমে যায় ---------- */
       function playerObstacle() {
-        if (driving) return { x: driving.mesh.position.x, z: driving.mesh.position.z, r: driving.colR || 2.2 };
-        return { x: player.position.x, z: player.position.z, r: 0.6 };
+        if (driving) { var de = vehExtents(driving); return { x: driving.mesh.position.x, z: driving.mesh.position.z, r: (de.hw + de.hl) / 2 }; }
+        return { x: player.position.x, z: player.position.z, r: 0.4 };
       }
       // সোজা লেনের গাড়ির জন্য: বাধা সামনে থাকলে ধীরে থেমে যাওয়ার গতি-ক্যাপ
       function axisObstacleCap(c, target) {
@@ -8397,8 +8786,8 @@
         var across = c.horiz ? ob.z : ob.x;
         var ahead = (along - c.pos) * c.dir;
         if (ahead <= 0) return target;
-        if (Math.abs(across - c.fixed) > c.colR * 0.45 + ob.r * 0.5 + 0.25) return target;
-        var gap = ahead - (c.colR + ob.r) * 0.95;
+        if (Math.abs(across - c.fixed) > vehExtents(c).hw + ob.r + 0.15) return target;
+        var gap = ahead - (vehExtents(c).hl + ob.r);
         if (gap < 18) target = Math.min(target, clamp((gap - 2.6) * 1.15, 0, target));
         return target;
       }
@@ -8409,8 +8798,8 @@
         var across = c.horiz ? ob.z : ob.x;
         var ahead = (along - c.pos) * c.dir;
         if (ahead <= 0) return false;
-        if (Math.abs(across - c.fixed) > c.colR * 0.45 + ob.r * 0.5 + 0.25) return false;
-        return ahead - (c.colR + ob.r) * 0.95 < 4;
+        if (Math.abs(across - c.fixed) > vehExtents(c).hw + ob.r + 0.15) return false;
+        return ahead - (vehExtents(c).hl + ob.r) < 4;
       }
 
       function updateWorld(dt, t) {
@@ -8463,7 +8852,7 @@
                 var dl = (LIGHT_LINES[li2] - c.pos) * c.dir;
                 if (dl > -2 && dl < 30) {
                   if (!(axisState === "y" && dl < 7)) {
-                    target = Math.min(target, clamp((dl - (10.5 + c.colR * 0.6)) * 0.85, 0, target));
+                    target = Math.min(target, clamp((dl - (10.5 + vehExtents(c).hl * 0.55)) * 0.85, 0, target));
                   }
                   break;
                 }
@@ -8476,7 +8865,7 @@
               if (Math.abs(o2.fixed - c.fixed) > 2) continue;
               var ahead = (o2.pos - c.pos) * c.dir;
               if (ahead <= 0) continue;
-              var gap = ahead - (c.colR + o2.colR) * 0.95;
+              var gap = ahead - (vehExtents(c).hl + vehExtents(o2).hl);
               if (gap < 16) target = Math.min(target, clamp((gap - 3.2) * 1.1, 0, target));
             }
             // সামনে প্লেয়ার নিজে বা প্লেয়ারের গাড়ি থাকলে ধাক্কা না দিয়ে থেমে যায়
