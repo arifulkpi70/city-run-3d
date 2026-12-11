@@ -147,12 +147,20 @@
       #mBtn:active, #mBtn2:active { transform: scale(.95); }
 
       /* ---------- Touch controls (ফোন / ট্যাবলেট) ----------
-         ফোনে ঢুকলেই এই বড় বাটনগুলো আসে — হাঁটার সময় এক সেট,
-         গাড়ি চালানোর সময় গ্যাস-ব্রেক-স্টিয়ারিংয়ের আলাদা সেট।
+         ফোনে চলাচলের জন্য শুধু জয়স্টিক — ডানে-বামে যাওয়ার আলাদা
+         বাটন নেই, গাড়ি চালানোও জয়স্টিকেই (ওপরে গ্যাস, নিচে
+         ব্রেক/পেছনে, ডানে-বামে স্টিয়ারিং)। ডানে শুধু গুলি/দৌড় আর
+         দরকারের সময় গাড়িতে ওঠা-নামার বাটন।
          PC / ল্যাপটপে (body.touch নেই) এগুলো কখনোই দেখা যায় না,
          সেখানে কিবোর্ড-মাউস আগের মতোই থাকে। ---------- */
       #touchUI { position: fixed; inset: 0; pointer-events: none; z-index: 6; display: none; }
       body.touch #touchUI { display: block; }
+      /* ফোনে ওপরের "মিশন নাও" স্ট্রিপটা একদমই আসবে না */
+      body.touch #missionBox { display: none !important; }
+      body.touch #stats .missionRow, body.touch .card .missionRule { display: none; }
+      /* ফোনে HUD-এর পেছনে ব্লার (backdrop-filter) GPU-কে খুব খাটায় —
+         ওটা বাদ দিলে ল্যাগ অনেক কমে, দেখতে প্রায় একই থাকে */
+      body.touch .plate, body.touch .card { backdrop-filter: none; -webkit-backdrop-filter: none; }
       #stick {
         position: absolute; left: 16px; bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         width: 142px; height: 142px; border-radius: 50%; pointer-events: auto;
@@ -173,42 +181,35 @@
         background: radial-gradient(circle at 35% 30%, #ff8fb8, #e8437e 70%);
         border: 1.5px solid rgba(255,255,255,.55);
       }
-      #camBtns {
-        position: absolute; left: 16px; bottom: calc(182px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        display: flex; gap: 10px; pointer-events: auto;
+      .abtn.pressed { filter: brightness(1.5); transform: scale(.93); }
+      /* জয়স্টিকের গায়ে ডান-বাম তীর — গাড়ি চালানোর সময় এদিকেই স্টিয়ারিং */
+      .stickSide {
+        position: absolute; top: 50%; transform: translateY(-50%);
+        font-size: 13px; color: rgba(255,255,255,.55); pointer-events: none;
       }
-      .cbtn {
-        width: 56px; height: 56px; border-radius: 50%; cursor: pointer; padding: 0;
-        font-size: 21px; line-height: 1; color: #fff;
-        background: rgba(16,10,34,.6); border: 1.5px solid rgba(255,255,255,.3);
-      }
-      .cbtn.pressed, .abtn.pressed { filter: brightness(1.5); transform: scale(.93); }
+      .stickSide.l { left: 7px; } .stickSide.r { right: 7px; }
       #btns {
         position: absolute; right: 14px; bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         width: 208px; display: flex; flex-direction: column; gap: 10px; align-items: stretch; pointer-events: auto;
       }
-      #footBtns, #driveBtns { display: flex; flex-direction: column; gap: 10px; }
-      body.touch:not(.driving) #driveBtns { display: none; }
+      #footBtns { display: flex; flex-direction: column; gap: 10px; }
       body.touch.driving #footBtns { display: none; }
-      .steerRow, .pedalRow { display: flex; gap: 10px; }
-      .steerRow .abtn, .pedalRow .abtn { flex: 1; min-width: 0; }
       .abtn {
         min-width: 74px; min-height: 58px; padding: 8px 10px; border-radius: 14px; cursor: pointer;
         font-family: inherit; font-size: 16px; font-weight: 700; color: #fff;
         background: rgba(16,10,34,.62); border: 1.5px solid rgba(255,255,255,.3);
       }
       .abtn:active { transform: scale(.94); }
-      #btnCar { background: linear-gradient(135deg, #e8437e, #8e2de2); border-color: rgba(255,255,255,.45); min-height: 62px; font-size: 17px; width: 100%; }
-      #btnCar:disabled { opacity: .35; }
-      #btnGas { background: linear-gradient(135deg, #2ec4b6, #0e7c74); border-color: rgba(255,255,255,.45); min-height: 68px; font-size: 18px; }
-      #btnRev { background: linear-gradient(135deg, #5b6cff, #2b3a9e); }
+      /* গাড়ির বাটন সবসময় থাকে না — গাড়ির কাছে গেলেই "গাড়িতে উঠুন",
+         গাড়িতে থাকলে "গাড়ি থেকে নামুন" হয়ে আসে (refreshCarButton) */
+      #btnCar { display: none; background: linear-gradient(135deg, #e8437e, #8e2de2); border-color: rgba(255,255,255,.45); min-height: 62px; font-size: 17px; width: 100%; }
+      #btnCar.show { display: block; }
       #btnShoot { background: linear-gradient(135deg, #ff5d7a, #c1121f); border-color: rgba(255,255,255,.4); }
       /* টাচে (ফোন/ট্যাবলেট) মিশনের স্ট্রিপ সব ডিভাইসের মতোই একদম
          ওপরে থাকে; হিন্ট-স্পিডো আগের জায়গায় */
       body.touch #hint { bottom: 204px; }
       body.touch #donateBox { bottom: 500px; }
       body.touch #speedo { bottom: 218px; }
-      body.touch.driving #speedo { bottom: 330px; }
       .touchOnly { display: none; }
       body.touch .touchOnly { display: block; }
 
@@ -241,19 +242,14 @@
         #toggles .tgl { padding: 5px 9px; font-size: 12px; min-height: 34px; }
         #stick { width: 108px; height: 108px; left: 12px; bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
         #knob { width: 48px; height: 48px; }
-        #camBtns { left: 12px; bottom: calc(132px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-        .cbtn { width: 46px; height: 46px; font-size: 18px; }
         #btns { width: 176px; right: 12px; gap: 7px; bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-        #footBtns, #driveBtns { gap: 7px; }
-        .steerRow, .pedalRow { gap: 7px; }
+        #footBtns { gap: 7px; }
         .abtn { min-height: 42px; font-size: 14px; border-radius: 11px; }
         #btnCar { min-height: 46px; font-size: 15px; }
-        #btnGas { min-height: 48px; font-size: 16px; }
         #missionBox { top: 8px; padding: 6px 12px; font-size: 13px; }
         #speedo { right: 200px; bottom: 16px; padding: 4px 10px; }
         #speedo .num { font-size: 22px; }
         body.touch #speedo { bottom: 16px; }
-        body.touch.driving #speedo { bottom: 16px; }
         body.touch #donateBox { bottom: auto; top: 64px; }
         body.touch #hint { bottom: 148px; }
         .card { max-height: 96vh; overflow-y: auto; padding: 16px 18px; }
@@ -367,20 +363,15 @@
         #stick { width: 128px; height: 128px; }
         #knob { width: 54px; height: 54px; }
         #btns { width: 178px; }
-        #btnGas { min-height: 62px; }
       }
       /* ফোন আড়াআড়ি (ল্যান্ডস্কেপ) ধরলে কন্ট্রোলগুলো আরও চাপা */
       @media (max-height: 500px) {
         #stick { width: 108px; height: 108px; }
         #knob { width: 48px; height: 48px; }
-        #camBtns { bottom: calc(140px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-        .cbtn { width: 46px; height: 46px; font-size: 18px; }
         #btns { width: 188px; gap: 8px; }
         .abtn { min-height: 46px; font-size: 14.5px; }
         #btnCar { min-height: 50px; }
-        #btnGas { min-height: 54px; }
         body.touch #speedo { bottom: 168px; }
-        body.touch.driving #speedo { bottom: 252px; }
         body.touch #donateBox { bottom: 250px; }
         #mText { font-size: 13.5px; }
       }
@@ -394,7 +385,7 @@
         <div class="row"><span class="lbl">খেলোয়াড়</span><span class="val" id="nameVal">—</span></div>
         <div class="row"><span class="lbl">টাকা</span><span class="val" id="moneyVal">৳০</span></div>
         <div class="row"><span class="lbl">চেকপয়েন্ট</span><span class="val" id="checkVal">০</span></div>
-        <div class="row"><span class="lbl">মিশন শেষ</span><span class="val" id="missionVal">০</span></div>
+        <div class="row missionRow"><span class="lbl">মিশন শেষ</span><span class="val" id="missionVal">০</span></div>
         <div class="row"><span class="lbl">লাইফ</span><span class="val" id="lifeVal">১০০</span></div>
         <div id="lifebar"><div id="lifefill"></div></div>
         <div id="carlifeRow">
@@ -422,27 +413,12 @@
     </div>
 
     <div id="touchUI">
-      <div id="stick"><div id="knob"></div><span id="stickLbl">চলো</span></div>
-      <div id="camBtns">
-        <button class="cbtn" id="btnCamL" type="button" aria-label="ক্যামেরা বামে ঘোরাও">◀</button>
-        <button class="cbtn" id="btnCamR" type="button" aria-label="ক্যামেরা ডানে ঘোরাও">▶</button>
-      </div>
+      <div id="stick"><span class="stickSide l">◀</span><span class="stickSide r">▶</span><div id="knob"></div><span id="stickLbl">চলো</span></div>
       <div id="btns">
-        <button class="abtn" id="btnCar" type="button">গাড়িতে ওঠো</button>
+        <button class="abtn" id="btnCar" type="button">গাড়িতে উঠুন</button>
         <div id="footBtns">
           <button class="abtn" id="btnShoot" type="button">গুলি করো</button>
           <button class="abtn" id="btnRun" type="button">দৌড়: বন্ধ</button>
-        </div>
-        <div id="driveBtns">
-          <div class="steerRow">
-            <button class="abtn" id="btnSteerL" type="button">◀ বামে</button>
-            <button class="abtn" id="btnSteerR" type="button">ডানে ▶</button>
-          </div>
-          <div class="pedalRow">
-            <button class="abtn" id="btnBrake" type="button">ব্রেক</button>
-            <button class="abtn" id="btnRev" type="button">পেছনে</button>
-          </div>
-          <button class="abtn" id="btnGas" type="button">গ্যাস ⬆</button>
         </div>
       </div>
     </div>
@@ -488,10 +464,10 @@
           <span><b>মাউস ঘোরাও</b> — ক্যামেরা</span>
           <span><b>ম্যাপে ট্যাপ</b> — বড় ম্যাপ, নাম ও জুম</span>
           <span><b>G / দান বাটন</b> — ভিক্ষুককে ৫ টাকা দান</span>
-          <span><b>M / মিশন বাটন</b> — ছোট মিশন নেওয়া ও বদলানো</span>
+          <span class="missionRule"><b>M / মিশন বাটন</b> — ছোট মিশন নেওয়া ও বদলানো</span>
           <span><b>B / দোকান বাটন</b> — পোশাকের দোকান: টাকা দিয়ে শার্ট, প্যান্ট, জুতা, ক্যাপ কিনে পরো</span>
-          <span><b>ম্যাপের লাল বাতি</b> — মিশন নিলে গন্তব্য ম্যাপে লাল বাতি হয়ে জ্বলবে-নিভবে; জায়গায় মাটিতে গোলাপি গোল উঠবে — গোলটায় ঢুকলেই মিশন শেষ, যেদিক দিয়ে ইচ্ছা যেতে পারো</span>
-          <span class="touchOnly"><b>ফোনে</b> — বামে জয়স্টিক দিয়ে চলো, ডানে বড় বাটন; গাড়িতে উঠলেই গ্যাস, ব্রেক আর স্টিয়ারিং বাটন আসবে, ক্যামেরা ঘোরাতে ◀ ▶ বাটন</span>
+          <span class="missionRule"><b>ম্যাপের লাল বাতি</b> — মিশন নিলে গন্তব্য ম্যাপে লাল বাতি হয়ে জ্বলবে-নিভবে; জায়গায় মাটিতে গোলাপি গোল উঠবে — গোলটায় ঢুকলেই মিশন শেষ, যেদিক দিয়ে ইচ্ছা যেতে পারো</span>
+          <span class="touchOnly"><b>ফোনে</b> — শুধু জয়স্টিক দিয়েই চলো আর গাড়ি চালাও: ওপরে ঠেললে গ্যাস, নিচে ঠেললে ব্রেক/পেছনে, ডানে-বামে ঠেললে স্টিয়ারিং। গাড়ির কাছে গেলেই "গাড়িতে উঠুন" বাটন আসবে, গাড়িতে থাকলে "গাড়ি থেকে নামুন"</span>
         </div>
       </div>
     </div>
@@ -572,12 +548,20 @@
       function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
       /* ---------- Renderer / Scene ---------- */
+      // ফোন/ট্যাবলেট কিনা একদম শুরুতেই বুঝে নেওয়া হয় — ফোনে হালকা
+      // গ্রাফিক্স (কম পিক্সেল, ছোট ছায়া, অ্যান্টি-অ্যালিয়াস বন্ধ) যাতে
+      // ল্যাগ না দেয়; কম্পিউটারে আগের মতোই পুরো মানের ছবি
+      var IS_TOUCH = !!(window.matchMedia && (window.matchMedia("(pointer: coarse)").matches ||
+        (window.matchMedia("(max-width: 1024px)").matches && "ontouchstart" in window)));
       var container = document.getElementById("game");
-      var renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      var renderer = new THREE.WebGLRenderer({ antialias: !IS_TOUCH, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_TOUCH ? 1 : 1.5));
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFShadowMap;
+      // ফোনে ছায়ার ম্যাপ প্রতি ফ্রেমে না এঁকে এক ফ্রেম পরপর আঁকা হয়
+      // (frame()-এ needsUpdate) — ছায়া প্রায় একই থাকে, খাটনি অর্ধেক
+      if (IS_TOUCH) renderer.shadowMap.autoUpdate = false;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.24;
       container.appendChild(renderer.domElement);
@@ -597,9 +581,9 @@
         tex.colorSpace = THREE.SRGBColorSpace;
         scene.background = tex;
       })();
-      scene.fog = new THREE.Fog(0xd9809b, 120, 420);
+      scene.fog = new THREE.Fog(0xd9809b, IS_TOUCH ? 95 : 120, IS_TOUCH ? 320 : 420);
 
-      var camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 900);
+      var camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, IS_TOUCH ? 650 : 900);
       camera.position.set(0, 26, 46);
 
       var hemi = new THREE.HemisphereLight(0xffe3cc, 0x4a3a6b, 1.45);
@@ -607,9 +591,10 @@
       var sun = new THREE.DirectionalLight(0xffb37a, 2.4);
       sun.position.set(-60, 90, -40);
       sun.castShadow = true;
-      sun.shadow.mapSize.set(1024, 1024);
-      sun.shadow.camera.left = -80; sun.shadow.camera.right = 80;
-      sun.shadow.camera.top = 80; sun.shadow.camera.bottom = -80;
+      sun.shadow.mapSize.set(IS_TOUCH ? 512 : 1024, IS_TOUCH ? 512 : 1024);
+      var SHADOW_R = IS_TOUCH ? 62 : 80;
+      sun.shadow.camera.left = -SHADOW_R; sun.shadow.camera.right = SHADOW_R;
+      sun.shadow.camera.top = SHADOW_R; sun.shadow.camera.bottom = -SHADOW_R;
       sun.shadow.camera.near = 10; sun.shadow.camera.far = 320;
       sun.shadow.bias = -0.0006;
       scene.add(sun); scene.add(sun.target);
@@ -648,12 +633,15 @@
           entry.samples.forEach(function (s) { CURVE_SAMPLES.push(s); });
         });
       })();
-      function distToCurve(x, z) {
-        var best = 1e18;
+      function distToCurve(x, z, limit) {
+        var best = 1e18, lim2 = limit ? limit * limit : 0;
         for (var i = 0; i < CURVE_SAMPLES.length; i++) {
           var s = CURVE_SAMPLES[i];
           var dx = x - s.x, dz = z - s.z, d2 = dx * dx + dz * dz;
-          if (d2 < best) best = d2;
+          if (d2 < best) {
+            best = d2;
+            if (limit && best < lim2) return Math.sqrt(best); // যথেষ্ট কাছের পেয়ে গেছি
+          }
         }
         return Math.sqrt(best);
       }
@@ -703,10 +691,13 @@
       // ব্রিজ ছাড়া বাকি সব জায়গার মাটির উচ্চতা
       function baseGroundY(x, z) {
         if (Math.abs(x - 31) < 5.4 && z > 166 && z < 197.5) return 0.12; // হরিপুর ব্রিজের ডেক
-        if (distToCurve(x, z) < 10.5) return 0; // বাঁকা রাস্তার ওপর — রাস্তার সমতলে
         var bx = Math.round(x / PITCH), bz = Math.round(z / PITCH);
         if (Math.abs(bx) <= 2 && Math.abs(bz) <= 2 &&
-            Math.abs(x - bx * PITCH) < 25 && Math.abs(z - bz * PITCH) < 25) return 0.3;
+            Math.abs(x - bx * PITCH) < 25 && Math.abs(z - bz * PITCH) < 25) {
+          // ব্লকের ফুটপাত ০.৩ উঁচু — তবে বাঁকা রাস্তা ব্লকের ভেতর দিয়ে
+          // গেলে সেই জায়গাটা রাস্তার সমতলেই (০) থাকে
+          return distToCurve(x, z, 10.5) < 10.5 ? 0 : 0.3;
+        }
         return 0;
       }
       function groundY(x, z, curY) {
@@ -732,6 +723,7 @@
           // নইলে ডেকের মাঝখানের খুঁটি হাঁটার পথে ধাক্কা দিয়ে পাশে
           // সরিয়ে দিত আর রেলিংয়ের বাঁধার সাথে লড়াই করে ঝাঁকুনি হতো
           if (b.topY != null && pos.y != null && pos.y > b.topY - 1.0) continue;
+          if (pos.x < b.minX - r || pos.x > b.maxX + r || pos.z < b.minZ - r || pos.z > b.maxZ + r) continue;
           var nx = clamp(pos.x, b.minX, b.maxX), nz = clamp(pos.z, b.minZ, b.maxZ);
           var dx = pos.x - nx, dz = pos.z - nz, d2 = dx * dx + dz * dz;
           if (d2 < r * r) {
@@ -2218,6 +2210,12 @@
         return g;
       }
       function animatePerson(g, phase, amount) {
+        // ফোনে অনেক দূরের মানুষের হাত-পা নাড়ানো বাদ — কুয়াশায় ওই
+        // নড়াচড়া দেখাই যায় না, অথচ প্রতি ফ্রেমে হিসাবের খরচ বাঁচে
+        if (IS_TOUCH) {
+          var adx = g.position.x - camera.position.x, adz = g.position.z - camera.position.z;
+          if (adx * adx + adz * adz > 10000) return;
+        }
         var p = g.userData.parts;
         // leg swing is not a perfect sine in a real gait: the leg lingers
         // a little in stance and whips through the swing — a touch of the
@@ -4190,7 +4188,7 @@
         playerState.heading = c.heading + Math.PI;
         engineStop();
         speedo.style.display = "none";
-        btnCar.textContent = "গাড়িতে ওঠো";
+        btnCar.textContent = "গাড়িতে উঠুন";
         refreshHUD();
         refreshMusic();
       }
@@ -4217,7 +4215,7 @@
         knob.style.transform = "translate(-50%, -50%)";
         engineStop();
         speedo.style.display = "none";
-        btnCar.textContent = "গাড়িতে ওঠো";
+        btnCar.textContent = "গাড়িতে উঠুন";
         if (!reducedMotion) shake = Math.max(shake, 0.8);
         showToast("বাইক থেকে ছিটকে পড়লে!");
         refreshHUD();
@@ -7194,8 +7192,9 @@
 
       var joy = { x: 0, y: 0, active: false, id: null };
       var stick = document.getElementById("stick"), knob = document.getElementById("knob");
+      var stickRect = null;
       function stickMove(e) {
-        var r = stick.getBoundingClientRect();
+        var r = stickRect || stick.getBoundingClientRect();
         var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         var dx = e.clientX - cx, dy = e.clientY - cy;
         var max = r.width / 2 - 8, d = Math.hypot(dx, dy);
@@ -7205,12 +7204,13 @@
       }
       stick.addEventListener("pointerdown", function (e) {
         joy.active = true; joy.id = e.pointerId;
+        stickRect = stick.getBoundingClientRect();
         stick.setPointerCapture(e.pointerId); stickMove(e);
       });
       stick.addEventListener("pointermove", function (e) { if (joy.active && e.pointerId === joy.id) stickMove(e); });
       function stickEnd(e) {
         if (e.pointerId !== joy.id) return;
-        joy.active = false; joy.x = 0; joy.y = 0;
+        joy.active = false; joy.x = 0; joy.y = 0; stickRect = null;
         knob.style.transform = "translate(-50%, -50%)";
       }
       stick.addEventListener("pointerup", stickEnd);
@@ -7225,33 +7225,13 @@
         sfxClick();
       });
 
-      /* ---------- ফোনের ড্রাইভিং বাটন: গ্যাস / পেছনে / স্টিয়ারিং /
-         ক্যামেরা — চেপে ধরে রাখলেই কাজ করে, ছাড়লেই থামে ---------- */
-      var gasTouch = false, revTouch = false, steerLTouch = false, steerRTouch = false, camTouchDir = 0;
-      function holdBtn(id, on, off) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener("pointerdown", function (e) { e.preventDefault(); el.classList.add("pressed"); on(); });
-        ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
-          el.addEventListener(ev, function () { el.classList.remove("pressed"); if (off) off(); });
-        });
-      }
-      holdBtn("btnGas", function () { gasTouch = true; }, function () { gasTouch = false; });
-      holdBtn("btnRev", function () { revTouch = true; }, function () { revTouch = false; });
-      holdBtn("btnSteerL", function () { steerLTouch = true; }, function () { steerLTouch = false; });
-      holdBtn("btnSteerR", function () { steerRTouch = true; }, function () { steerRTouch = false; });
-      holdBtn("btnCamL", function () { camTouchDir = 1; }, function () { if (camTouchDir === 1) camTouchDir = 0; });
-      holdBtn("btnCamR", function () { camTouchDir = -1; }, function () { if (camTouchDir === -1) camTouchDir = 0; });
+      /* ---------- ফোনে চলাচল শুধু জয়স্টিকে — ডানে-বামে যাওয়ার
+         আলাদা বাটন নেই; গাড়ি চালানোও জয়স্টিকে (updateCar দেখো)।
+         ডানে শুধু গাড়িতে ওঠা-নামা, গুলি আর দৌড়ের বাটন ---------- */
       var btnCar = document.getElementById("btnCar");
       btnCar.addEventListener("click", function () { if (state === "play") toggleCar(); });
       var btnShoot = document.getElementById("btnShoot");
       btnShoot.addEventListener("click", function () { shoot(); });
-      var brakeTouch = false;
-      var btnBrake = document.getElementById("btnBrake");
-      btnBrake.addEventListener("pointerdown", function (e) { e.preventDefault(); brakeTouch = true; btnBrake.style.background = "linear-gradient(135deg,#ff5d7a,#c1121f)"; });
-      ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
-        btnBrake.addEventListener(ev, function () { brakeTouch = false; btnBrake.style.background = ""; });
-      });
 
       // camera orbit by dragging on the canvas
       var camYaw = 0, camPitch = 0.34, camDist = 11;
@@ -7287,8 +7267,7 @@
         camYaw -= clamp(e.movementX || 0, -60, 60) * 0.0032;
         camPitch = clamp(camPitch + clamp(e.movementY || 0, -60, 60) * 0.0022, 0.08, 1.15);
       });
-      if (window.matchMedia && (window.matchMedia("(pointer: coarse)").matches ||
-          (window.matchMedia("(max-width: 1024px)").matches && "ontouchstart" in window))) document.body.classList.add("touch");
+      if (IS_TOUCH) document.body.classList.add("touch");
       window.addEventListener("touchstart", function () { document.body.classList.add("touch"); }, { once: true, passive: true });
 
       /* ================= Game state ================= */
@@ -7504,7 +7483,7 @@
           };
           engineStop();
           speedo.style.display = "none";
-          btnCar.textContent = "গাড়িতে ওঠো";
+          btnCar.textContent = "গাড়িতে উঠুন";
           say("carout", 4000);
           sfxClick();
           refreshHUD();
@@ -7600,7 +7579,8 @@
             if (!c.isBike) player.position.copy(c.mesh.position);
             if (!c.isBicycle) engineStart(); // a bicycle has no engine to start
             speedo.style.display = "block";
-            btnCar.textContent = c.isBicycle ? "সাইকেল থেকে নামো" : c.isBike ? "বাইক থেকে নামো" : "গাড়ি থেকে নামো";
+            btnCar.textContent = c.isBicycle ? "সাইকেল থেকে নামুন" : c.isBike ? "বাইক থেকে নামুন" : "গাড়ি থেকে নামুন";
+            refreshCarButton();
             if (!hj) say(c.isBike ? "bikein" : "carin", 4000);
             sfxClick();
             refreshHUD();
@@ -7733,7 +7713,7 @@
         placeCheckpoint();
         resetMission();
         speedo.style.display = "none";
-        btnCar.textContent = "গাড়িতে ওঠো";
+        btnCar.textContent = "গাড়িতে উঠুন";
         refreshHUD();
       }
       function startGame() {
@@ -7806,7 +7786,9 @@
       });
 
       /* ================= Minimap ================= */
-      var mm = document.getElementById("minimap").getContext("2d");
+      var mmCanvas = document.getElementById("minimap");
+      if (IS_TOUCH) { mmCanvas.width = 192; mmCanvas.height = 192; } // ফোনে ছোট ম্যাপ = কম খাটনি
+      var mm = mmCanvas.getContext("2d");
       /* ----- মিশনের গন্তব্যের লোকেশন পিন: বড় মানচিত্র-পিন (📌-স্টাইল)
          — পিনটা হালকা ওঠানামা করে, গোড়ায় ঢেউয়ের বলয় ছড়ায়, যাতে
          ম্যাপে এক নজরেই বোঝা যায় কোথায় যেতে হবে। রাস্তায় কোনো
@@ -7832,7 +7814,7 @@
         g.restore();
       }
       function drawMinimap() {
-        var S = 300, W2 = HALF + 62; // দক্ষিণের নদীটাও যেন মিনিম্যাপে ধরে
+        var S = mmCanvas.width, W2 = HALF + 62; // দক্ষিণের নদীটাও যেন মিনিম্যাপে ধরে
         function mx(x) { return (x + W2) / (2 * W2) * S; }
         function mz(z) { return (z + W2) / (2 * W2) * S; }
         mm.fillStyle = "#241536"; mm.fillRect(0, 0, S, S);
@@ -8242,6 +8224,8 @@
         return m;
       }
       function showMissionOffer() {
+        // ফোনে মিশনের অফারই আসবে না — ওপরে "মিশন নাও" স্ট্রিপ নেই
+        if (IS_TOUCH) { mission = null; mMarker.visible = false; mBox.classList.remove("show"); return; }
         mission = makeMission();
         mMarker.visible = false;
         mBox.classList.add("show");
@@ -8252,7 +8236,7 @@
         mBtn2.textContent = "অন্য মিশন";
       }
       function startMission() {
-        if (!mission || mission.active) return;
+        if (IS_TOUCH || !mission || mission.active) return;
         mission.active = true;
         mWarned = false;
         mission.base = mission.kind === "collect" ? noteCount : checkCount;
@@ -8336,7 +8320,7 @@
         showMissionOffer();
       });
       window.addEventListener("keydown", function (e) {
-        if (e.code !== "KeyM" || state !== "play") return;
+        if (IS_TOUCH || e.code !== "KeyM" || state !== "play") return;
         if (mission && !mission.active) startMission();
         else if (mission && mission.active) showMissionOffer();
       });
@@ -8787,18 +8771,23 @@
         if (keys.KeyS || keys.ArrowDown) fwdIn -= 1;
         if (keys.KeyA || keys.ArrowLeft) turnIn += 1;
         if (keys.KeyD || keys.ArrowRight) turnIn -= 1;
-        if (joy.active) { fwdIn += -joy.y; turnIn += -joy.x; }
-        if (gasTouch) fwdIn += 1;
-        if (revTouch) fwdIn -= 1;
-        if (steerLTouch) turnIn += 1;
-        if (steerRTouch) turnIn -= 1;
+        if (joy.active) {
+          // ফোনে গাড়ি শুধু জয়স্টিকেই: ওপরে ঠেললে গ্যাস, নিচে ঠেললে
+          // ব্রেক/পেছনে, ডানে-বামে ঠেললে স্টিয়ারিং — আলাদা বাটন নেই
+          var jx = Math.abs(joy.x) < 0.12 ? 0 : joy.x;
+          var jy = Math.abs(joy.y) < 0.12 ? 0 : joy.y;
+          fwdIn += -jy; turnIn += -jx;
+          // শুধু ডানে-বামে ঠেললেও গাড়ি আস্তে এগিয়ে ঘুরতে থাকে
+          if (fwdIn > -0.15 && Math.abs(jx) > 0.3) fwdIn = Math.max(fwdIn, 0.45);
+        }
+        fwdIn = clamp(fwdIn, -1, 1); turnIn = clamp(turnIn, -1, 1);
         var MAXS = c.isBicycle ? 17 : c.isBike ? 42 : 34;
-        if (keys.Space || brakeTouch) {
+        if (keys.Space) {
           // Space = brake: strong stop, never throws the car into reverse
           if (c.speed > 0) c.speed = Math.max(0, c.speed - 48 * dt);
           else if (c.speed < 0) c.speed = Math.min(0, c.speed + 48 * dt);
-        } else if (fwdIn > 0) c.speed += (c.isBicycle ? 13 : c.isBike ? 30 : 22) * dt;
-        else if (fwdIn < 0) c.speed -= (c.speed > 0.5 ? 30 : 12) * dt;
+        } else if (fwdIn > 0) c.speed += (c.isBicycle ? 13 : c.isBike ? 30 : 22) * dt * clamp(fwdIn, 0.3, 1);
+        else if (fwdIn < 0) c.speed -= (c.speed > 0.5 ? 30 : 12) * dt * clamp(-fwdIn, 0.3, 1);
         else c.speed -= c.speed * 0.6 * dt;
         c.speed = clamp(c.speed, c.isBicycle ? -4 : c.isBike ? -8 : -11, MAXS);
         if (Math.abs(c.speed) > 0.2 && turnIn !== 0) {
@@ -8928,7 +8917,8 @@
         var wr = c.speed * dt / 0.38;
         c.mesh.userData.wheels.forEach(function (w) { w.rotation.x += wr; });
         engineSet(clamp(Math.abs(c.speed) / MAXS, 0, 1));
-        speedNum.textContent = bn(Math.round(Math.abs(c.speed) * 3.6));
+        var spdShown = Math.round(Math.abs(c.speed) * 3.6);
+        if (spdShown !== c._spdShown) { c._spdShown = spdShown; speedNum.textContent = bn(spdShown); }
         if (Math.abs(c.speed) > MAXS * 0.82 && performance.now() - fastSaidAt > 22000) {
           fastSaidAt = performance.now();
           say("fast", 22000);
@@ -9269,6 +9259,43 @@
       }
 
       var mmTick = 0;
+      /* ---------- গাড়ির বাটন: সবসময় থাকে না — গাড়ির কাছে গেলেই
+         "গাড়িতে উঠুন", গাড়িতে থাকলে "গাড়ি থেকে নামুন" ---------- */
+      var carBtnLabel = "";
+      function setCarBtn(label) {
+        if (label === carBtnLabel) return;
+        carBtnLabel = label;
+        if (label) { btnCar.textContent = label; btnCar.classList.add("show"); }
+        else btnCar.classList.remove("show");
+      }
+      function refreshCarButton() {
+        if (state !== "play" || boarding || thrown) { setCarBtn(""); return; }
+        if (driving) {
+          setCarBtn(driving.isBicycle ? "সাইকেল থেকে নামুন" : driving.isBike ? "বাইক থেকে নামুন" : "গাড়ি থেকে নামুন");
+          return;
+        }
+        var np = nearestVehicle();
+        if (!np) { setCarBtn(""); return; }
+        if (np.isBicycle) setCarBtn("সাইকেলে উঠুন");
+        else if (np.isTraffic && !np.hijacked) setCarBtn(np.kind === "bike" ? "বাইক ছিনতাই করুন" : np.kind === "rickshaw" ? "রিকশা ছিনতাই করুন" : np.kind === "truck" ? "ট্রাক ছিনতাই করুন" : np.kind === "bus" ? "বাস ছিনতাই করুন" : np.kind === "cng" ? "সিএনজি ছিনতাই করুন" : np.kind === "auto" ? "অটো ছিনতাই করুন" : "গাড়ি ছিনতাই করুন");
+        else setCarBtn(np.isBike ? "বাইকে উঠুন" : "গাড়িতে উঠুন");
+      }
+      /* ---------- ফোনে নিজে নিজে মান কমানো: ফ্রেম রেট কম থাকলে
+         প্রথমে পিক্সেল কমে, তাতেও না হলে ছায়া বন্ধ — যাতে দুর্বল
+         ফোনেও খেলা আটকে আটকে না চলে ---------- */
+      var qLevel = 0, qFrames = 0, qTime = 0;
+      function adaptQuality(dt) {
+        if (!IS_TOUCH || qLevel >= 2) return;
+        qFrames++; qTime += dt;
+        if (qTime < 2.5) return;
+        var fps = qFrames / qTime;
+        qFrames = 0; qTime = 0;
+        if (fps >= 27) return;
+        qLevel++;
+        if (qLevel === 1) renderer.setPixelRatio(0.8);
+        else { renderer.setPixelRatio(0.65); sun.castShadow = false; }
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
       function frame() {
         requestAnimationFrame(frame);
         var dt = Math.min(clock.getDelta(), 0.05);
@@ -9282,33 +9309,27 @@
             if (thrown) updateThrown(dt); else if (boarding) updateBoarding(dt); else if (driving) updateCar(dt); else updatePlayer(dt);
             // ফোনে: গাড়িতে উঠলেই ড্রাইভিং বাটনের সেট, নামলেই হাঁটার সেট
             document.body.classList.toggle("driving", !!driving);
-            if (camTouchDir !== 0) camYaw += camTouchDir * dt * 2.4;
             if (shootCd > 0) shootCd -= dt;
             if (aimT > 0) aimT -= dt;
             checkPickups();
-            updateDonatePrompt();
+            if (mmTick % 6 === 0) updateDonatePrompt();
             updateMission(dt);
             playSeconds += dt;
-            if ((mmTick & 3) === 0) refreshHUD();
+            if (mmTick % (IS_TOUCH ? 10 : 4) === 0) refreshHUD();
             updateAmbience(dt);
-            // touch car button lights up near a parked vehicle — or near a
-            // moving traffic vehicle the player can hijack
-            var np = nearestVehicle();
-            btnCar.disabled = driving ? false : !np;
-            if (!driving) {
-              if (!np) btnCar.textContent = "গাড়িতে ওঠো";
-              else if (np.isBicycle) btnCar.textContent = "সাইকেলে ওঠো";
-              else if (np.isTraffic && !np.hijacked) btnCar.textContent = np.kind === "bike" ? "বাইক ছিনতাই করো" : np.kind === "rickshaw" ? "রিকশা ছিনতাই করো" : np.kind === "truck" ? "ট্রাক ছিনতাই করো" : np.kind === "bus" ? "বাস ছিনতাই করো" : np.kind === "cng" ? "সিএনজি ছিনতাই করো" : np.kind === "auto" ? "অটো ছিনতাই করো" : "গাড়ি ছিনতাই করো";
-              else btnCar.textContent = np.isBike ? "বাইকে ওঠো" : "গাড়িতে ওঠো";
-            }
+            adaptQuality(dt);
+            // গাড়ির বাটন দরকারের সময়ই আসে — প্রতি ফ্রেমে না খুঁজে
+            // কয়েক ফ্রেম পরপর দেখা হয়, তাতে ফোনের খাটনি কমে
+            if (mmTick % 5 === 0) refreshCarButton();
           }
-          if (state !== "play") donateBox.classList.remove("show");
-          updateAim(t);
+          if (state !== "play") { donateBox.classList.remove("show"); setCarBtn(""); }
+          if (!IS_TOUCH || mmTick % 3 === 0) updateAim(t);
           updateWorld(portraitBlocked ? 0 : dt, t);
           updateCamera(portraitBlocked ? 0 : dt, t);
           mmTick++;
-          if ((mmTick & 1) === 0) drawMinimap();
+          if (mmTick % (IS_TOUCH ? 4 : 2) === 0) drawMinimap();
           if (bigMapState.open && (mmTick & 1) === 0) drawBigMap(t);
+          if (IS_TOUCH && sun.castShadow && (mmTick & 1) === 0) renderer.shadowMap.needsUpdate = true;
           renderer.render(scene, camera);
         } catch (err) {
           errBox.style.display = "block";
