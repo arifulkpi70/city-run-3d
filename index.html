@@ -438,6 +438,7 @@
       <div class="card">
         <p id="playerCount" style="display:none"></p>
         <h1>কুষ্টিয়া সিটি রান 3D</h1>
+        <p style="margin:2px 0 10px;font-size:15px;line-height:1.55;opacity:.92">গুগল ম্যাপের আসল কুষ্টিয়া শহর — কলেজ মোড়, এন এস রোড, কোর্ট স্টেশন, মজমপুর, চৌড়হাস মোড়, গড়াই নদী আর লালন শাহের মাজার ঘুরে দেখো! আকাশ টাওয়ারের পাশে আছে আকাশের ছবি-নামওয়ালা বিশেষ গাড়ি।</p>
         <button class="bigbtn" id="btnContinue" type="button" style="display:none">আগের খেলা চালিয়ে যাও</button>
         <button class="bigbtn" id="btnStart" type="button">নতুন খেলা শুরু করো</button>
         <p id="saveInfo" style="display:none"></p>
@@ -488,7 +489,7 @@
 
     <div id="bigMapWrap">
       <div id="bigMapPanel" class="plate">
-        <div id="bigMapHead"><span>শহরের ম্যাপ — কোন জায়গার নাম কী</span><button class="tgl" id="btnMapClose" type="button">বন্ধ করো ✕</button></div>
+        <div id="bigMapHead"><span>কুষ্টিয়া শহরের ম্যাপ — কোন জায়গার নাম কী</span><button class="tgl" id="btnMapClose" type="button">বন্ধ করো ✕</button></div>
         <canvas id="bigMap" width="640" height="640"></canvas>
         <div id="bigMapBtns">
           <button class="tgl" id="btnZoomOut" type="button">জুম −</button>
@@ -927,6 +928,7 @@
               for (var tz = -22.5; tz <= 22.5; tz += 5) {
                 var wx2 = i * PITCH + tx, wz2 = j * PITCH + tz;
                 if (distToCurve(wx2, wz2) < 10) continue;
+                if (wx2 > -172 && wx2 < -24 && Math.abs(wx2 + wz2 + 196) < 6) continue; // রেললাইনের জায়গা
                 tilePos.push([wx2, wz2]);
               }
             }
@@ -1197,7 +1199,10 @@
         var t = facadeTexture(col, 0.42);
         return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
       });
-      var roofMat = new THREE.MeshStandardMaterial({ color: 0x4c4453, roughness: 1 });
+      var roofMat = new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.85, metalness: 0.25 });
+      var tinMats = [0x9fb4bc, 0x7d9b8a, 0xb08968, 0x8a9bb5].map(function (col) {
+        return new THREE.MeshStandardMaterial({ color: col, roughness: 0.5, metalness: 0.45 });
+      });
 
       /* ---------- Small paper posters, Dhaka style — coaching, tuition,
          flat-to-let, job notices — pasted all over the building walls ---------- */
@@ -1350,21 +1355,25 @@
               if (i === 0 && j === -1 && s[0] === 11 && s[1] === 11) { buildGarage(cx + s[0], cz + s[1], Math.PI); return; }
               if (i === 1 && j === 1 && s[0] === -11 && s[1] === -11) { buildGarage(cx + s[0], cz + s[1], Math.PI / 2); return; }
               if (i === -1 && j === -1 && s[0] === -11 && s[1] === 11) { buildGarage(cx + s[0], cz + s[1], Math.PI); return; }
-              if (i === 1 && j === 0 && s[0] === 11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "কুষ্টিয়া জেনারেল হসপিটাল", sub: "KUSHTIA GENERAL HOSPITAL", col: "#eef4f6", bg: "#f4f6f8", fg: "#123a6b", accent: "#d7263d", cross: true, w: 26, d: 20, h: 22 }); return; }
+              if (i === 1 && j === 0 && s[0] === 11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "কুষ্টিয়া জেনারেল হসপিটাল", sub: "সদর হাসপাতাল • KUSHTIA GENERAL HOSPITAL", col: "#eef4f6", bg: "#f4f6f8", fg: "#123a6b", accent: "#d7263d", cross: true, w: 26, d: 20, h: 22 }); return; }
               if (i === 1 && j === -2 && s[0] === 11 && s[1] === 11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "সনো টাওয়ার ১", sub: "SONO TOWER 1", col: "#a8c3cf", bg: "#0d2b45", fg: "#ffd23f", accent: "#3861ff", w: 18, d: 18, h: 44 }); return; }
               if (i === 1 && j === -2 && s[0] === 11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "সনো টাওয়ার ২", sub: "SONO TOWER 2", col: "#cbb8dd", bg: "#2b1d4d", fg: "#ffd23f", accent: "#9b5de5", w: 18, d: 18, h: 38 }); return; }
               if (i === 2 && j === -2 && s[0] === -11 && s[1] === 11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "পপুলার ডায়াগনস্টিক", sub: "POPULAR DIAGNOSTIC", col: "#d9e8dd", bg: "#0e3d2e", fg: "#ffffff", accent: "#2a9d8f", w: 22, d: 18, h: 26 }); return; }
               if (i === -1 && j === 0 && s[0] === 11 && s[1] === 11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "লাভলি টাওয়ার", sub: "LOVELY TOWER", col: "#f3d9e2", bg: "#5b2333", fg: "#ffb3cd", accent: "#e8437e", w: 18, d: 18, h: 40 }); return; }
               if (i === 2 && j === 1 && s[0] === -11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "পরিমল টাওয়ার", sub: "PORIMOL TOWER", col: "#e5c07a", bg: "#3d2b63", fg: "#ffd23f", accent: "#ff8c42", w: 18, d: 18, h: 34 }); return; }
+              if (i === -1 && j === -1 && s[0] === 11 && s[1] === 11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "কুষ্টিয়া ইসলামিয়া কলেজ", sub: "KUSHTIA ISLAMIA COLLEGE", col: "#dfe8d8", bg: "#14532d", fg: "#ffffff", accent: "#ffd23f", w: 24, d: 19, h: 17 }); return; }
+              if (i === 0 && j === -1 && s[0] === -11 && s[1] === -11) { buildNamedBuilding(cx + s[0], cz + s[1], { name: "কুষ্টিয়া জিলা স্কুল", sub: "KUSHTIA ZILLA SCHOOL", col: "#f0e2c8", bg: "#7a4a12", fg: "#ffffff", accent: "#ffc53d", w: 24, d: 19, h: 15 }); return; }
+              if (i === 2 && j === 1 && s[0] === 11 && s[1] === 11) { buildMazar(cx + s[0], cz + s[1]); return; }
               if (i === 0 && j === 2 && s[0] === -11 && s[1] === 11) { buildMosque(cx + s[0], cz + s[1]); return; }
               if (i === 0 && j === 0 && s[0] === -11 && s[1] === -11) { buildPourashava(cx + s[0], cz + s[1]); return; }
               if ((i === 1 && j === -2 && s[0] === 11 && s[1] === -11) ||
                   (i === -1 && j === -2 && s[0] === 11 && s[1] === -11) ||
                   (i === 2 && j === 1 && s[0] === 11 && s[1] === -11)) { foodCourtSpots.push({ x: cx + s[0], z: cz + s[1], ry: Math.PI }); return; }
               if (distToCurve(cx + s[0], cz + s[1]) < 17) return; // বাঁকা রাস্তা এই জায়গা দিয়ে গেছে — বিল্ডিং বসবে না
+              if (cx + s[0] > -172 && cx + s[0] < -24 && Math.abs(cx + s[0] + cz + s[1] + 196) < 21) return; // রেললাইনের করিডোর — কোর্ট স্টেশনের লাইন এই দিক দিয়ে গেছে
               if (Math.random() < 0.14) return; // empty lot sometimes
-              var w = rand(15, 19), d = rand(15, 19), h = rand(11, 40);
-              if (Math.random() < 0.16) h = rand(42, 58); // a few towers
+              var w = rand(15, 19), d = rand(15, 19), h = rand(7, 19); // কুষ্টিয়া মফস্বল শহর — বেশিরভাগই নিচু ভবন
+              if (Math.random() < 0.12) h = rand(20, 29); // হাতে গোনা কয়েকটা উঁচু ভবন
               var mat = pick(facadeMats);
               var b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [mat, mat, roofMat, roofMat, mat, mat]);
               b.position.set(cx + s[0], 0.3 + h / 2, cz + s[1]);
@@ -1372,14 +1381,14 @@
               scene.add(b);
               addCollider(cx + s[0], cz + s[1], w, d);
               if (Math.random() < 0.85) addBuildingPosters(cx + s[0], cz + s[1], w, d);
-              if (Math.random() < 0.55) { // neon ground-floor storefront glow
+              if (Math.random() < 0.28) { // neon ground-floor storefront glow
                 var neonCol = pick([0xff2e7e, 0x19d3c5, 0xffc53d, 0x9b5de5, 0x4cc9f0]);
                 var band = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, 1.5, d + 0.24),
                   new THREE.MeshStandardMaterial({ color: 0x1c1f26, emissive: neonCol, emissiveIntensity: 0.55, roughness: 0.4 }));
                 band.position.set(cx + s[0], 1.05, cz + s[1]);
                 scene.add(band);
               }
-              if (Math.random() < 0.4 && h > 16) { // vertical neon sign
+              if (Math.random() < 0.16 && h > 16) { // vertical neon sign
                 var sign = new THREE.Mesh(new THREE.BoxGeometry(0.3, h * 0.55, 1.5),
                   new THREE.MeshBasicMaterial({ color: pick([0xff5d8f, 0x35f2e2, 0xffd23f, 0xc77dff]) }));
                 var face = Math.floor(rand(0, 4));
@@ -1389,6 +1398,13 @@
                   0.3 + h * 0.52,
                   cz + s[1] + (face === 2 ? off : face === 3 ? -off : 0));
                 scene.add(sign);
+              }
+              if (h < 13 && Math.random() < 0.6) { // টিনের চালা ছাদ — মফস্বল শহরের চেনা ছবি
+                var tinRoof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.74, 2.7, 4), pick(tinMats));
+                tinRoof.rotation.y = Math.PI / 4;
+                tinRoof.scale.set(w / (Math.max(w, d) * 1.04), 1, d / (Math.max(w, d) * 1.04));
+                tinRoof.position.set(cx + s[0], 0.3 + h + 1.35, cz + s[1]);
+                tinRoof.castShadow = true; scene.add(tinRoof);
               }
               if (Math.random() < 0.4) { // rooftop box
                 var rb = new THREE.Mesh(new THREE.BoxGeometry(w * 0.35, 2.2, d * 0.35), roofMat);
@@ -2521,115 +2537,286 @@
          glasshouse with pillars and a painted roof, chrome-slat grille,
          spoked alloy wheels, door shut-lines and handles, stalk mirrors,
          number plates, exhaust and an occasional rear spoiler ---------- */
-      function makeCar(color) {
+      /* ---------- গাড়ি: তিন ধরনের বডি (সেডান / হ্যাচব্যাক / SUV),
+         চকচকে রং, টিন্টেড কাচ, ক্রোম গ্রিল ও ট্রিম, LED ডে-লাইট,
+         ফগ ল্যাম্প, অ্যালয় হুইল (স্পোক + হাবক্যাপ, ঘোরে), আয়না,
+         সানরুফ, শার্ক-ফিন অ্যান্টেনা — জ্যামিতি/ম্যাটেরিয়াল শেয়ার
+         করা, তাই ফোনেও হালকা থাকে ---------- */
+      var carShared = null;
+      function makeCar(color, style) {
+        if (!carShared) {
+          carShared = {
+            glass: new THREE.MeshPhysicalMaterial({ color: 0x14202e, roughness: 0.06, metalness: 0.45, clearcoat: 1 }),
+            chrome: new THREE.MeshStandardMaterial({ color: 0xd7dde6, roughness: 0.16, metalness: 0.95 }),
+            dark: new THREE.MeshStandardMaterial({ color: 0x1d2126, roughness: 0.65, metalness: 0.25 }),
+            light: new THREE.MeshStandardMaterial({ color: 0xfff6cf, emissive: 0xffe9a3, emissiveIntensity: 1.7 }),
+            drl: new THREE.MeshStandardMaterial({ color: 0xeaf6ff, emissive: 0xbfe3ff, emissiveIntensity: 2.0 }),
+            tail: new THREE.MeshStandardMaterial({ color: 0xff2e4d, emissive: 0xff2e4d, emissiveIntensity: 1.25 }),
+            amber: new THREE.MeshStandardMaterial({ color: 0xffa62b, emissive: 0xff8c1a, emissiveIntensity: 0.9 }),
+            plate: new THREE.MeshStandardMaterial({ color: 0xf2f4f6, roughness: 0.5 }),
+            tire: new THREE.MeshStandardMaterial({ color: 0x121317, roughness: 0.92 }),
+            rim: new THREE.MeshStandardMaterial({ color: 0xd3dae2, roughness: 0.22, metalness: 0.92 }),
+            rimDark: new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.4, metalness: 0.7 }),
+            paints: {},
+            geo: {}
+          };
+        }
+        var S = carShared;
+        function geo(key, make) { if (!S.geo[key]) S.geo[key] = make(); return S.geo[key]; }
+        if (!S.paints[color]) {
+          S.paints[color] = new THREE.MeshPhysicalMaterial({ color: color, roughness: 0.24, metalness: 0.38, clearcoat: 1, clearcoatRoughness: 0.18 });
+        }
+        var paint = S.paints[color];
+        if (!style) { var sr = Math.random(); style = sr < 0.52 ? "sedan" : sr < 0.78 ? "hatch" : "suv"; }
+        var isSuv = style === "suv", isHatch = style === "hatch";
+        var bodyY = isSuv ? 0.74 : 0.62, bodyH = isSuv ? 0.74 : 0.6;
+        var cabY = isSuv ? 1.4 : 1.18, cabH = isSuv ? 0.68 : 0.56;
+        var cabL = isHatch ? 2.45 : isSuv ? 2.35 : 2.15, cabZ = isHatch ? 0.32 : isSuv ? 0.05 : 0.18;
+        var roofY = cabY + cabH / 2 + 0.03;
+        var wheelR = isSuv ? 0.46 : 0.39;
         var g = new THREE.Group();
-        var paint = new THREE.MeshPhysicalMaterial({ color: color, roughness: 0.28, metalness: 0.35, clearcoat: 0.9, clearcoatRoughness: 0.25 });
-        var glassM = new THREE.MeshPhysicalMaterial({ color: 0x10161f, roughness: 0.06, metalness: 0.4, clearcoat: 1 });
-        var chromeM = new THREE.MeshStandardMaterial({ color: 0xd7dde6, roughness: 0.18, metalness: 0.95 });
-        var darkM = new THREE.MeshStandardMaterial({ color: 0x1d2126, roughness: 0.65, metalness: 0.25 });
-        function part(geo, mat, x, y, z) {
-          var m = new THREE.Mesh(geo, mat);
+        function part(geoObj, mat, x, y, z, shadow) {
+          var m = new THREE.Mesh(geoObj, mat);
           m.position.set(x, y, z);
-          m.castShadow = true;
+          m.castShadow = shadow !== false;
           g.add(m);
           return m;
         }
-        // sculpted main body + dark lower trim
-        part(new THREE.RoundedBoxGeometry(2.02, 0.6, 4.4, 4, 0.13), paint, 0, 0.62, 0);
-        part(new THREE.BoxGeometry(2.06, 0.17, 3.0), darkM, 0, 0.3, 0);
-        // sloping bonnet and short rear deck
-        var hood = part(new THREE.RoundedBoxGeometry(1.92, 0.26, 1.35, 3, 0.1), paint, 0, 0.9, -1.6);
+        var bodyGeo = geo("body" + style, function () { return new THREE.RoundedBoxGeometry(2.02, bodyH, 4.4, 4, 0.13); });
+        part(bodyGeo, paint, 0, bodyY, 0);
+        part(geo("trim", function () { return new THREE.BoxGeometry(2.06, 0.17, 3.0); }), S.dark, 0, isSuv ? 0.4 : 0.3, 0);
+        var hood = part(geo("hood", function () { return new THREE.RoundedBoxGeometry(1.92, 0.26, 1.35, 3, 0.1); }), paint, 0, bodyY + 0.28, -1.6);
         hood.rotation.x = 0.09;
-        part(new THREE.RoundedBoxGeometry(1.94, 0.22, 0.85, 3, 0.09), paint, 0, 0.92, 1.86);
-        // glasshouse: dark glass all round, painted roof panel, A/B/C pillars
-        part(new THREE.RoundedBoxGeometry(1.78, 0.56, 2.15, 4, 0.16), glassM, 0, 1.18, 0.18);
-        part(new THREE.RoundedBoxGeometry(1.68, 0.09, 1.5, 2, 0.04), paint, 0, 1.49, 0.22);
+        if (isHatch) {
+          var hatchBack = part(geo("hatchBack", function () { return new THREE.RoundedBoxGeometry(1.9, 0.5, 0.9, 3, 0.1); }), paint, 0, 1.02, 1.85);
+          hatchBack.rotation.x = -0.38;
+        } else {
+          part(geo("deck", function () { return new THREE.RoundedBoxGeometry(1.94, 0.22, 0.85, 3, 0.09); }), paint, 0, bodyY + 0.3, 1.86);
+        }
+        // কাচের কেবিন: টিন্টেড কাচ, রঙের ছাদ, ক্রোম জানালা-ট্রিম, পিলার
+        var cabGeo = geo("cab" + style, function () { return new THREE.RoundedBoxGeometry(1.78, cabH, cabL, 4, 0.16); });
+        part(cabGeo, S.glass, 0, cabY, cabZ);
+        var roofGeo = geo("roof" + style, function () { return new THREE.RoundedBoxGeometry(1.68, 0.09, cabL - 0.65, 2, 0.04); });
+        part(roofGeo, paint, 0, roofY, cabZ + 0.04);
+        // সানরুফ (গাঢ় কাচের প্যানেল) — SUV-তে রুফ রেল
+        part(geo("sunroof", function () { return new THREE.BoxGeometry(1.05, 0.04, 0.95); }), S.glass, 0, roofY + 0.05, cabZ - 0.25, false);
+        if (isSuv) {
+          [-0.72, 0.72].forEach(function (x) {
+            part(geo("rail", function () { return new THREE.BoxGeometry(0.07, 0.07, 1.9); }), S.chrome, x, roofY + 0.09, cabZ + 0.05, false);
+          });
+        }
         [-0.83, 0.83].forEach(function (x) {
-          var ap = part(new THREE.BoxGeometry(0.09, 0.66, 0.09), paint, x, 1.2, -0.8);
+          var ap = part(geo("apillar", function () { return new THREE.BoxGeometry(0.09, 0.66, 0.09); }), paint, x, cabY + 0.02, cabZ - cabL / 2 + 0.28);
           ap.rotation.x = 0.5;
-          var cp = part(new THREE.BoxGeometry(0.09, 0.6, 0.09), paint, x, 1.2, 1.16);
+          var cp = part(geo("cpillar", function () { return new THREE.BoxGeometry(0.09, 0.6, 0.09); }), paint, x, cabY + 0.02, cabZ + cabL / 2 - 0.24);
           cp.rotation.x = -0.42;
-          part(new THREE.BoxGeometry(0.07, 0.56, 0.07), paint, x, 1.2, 0.18);
+          part(geo("bpillar", function () { return new THREE.BoxGeometry(0.07, cabH, 0.07); }), S.dark, x, cabY, cabZ, false);
+          // জানালার নিচে ক্রোম ট্রিম লাইন
+          part(geo("wintrim" + style, function () { return new THREE.BoxGeometry(0.03, 0.045, cabL - 0.3); }), S.chrome, x * 1.08, cabY - cabH / 2 + 0.02, cabZ, false);
         });
-        // chrome-slat grille + front and rear valances
-        part(new THREE.BoxGeometry(1.3, 0.3, 0.07), darkM, 0, 0.58, -2.21);
+        // সামনে: ক্রোম গ্রিল, LED ডে-লাইট, হেডলাইট, ফগ ল্যাম্প
+        part(geo("grille", function () { return new THREE.BoxGeometry(1.3, 0.3, 0.07); }), S.dark, 0, bodyY - 0.04, -2.21);
         [-0.09, 0.01, 0.11].forEach(function (dy) {
-          part(new THREE.BoxGeometry(1.22, 0.045, 0.03), chromeM, 0, 0.59 + dy, -2.25);
+          part(geo("slat", function () { return new THREE.BoxGeometry(1.22, 0.045, 0.03); }), S.chrome, 0, bodyY - 0.03 + dy, -2.25, false);
         });
-        part(new THREE.BoxGeometry(1.98, 0.2, 0.16), darkM, 0, 0.3, -2.18);
-        part(new THREE.BoxGeometry(1.98, 0.2, 0.16), darkM, 0, 0.3, 2.18);
-        // headlights in chrome buckets + full-width tail light bar
-        var lightM = new THREE.MeshStandardMaterial({ color: 0xfff6cf, emissive: 0xffe9a3, emissiveIntensity: 1.6 });
-        var tailM = new THREE.MeshStandardMaterial({ color: 0xff2e4d, emissive: 0xff2e4d, emissiveIntensity: 1.2 });
+        part(geo("valance", function () { return new THREE.BoxGeometry(1.98, 0.2, 0.16); }), S.dark, 0, 0.3, -2.18);
+        part(geo("valance", function () { return new THREE.BoxGeometry(1.98, 0.2, 0.16); }), S.dark, 0, 0.3, 2.18);
         [-0.68, 0.68].forEach(function (x) {
-          part(new THREE.BoxGeometry(0.52, 0.18, 0.06), chromeM, x, 0.78, -2.2);
-          var hl = part(new THREE.BoxGeometry(0.45, 0.12, 0.05), lightM, x, 0.78, -2.24);
-          hl.castShadow = false;
+          part(geo("hlbucket", function () { return new THREE.BoxGeometry(0.52, 0.18, 0.06); }), S.chrome, x, bodyY + 0.16, -2.2, false);
+          part(geo("hl", function () { return new THREE.BoxGeometry(0.45, 0.12, 0.05); }), S.light, x, bodyY + 0.16, -2.24, false);
+          part(geo("drl", function () { return new THREE.BoxGeometry(0.48, 0.045, 0.04); }), S.drl, x, bodyY + 0.3, -2.23, false);
+          var fog = part(geo("fog", function () { return new THREE.CylinderGeometry(0.085, 0.085, 0.05, 12); }), S.light, x * 1.12, 0.32, -2.24, false);
+          fog.rotation.x = Math.PI / 2;
+          part(geo("indicator", function () { return new THREE.BoxGeometry(0.03, 0.07, 0.22); }), S.amber, Math.sign(x) * 1.02, bodyY + 0.18, -1.95, false);
         });
-        var tail = part(new THREE.BoxGeometry(1.72, 0.13, 0.06), tailM, 0, 0.84, 2.21);
-        tail.castShadow = false;
-        // number plates front and back
-        var plateM = new THREE.MeshStandardMaterial({ color: 0xf2f4f6, roughness: 0.5 });
-        var pl1 = part(new THREE.BoxGeometry(0.62, 0.17, 0.03), plateM, 0, 0.4, -2.27); pl1.castShadow = false;
-        var pl2 = part(new THREE.BoxGeometry(0.62, 0.17, 0.03), plateM, 0, 0.44, 2.27); pl2.castShadow = false;
-        // door shut-lines, chrome handles, stalk mirrors, wheel-arch trims
+        // পেছনে: পুরো চওড়া টেইল লাইট বার, ডিফিউজার, ডুয়াল এক্সহস্ট
+        part(geo("tailbar", function () { return new THREE.BoxGeometry(1.72, 0.13, 0.06); }), S.tail, 0, bodyY + 0.22, 2.21, false);
+        part(geo("diffuser", function () { return new THREE.BoxGeometry(1.7, 0.16, 0.1); }), S.dark, 0, 0.24, 2.22, false);
+        [-0.72, 0.72].forEach(function (x) {
+          var ex = part(geo("exhaust", function () { return new THREE.CylinderGeometry(0.055, 0.055, 0.2, 10); }), S.chrome, x, 0.26, 2.26, false);
+          ex.rotation.x = Math.PI / 2;
+        });
+        var pl1 = part(geo("plate", function () { return new THREE.BoxGeometry(0.62, 0.17, 0.03); }), S.plate, 0, 0.42, -2.27, false);
+        var pl2 = part(geo("plate", function () { return new THREE.BoxGeometry(0.62, 0.17, 0.03); }), S.plate, 0, 0.46, 2.27, false);
+        // দরজার দাগ, ক্রোম হ্যান্ডেল, পাশের ক্রোম স্ট্রিপ, আয়না, হুইল আর্চ
         [-1, 1].forEach(function (s) {
           [-0.55, 0.78].forEach(function (z) {
-            var dl = part(new THREE.BoxGeometry(0.02, 0.5, 0.03), darkM, s * 1.02, 0.64, z);
-            dl.castShadow = false;
+            part(geo("doorline", function () { return new THREE.BoxGeometry(0.02, 0.5, 0.03); }), S.dark, s * 1.02, bodyY + 0.02, z, false);
           });
           [-0.28, 1.05].forEach(function (z) {
-            var hd = part(new THREE.BoxGeometry(0.03, 0.05, 0.3), chromeM, s * 1.03, 0.88, z);
-            hd.castShadow = false;
+            part(geo("handle", function () { return new THREE.BoxGeometry(0.03, 0.05, 0.3); }), S.chrome, s * 1.03, bodyY + 0.26, z, false);
           });
-          part(new THREE.BoxGeometry(0.17, 0.04, 0.04), paint, s * 1.06, 1.26, -0.78);
-          part(new THREE.RoundedBoxGeometry(0.09, 0.16, 0.25, 2, 0.03), paint, s * 1.15, 1.28, -0.78);
+          part(geo("sidestrip", function () { return new THREE.BoxGeometry(0.025, 0.06, 2.9); }), S.chrome, s * 1.02, bodyY - 0.18, 0.05, false);
+          part(geo("mirrorstalk", function () { return new THREE.BoxGeometry(0.17, 0.04, 0.04); }), paint, s * 1.06, cabY + 0.08, cabZ - cabL / 2 + 0.3, false);
+          part(geo("mirror", function () { return new THREE.RoundedBoxGeometry(0.09, 0.16, 0.25, 2, 0.03); }), paint, s * 1.15, cabY + 0.1, cabZ - cabL / 2 + 0.3, false);
           [-1.45, 1.45].forEach(function (z) {
-            var arch = part(new THREE.TorusGeometry(0.48, 0.05, 6, 16, Math.PI), darkM, s * 1.0, 0.44, z);
+            var arch = part(geo("arch" + style, function () { return new THREE.TorusGeometry(wheelR + 0.09, 0.05, 6, 16, Math.PI); }), S.dark, s * 1.0, wheelR + 0.05, z, false);
             arch.rotation.y = Math.PI / 2;
-            arch.castShadow = false;
           });
         });
-        // chrome exhaust + roof antenna; a rear spoiler on some cars
-        var ex = part(new THREE.CylinderGeometry(0.05, 0.05, 0.2, 10), chromeM, 0.72, 0.26, 2.24);
-        ex.rotation.x = Math.PI / 2;
-        var ant = part(new THREE.CylinderGeometry(0.012, 0.012, 0.34, 5), darkM, 0.5, 1.68, 0.95);
-        ant.castShadow = false;
-        if (Math.random() < 0.35) {
+        // শার্ক-ফিন অ্যান্টেনা; হ্যাচব্যাকে সবসময়, সেডানে মাঝে মাঝে স্পয়লার
+        var fin = part(geo("fin", function () { return new THREE.ConeGeometry(0.09, 0.3, 4); }), paint, 0, roofY + 0.16, cabZ + cabL / 2 - 0.55, false);
+        fin.scale.set(0.45, 1, 1.6);
+        if (isHatch || Math.random() < 0.3) {
           [-0.6, 0.6].forEach(function (x) {
-            part(new THREE.BoxGeometry(0.07, 0.22, 0.07), darkM, x, 1.06, 2.02);
+            part(geo("spoilerleg", function () { return new THREE.BoxGeometry(0.07, 0.22, 0.07); }), S.dark, x, bodyY + 0.44, 2.02, false);
           });
-          part(new THREE.BoxGeometry(1.7, 0.06, 0.42), paint, 0, 1.2, 2.05);
+          part(geo("spoiler", function () { return new THREE.BoxGeometry(1.7, 0.06, 0.42); }), paint, 0, bodyY + 0.58, 2.05);
         }
-        // alloy wheels: tyre, rim barrel, six spokes and a hub cap
-        var wheelGeo = new THREE.CylinderGeometry(0.39, 0.39, 0.27, 18);
-        var wheelMat = new THREE.MeshStandardMaterial({ color: 0x121317, roughness: 0.92 });
-        var rimMat = new THREE.MeshStandardMaterial({ color: 0xc9d1da, roughness: 0.25, metalness: 0.9 });
+        // অ্যালয় হুইল: টায়ার, গাঢ় রিম, পাঁচ স্পোক, ক্রোম হাবক্যাপ
+        var tireGeo = geo("tire" + style, function () { return new THREE.CylinderGeometry(wheelR, wheelR, 0.27, 20); });
+        var rimGeo = geo("rim" + style, function () { return new THREE.CylinderGeometry(wheelR * 0.62, wheelR * 0.62, 0.285, 16); });
+        var spokeGeo = geo("spoke" + style, function () { return new THREE.BoxGeometry(0.3, wheelR * 1.18, 0.11); });
+        var hubGeo = geo("hub", function () { return new THREE.CylinderGeometry(0.085, 0.085, 0.31, 12); });
         var wheels = [];
         [[-1.0, -1.45], [1.0, -1.45], [-1.0, 1.45], [1.0, 1.45]].forEach(function (wp) {
           var w = new THREE.Group();
-          var tire = new THREE.Mesh(wheelGeo, wheelMat);
+          var tire = new THREE.Mesh(tireGeo, S.tire);
           tire.rotation.z = Math.PI / 2; tire.castShadow = true;
           w.add(tire);
-          var rim = new THREE.Mesh(new THREE.CylinderGeometry(0.235, 0.235, 0.285, 14), rimMat);
+          var rim = new THREE.Mesh(rimGeo, S.rimDark);
           rim.rotation.z = Math.PI / 2;
           w.add(rim);
-          for (var k = 0; k < 3; k++) {
-            var sp = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.42, 0.075), rimMat);
-            sp.rotation.x = k * Math.PI / 3;
+          for (var k = 0; k < 5; k++) {
+            var sp = new THREE.Mesh(spokeGeo, S.rim);
+            sp.rotation.x = k * Math.PI * 2 / 5;
             w.add(sp);
           }
-          var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.3, 10), darkM);
+          var hub = new THREE.Mesh(hubGeo, S.chrome);
           hub.rotation.z = Math.PI / 2;
           w.add(hub);
-          w.position.set(wp[0], 0.39, wp[1]);
+          w.position.set(wp[0], wheelR, wp[1]);
           g.add(w); wheels.push(w);
         });
         g.userData.wheels = wheels;
         g.userData.paint = paint;
         g.userData.origColor = color;
+        g.userData.style = style;
         return g;
       }
+
+      /* ---------- আকাশের গাড়ি: আকাশ টাওয়ারের পাশে পার্ক করা বিশেষ
+         গাড়ি — গাঢ় নীল চকচকে বডি, সোনালি ট্রিম, দুই পাশে আকাশের
+         ছবি আর বড় করে নাম "মোঃ আরিফুল ইসলাম আকাশ", বনেটেও ছবি।
+         সাধারণ পার্ক করা গাড়ির মতোই চালানো যায়; নতুন খেলায় বা
+         দূরে ফেলে এলে নিজে নিজে টাওয়ারের পাশে ফিরে আসে ---------- */
+      function makeAkashCar() {
+        var g = makeCar(0x0a1e4a, "sedan");
+        var goldM = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.25, metalness: 0.9 });
+        // সোনালি ট্রিম: পাশের স্ট্রিপ, গ্রিলের ধার, স্পয়লার, হুইলের রিং
+        [-1, 1].forEach(function (s) {
+          var strip = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.09, 3.6), goldM);
+          strip.position.set(s * 1.03, 0.13, 0); g.add(strip);
+          var sill = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.05, 2.2), goldM);
+          sill.position.set(s * 1.03, 1.1, 0.15); g.add(sill);
+        });
+        var grilleTrim = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.06, 0.05), goldM);
+        grilleTrim.position.set(0, 0.78, -2.24); g.add(grilleTrim);
+        [-0.6, 0.6].forEach(function (x) {
+          var leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.24, 0.07), goldM);
+          leg.position.set(x, 1.08, 2.02); g.add(leg);
+        });
+        var spoiler = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.07, 0.46), goldM);
+        spoiler.position.set(0, 1.24, 2.05); spoiler.castShadow = true; g.add(spoiler);
+        g.userData.wheels.forEach(function (w) {
+          var ring = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.035, 8, 24), goldM);
+          ring.rotation.y = Math.PI / 2;
+          ring.position.x = Math.sign(w.position.x) * 0.15;
+          w.add(ring);
+        });
+        // ছবি + নামের ডিক্যাল: ব্যানারের একই পোর্ট্রেট ছবি
+        var img = new Image();
+        var redraws = [];
+        img.onload = function () { redraws.forEach(function (f) { f(); }); };
+        img.src = "assets/akash-banner.png";
+        function drawPhoto(g2, x, y, w, h) {
+          if (!(img.complete && img.naturalWidth > 0)) {
+            g2.fillStyle = "#16305e"; g2.fillRect(x, y, w, h);
+            return;
+          }
+          var iw = img.naturalWidth, ih = img.naturalHeight, ratio = w / h;
+          var sw = iw, sh = iw / ratio;
+          if (sh > ih) { sh = ih; sw = ih * ratio; }
+          g2.save();
+          g2.beginPath(); g2.rect(x, y, w, h); g2.clip();
+          g2.drawImage(img, (iw - sw) / 2, (ih - sh) * 0.05, sw, sh, x, y, w, h);
+          g2.restore();
+        }
+        function decalCanvas(w, h, draw) {
+          var c = document.createElement("canvas"); c.width = w; c.height = h;
+          var tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+          function render() {
+            var g2 = c.getContext("2d");
+            var gr = g2.createLinearGradient(0, 0, w, h);
+            gr.addColorStop(0, "#0d2149"); gr.addColorStop(1, "#123a7a");
+            g2.fillStyle = gr; g2.fillRect(0, 0, w, h);
+            g2.strokeStyle = "#d4af37"; g2.lineWidth = 10;
+            g2.strokeRect(8, 8, w - 16, h - 16);
+            draw(g2);
+            tex.needsUpdate = true;
+          }
+          render();
+          redraws.push(render);
+          return tex;
+        }
+        // দুই পাশের ডিক্যাল: বামে ছবি, ডানে বড় করে পুরো নাম
+        var sideTex = decalCanvas(1400, 420, function (g2) {
+          drawPhoto(g2, 24, 24, 330, 372);
+          g2.strokeStyle = "#d4af37"; g2.lineWidth = 6; g2.strokeRect(24, 24, 330, 372);
+          g2.textAlign = "center"; g2.textBaseline = "middle";
+          g2.fillStyle = "#ffffff";
+          var fs = 118;
+          g2.font = "800 " + fs + "px 'Hind Siliguri', sans-serif";
+          while (g2.measureText("মোঃ আরিফুল ইসলাম").width > 960 && fs > 50) { fs -= 4; g2.font = "800 " + fs + "px 'Hind Siliguri', sans-serif"; }
+          g2.fillText("মোঃ আরিফুল ইসলাম", 880, 138);
+          g2.fillStyle = "#ffd23f";
+          g2.font = "800 168px 'Hind Siliguri', sans-serif";
+          g2.fillText("আকাশ", 880, 302);
+        });
+        var sideMat = new THREE.MeshStandardMaterial({ map: sideTex, roughness: 0.35, metalness: 0.2, emissive: 0xffffff, emissiveMap: sideTex, emissiveIntensity: 0.3 });
+        [-1, 1].forEach(function (s) {
+          var p = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.9), sideMat);
+          p.position.set(s * 1.035, 0.62, 0.12);
+          p.rotation.y = s > 0 ? Math.PI / 2 : -Math.PI / 2;
+          g.add(p);
+        });
+        // বনেটের ডিক্যাল: মাঝখানে ছবি, নিচে নাম
+        var hoodTex = decalCanvas(720, 520, function (g2) {
+          drawPhoto(g2, 170, 22, 380, 360);
+          g2.strokeStyle = "#d4af37"; g2.lineWidth = 6; g2.strokeRect(170, 22, 380, 360);
+          g2.textAlign = "center"; g2.textBaseline = "middle";
+          g2.fillStyle = "#ffd23f";
+          g2.font = "800 74px 'Hind Siliguri', sans-serif";
+          g2.fillText("মোঃ আরিফুল ইসলাম আকাশ", 360, 452);
+        });
+        var hoodDecal = new THREE.Mesh(new THREE.PlaneGeometry(1.55, 1.12),
+          new THREE.MeshStandardMaterial({ map: hoodTex, roughness: 0.35, metalness: 0.2, emissive: 0xffffff, emissiveMap: hoodTex, emissiveIntensity: 0.3 }));
+        hoodDecal.rotation.x = -Math.PI / 2 + 0.09;
+        hoodDecal.position.set(0, 1.045, -1.58);
+        g.add(hoodDecal);
+        // মাথার ওপরে ছোট লেবেল — দূর থেকে চেনা যায়
+        var labelC = document.createElement("canvas"); labelC.width = 640; labelC.height = 150;
+        var lg = labelC.getContext("2d");
+        lg.fillStyle = "rgba(10,24,54,0.92)";
+        lg.beginPath();
+        if (lg.roundRect) lg.roundRect(6, 6, 628, 138, 60); else lg.rect(6, 6, 628, 138);
+        lg.fill();
+        lg.strokeStyle = "#ffd23f"; lg.lineWidth = 7; lg.stroke();
+        lg.fillStyle = "#ffd23f"; lg.textAlign = "center"; lg.textBaseline = "middle";
+        lg.font = "800 76px 'Hind Siliguri', sans-serif";
+        lg.fillText("★ আকাশের গাড়ি", 320, 80);
+        var labelTex = new THREE.CanvasTexture(labelC);
+        labelTex.colorSpace = THREE.SRGBColorSpace;
+        var label = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTex, transparent: true, depthWrite: false }));
+        label.scale.set(4.4, 1.03, 1);
+        label.position.set(0, 2.85, 0);
+        g.add(label);
+        g.userData.label = label;
+        g.userData.isAkashCar = true;
+        return g;
+      }
+
 
       /* ---------- Motorbikes: realistic 3D design — sculpted tank and
          front fairing, chrome forks, spoked wheels with disc brakes,
@@ -2791,7 +2978,12 @@
           var w = new THREE.Group();
           var tire = new THREE.Mesh(wheelGeo, wheelMat);
           tire.rotation.z = Math.PI / 2; tire.castShadow = true;
-          w.add(tire); w.position.set(x, 0.34, z);
+          w.add(tire);
+          var hubcap = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.09, 10),
+            new THREE.MeshStandardMaterial({ color: 0xc9d1da, roughness: 0.3, metalness: 0.85 }));
+          hubcap.rotation.z = Math.PI / 2;
+          w.add(hubcap);
+          w.position.set(x, 0.34, z);
           g.add(w); wheels.push(w);
         }
         wheel(0, -1.05); wheel(-0.66, 0.6); wheel(0.66, 0.6);
@@ -2929,6 +3121,11 @@
           var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.37, 10), hubMat);
           hub.rotation.z = Math.PI / 2;
           w.add(tire); w.add(hub);
+          for (var tk = 0; tk < 3; tk++) {
+            var tsp = new THREE.Mesh(new THREE.BoxGeometry(0.39, 0.86, 0.13), hubMat);
+            tsp.rotation.x = tk * Math.PI / 3;
+            w.add(tsp);
+          }
           w.position.set(wp[0], 0.52, wp[1]);
           g.add(w); wheels.push(w);
         });
@@ -3017,6 +3214,11 @@
           var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.32, 10), hubMat);
           hub.rotation.z = Math.PI / 2;
           w.add(tire); w.add(hub);
+          for (var bk = 0; bk < 3; bk++) {
+            var bsp = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.86, 0.13), hubMat);
+            bsp.rotation.x = bk * Math.PI / 3;
+            w.add(bsp);
+          }
           w.position.set(wp[0], 0.52, wp[1]);
           g.add(w); wheels.push(w);
         });
@@ -3069,6 +3271,10 @@
           var tire = new THREE.Mesh(wheelGeo, wheelMat);
           tire.rotation.z = Math.PI / 2; tire.castShadow = true;
           w.add(tire);
+          var hubcap = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.12, 10),
+            new THREE.MeshStandardMaterial({ color: 0xb9c2cc, roughness: 0.3, metalness: 0.8 }));
+          hubcap.rotation.z = Math.PI / 2;
+          w.add(hubcap);
           w.position.set(wp[0], 0.32, wp[1]);
           g.add(w); wheels.push(w);
         });
@@ -3117,6 +3323,10 @@
           var tire = new THREE.Mesh(wheelGeo, wheelMat);
           tire.rotation.z = Math.PI / 2; tire.castShadow = true;
           w.add(tire);
+          var hubcap = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.12, 10),
+            new THREE.MeshStandardMaterial({ color: 0xb9c2cc, roughness: 0.3, metalness: 0.8 }));
+          hubcap.rotation.z = Math.PI / 2;
+          w.add(hubcap);
           w.position.set(wp[0], 0.33, wp[1]);
           g.add(w); wheels.push(w);
         });
@@ -3169,6 +3379,11 @@
           var hub = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.45, r * 0.45, wdt + 0.02, 10), hubMat);
           hub.rotation.z = Math.PI / 2;
           w.add(tire); w.add(hub);
+          for (var sk = 0; sk < 3; sk++) {
+            var ssp = new THREE.Mesh(new THREE.BoxGeometry(wdt + 0.04, r * 1.66, r * 0.26), hubMat);
+            ssp.rotation.x = sk * Math.PI / 3;
+            w.add(ssp);
+          }
           w.position.set(wp[0], r, wp[1]);
           g.add(w); wheels.push(w);
         });
@@ -3186,7 +3401,7 @@
         bl.position.set(0.32, y + 0.13, z); g.add(bl);
       }
       function makePoliceCar() {
-        var g = makeCar(0xf4f6f8);
+        var g = makeCar(0xf4f6f8, "sedan");
         var blueM = new THREE.MeshStandardMaterial({ color: 0x1d4e9e, roughness: 0.4, metalness: 0.2 });
         var band = new THREE.Mesh(new THREE.BoxGeometry(2.07, 0.3, 4.44), blueM);
         band.position.y = 0.6; g.add(band);
@@ -3263,6 +3478,23 @@
       // the police car is near, silent when it is far or hijacked
       var sirenNodes = null;
       function updateSpecialVehicles(dt, t) {
+        // আকাশের গাড়ি: চালানো না হলে লেবেল দেখা যায়; অনেক দূরে
+        // ফেলে এলে নিজে নিজে আকাশ টাওয়ারের পাশে ফিরে আসে
+        if (akashCarState) {
+          var heroLabel = akashCarState.mesh.userData.label;
+          if (heroLabel) heroLabel.visible = driving !== akashCarState;
+          if (driving !== akashCarState && !akashCarState.taken && state === "play") {
+            var hp = akashCarState.mesh.position;
+            var dPlayer = Math.hypot(hp.x - player.position.x, hp.z - player.position.z);
+            var dHome = Math.hypot(hp.x - akashCarState.home.x, hp.z - akashCarState.home.z);
+            if (dPlayer > 130 && dHome > 55) {
+              hp.set(akashCarState.home.x, 0, akashCarState.home.z);
+              akashCarState.mesh.rotation.set(0, akashCarState.home.ry, 0);
+              akashCarState.heading = akashCarState.home.ry;
+              akashCarState.speed = 0;
+            }
+          }
+        }
         var phase = Math.floor(t * 2.6) % 2 === 0;
         specialUnits.forEach(function (u) {
           if (!u.flash) return;
@@ -3296,6 +3528,7 @@
 
       // every car (traffic + parked) shares a damage state, tracked here
       var carStates = [];
+      var akashCarState = null; // আকাশের বিশেষ গাড়ি (আকাশ টাওয়ারের পাশে)
 
       // traffic cars: drive straight along a road line, wrap around
       var traffic = [];
@@ -3572,6 +3805,552 @@
           parkedCars.push(pb);
           carStates.push(pb);
         });
+        // আকাশের বিশেষ গাড়ি: আকাশ টাওয়ারের ঠিক পাশে, রাস্তার ধারে
+        // পার্ক করা — ছবি আর নামসহ, সাধারণ গাড়ির মতোই চালানো যায়
+        var heroCar = makeAkashCar();
+        heroCar.position.set(-98.6, 0, -113);
+        heroCar.rotation.y = 0;
+        scene.add(heroCar);
+        akashCarState = {
+          mesh: heroCar, speed: 0, heading: 0, taken: false,
+          home: { x: -98.6, z: -113, ry: 0 },
+          damage: 0, smoking: false, flipped: false, burning: false,
+          burnt: false, wrecked: false, burnAt: 0, crashCd: 0,
+          eff_smoke: null, eff_fire: null
+        };
+        parkedCars.push(akashCarState);
+        carStates.push(akashCarState);
+      })();
+
+      /* ---------- লালন শাহের মাজার (ছেঁউড়িয়া): শহরের পূর্ব প্রান্তে
+         সাদা গম্বুজওয়ালা মাজার ভবন, সামনে উঠান আর বড় নামের বোর্ড।
+         buildCity থেকে ডাকা হয় (function declaration বলে hoist হয়) ---------- */
+      function buildMazar(x, z) {
+        var grp = new THREE.Group();
+        var whiteM = new THREE.MeshStandardMaterial({ color: 0xf6f1e7, roughness: 0.8 });
+        var greenM = new THREE.MeshStandardMaterial({ color: 0x1d7a4f, roughness: 0.45, metalness: 0.2 });
+        var goldM = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.3, metalness: 0.8 });
+        var hall = new THREE.Mesh(new THREE.BoxGeometry(20, 7, 14), whiteM);
+        hall.position.y = 3.5; hall.castShadow = true; hall.receiveShadow = true; grp.add(hall);
+        var trim = new THREE.Mesh(new THREE.BoxGeometry(20.3, 0.8, 14.3), greenM);
+        trim.position.y = 6.6; grp.add(trim);
+        var drum = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.1, 1.0, 18), whiteM);
+        drum.position.y = 7.5; grp.add(drum);
+        var dome = new THREE.Mesh(new THREE.SphereGeometry(3.3, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), greenM);
+        dome.position.y = 8.0; dome.castShadow = true; grp.add(dome);
+        var fin = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), goldM);
+        fin.position.y = 11.5; grp.add(fin);
+        [[-9, -6], [9, -6], [-9, 6], [9, 6]].forEach(function (cp) {
+          var pil = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.7, 9.5, 10), whiteM);
+          pil.position.set(cp[0], 4.75, cp[1]); pil.castShadow = true; grp.add(pil);
+          var cap = new THREE.Mesh(new THREE.SphereGeometry(0.85, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), greenM);
+          cap.position.set(cp[0], 9.5, cp[1]); grp.add(cap);
+        });
+        var porch = new THREE.Mesh(new THREE.BoxGeometry(7, 3.4, 1.8), whiteM);
+        porch.position.set(0, 1.7, 7.9); porch.castShadow = true; grp.add(porch);
+        var porchRoof = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.35, 2.2), greenM);
+        porchRoof.position.set(0, 3.55, 7.9); grp.add(porchRoof);
+        var sc = document.createElement("canvas"); sc.width = 1024; sc.height = 256;
+        var sg = sc.getContext("2d");
+        sg.fillStyle = "#0b3d2a"; sg.fillRect(0, 0, 1024, 256);
+        sg.strokeStyle = "#d4af37"; sg.lineWidth = 10; sg.strokeRect(10, 10, 1004, 236);
+        sg.fillStyle = "#ffffff"; sg.textAlign = "center"; sg.textBaseline = "middle";
+        sg.font = "800 88px 'Hind Siliguri', sans-serif";
+        sg.fillText("লালন শাহের মাজার", 512, 100);
+        sg.font = "700 52px 'Hind Siliguri', sans-serif"; sg.fillStyle = "#d4af37";
+        sg.fillText("ছেঁউড়িয়া, কুষ্টিয়া", 512, 192);
+        var stex = new THREE.CanvasTexture(sc);
+        stex.colorSpace = THREE.SRGBColorSpace; stex.anisotropy = 4;
+        var sign = new THREE.Mesh(new THREE.PlaneGeometry(14, 3.5),
+          new THREE.MeshStandardMaterial({ map: stex, roughness: 0.5, emissive: 0xffffff, emissiveMap: stex, emissiveIntensity: 0.4 }));
+        sign.position.set(0, 5.2, 7.07); grp.add(sign);
+        grp.position.set(x, 0.3, z);
+        scene.add(grp);
+        addCollider(x, z, 20, 14);
+      }
+
+      /* ================================================================
+         আসল কুষ্টিয়া শহরের লেয়ার (গুগল ম্যাপের আকৃতি ধরে):
+         এন এস রোডের দুই পাশে দোকানের সারি, উত্তর-পশ্চিমে রেললাইন
+         আর কুষ্টিয়া কোর্ট স্টেশন, মজমপুর গেট, থানাপাড়া, বড় বাজার,
+         পাঁচ রাস্তার মোড়, দক্ষিণ-পশ্চিমে চৌড়হাস মোড় (ঝিনাইদহ /
+         রাজবাড়ী / পাবনা-ঈশ্বরদী / ঢাকার দিক-বোর্ডসহ), পূর্বে লালন
+         শাহ সড়ক ধরে ছেঁউড়িয়া, আর দক্ষিণ ও পূর্ব ধার দিয়ে গড়াই
+         নদী — নৌকা, বালির চর, নদীর পাড়ের রাস্তা আর হরিপুর ব্রিজ।
+         মীর মোশাররফ হোসেন রোড (x=৯৩) আর তার ল্যান্ডমার্ক আগের মতোই।
+         ================================================================ */
+      (function buildKushtia() {
+        var poleM = new THREE.MeshStandardMaterial({ color: 0x3a3f47, roughness: 0.55, metalness: 0.6 });
+        var whiteM = new THREE.MeshStandardMaterial({ color: 0xf4f1e8, roughness: 0.8 });
+        var trunkM = new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 1 });
+        var leafM = new THREE.MeshStandardMaterial({ color: 0x2e7d46, roughness: 0.95 });
+        var leafM2 = new THREE.MeshStandardMaterial({ color: 0x3f9e57, roughness: 0.95 });
+        var trunkGeo = new THREE.CylinderGeometry(0.16, 0.24, 2.2, 7);
+        var leafGeo = new THREE.SphereGeometry(1.55, 10, 8);
+        var poleGeo = new THREE.CylinderGeometry(0.09, 0.11, 3.6, 7);
+
+        function textTex(text, sub, bg, fg, accent) {
+          var c = document.createElement("canvas"); c.width = 1024; c.height = sub ? 256 : 192;
+          var g = c.getContext("2d");
+          g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height);
+          g.strokeStyle = accent || fg; g.lineWidth = 10; g.strokeRect(10, 10, c.width - 20, c.height - 20);
+          g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle";
+          var fs = sub ? 92 : 96;
+          g.font = "800 " + fs + "px 'Hind Siliguri', sans-serif";
+          while (g.measureText(text).width > 930 && fs > 40) { fs -= 4; g.font = "800 " + fs + "px 'Hind Siliguri', sans-serif"; }
+          g.fillText(text, 512, sub ? 92 : 100);
+          if (sub) {
+            g.font = "700 52px 'Hind Siliguri', sans-serif";
+            g.fillStyle = accent || fg;
+            g.fillText(sub, 512, 192);
+          }
+          var t = new THREE.CanvasTexture(c);
+          t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+          return t;
+        }
+        // খুঁটিতে বসানো দুই মুখো বোর্ড — দুই দিক থেকেই পড়া যায়
+        function board(text, sub, x, z, ry, w, bg, fg, accent, baseY) {
+          var tex = textTex(text, sub, bg, fg, accent);
+          var mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.28 });
+          var h = w * (sub ? 0.25 : 0.1875);
+          var grp = new THREE.Group();
+          var pole = new THREE.Mesh(poleGeo, poleM);
+          pole.position.y = 1.8; grp.add(pole);
+          [0, Math.PI].forEach(function (flip) {
+            var p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+            p.position.set(Math.sin(flip) * 0.05, 3.6 + h / 2 - 0.4, Math.cos(flip) * 0.05);
+            p.rotation.y = flip;
+            grp.add(p);
+          });
+          grp.position.set(x, baseY != null ? baseY : 0.3, z);
+          grp.rotation.y = ry;
+          scene.add(grp);
+          addCollider(x, z, 0.5, 0.5);
+          return grp;
+        }
+        function areaBoard(name, x, z, ry) { board(name, null, x, z, ry, 6.2, "#0e5c3a", "#ffffff", "#ffd23f"); }
+        function dirBoard(text, x, z, ry) { board(text, null, x, z, ry, 6.8, "#0d3b8c", "#ffffff", "#ffffff"); }
+        function tree(x, z, s, baseY) {
+          var grp = new THREE.Group();
+          var trunk = new THREE.Mesh(trunkGeo, trunkM);
+          trunk.position.y = 1.1; grp.add(trunk);
+          var l1 = new THREE.Mesh(leafGeo, Math.random() < 0.5 ? leafM : leafM2);
+          l1.position.y = 3.1; l1.castShadow = true; grp.add(l1);
+          var l2 = new THREE.Mesh(leafGeo, leafM2);
+          l2.position.set(0.8, 2.5, 0.4); l2.scale.setScalar(0.72); grp.add(l2);
+          grp.position.set(x, baseY != null ? baseY : 0, z);
+          grp.scale.setScalar(s || 1);
+          scene.add(grp);
+          addCollider(x, z, 0.55, 0.55);
+        }
+        function teaStall(x, z, ry, baseY) {
+          var grp = new THREE.Group();
+          var counter = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.1, 1.1),
+            new THREE.MeshStandardMaterial({ color: 0x8a5a2b, roughness: 0.9 }));
+          counter.position.y = 0.55; counter.castShadow = true; grp.add(counter);
+          var roof = new THREE.Mesh(new THREE.BoxGeometry(3.7, 0.12, 2.0),
+            new THREE.MeshStandardMaterial({ color: 0xb8c4cc, roughness: 0.5, metalness: 0.5 }));
+          roof.position.set(0, 2.45, 0.15); roof.rotation.x = 0.16; roof.castShadow = true; grp.add(roof);
+          [-1.55, 1.55].forEach(function (px) {
+            var post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 6), poleM);
+            post.position.set(px, 1.2, 0.85); grp.add(post);
+          });
+          var kettle = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.42, 10),
+            new THREE.MeshStandardMaterial({ color: 0xc0c8d0, roughness: 0.3, metalness: 0.8 }));
+          kettle.position.set(-0.9, 1.32, 0); grp.add(kettle);
+          var bench = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.12, 0.45),
+            new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.95 }));
+          bench.position.set(0, 0.45, 1.35); grp.add(bench);
+          var tex = textTex("চা স্টল", null, "#7a1f1f", "#ffffff", "#ffd23f");
+          var sign = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.49),
+            new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.3 }));
+          sign.position.set(0, 2.05, 0.62); grp.add(sign);
+          grp.position.set(x, baseY != null ? baseY : 0.3, z); grp.rotation.y = ry;
+          scene.add(grp);
+          addCollider(x, z, Math.abs(Math.sin(ry)) > 0.5 ? 1.6 : 3.4, Math.abs(Math.sin(ry)) > 0.5 ? 3.4 : 1.6);
+        }
+        function marketStall(x, z, ry, baseY) {
+          var grp = new THREE.Group();
+          var table = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.9, 1.5),
+            new THREE.MeshStandardMaterial({ color: 0x9a6b3f, roughness: 0.95 }));
+          table.position.y = 0.45; table.castShadow = true; grp.add(table);
+          var goodsCols = [0xe63946, 0xffc53d, 0x2a9d8f, 0xff8c42, 0x80b918, 0xef476f];
+          for (var gi = 0; gi < 5; gi++) {
+            var gm = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.4, 0.55),
+              new THREE.MeshStandardMaterial({ color: goodsCols[(gi + Math.floor(Math.abs(x + z))) % 6], roughness: 0.7 }));
+            gm.position.set(-1.3 + gi * 0.65, 1.1, rand(-0.35, 0.35));
+            grp.add(gm);
+          }
+          var umb = new THREE.Mesh(new THREE.ConeGeometry(2.3, 0.85, 8),
+            new THREE.MeshStandardMaterial({ color: pick([0xe63946, 0x2a9d8f, 0xffc53d, 0x3861ff]), roughness: 0.85 }));
+          umb.position.y = 2.85; umb.castShadow = true; grp.add(umb);
+          var upole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.1, 6), poleM);
+          upole.position.y = 1.85; grp.add(upole);
+          grp.position.set(x, baseY != null ? baseY : 0.3, z); grp.rotation.y = ry;
+          scene.add(grp);
+          addCollider(x, z, Math.abs(Math.sin(ry)) > 0.5 ? 1.8 : 3.6, Math.abs(Math.sin(ry)) > 0.5 ? 3.6 : 1.8);
+        }
+
+        /* ----- এলাকার নামের বোর্ড: প্রতিটা মোড়/এলাকায় ----- */
+        areaBoard("কলেজ মোড়", 82.5, -82.5, Math.PI / 4);
+        areaBoard("কাটাইখানা মোড়", 82.5, 82.5, -Math.PI / 4);
+        areaBoard("মজমপুর", -20.5, 82.5, Math.PI / 4);
+        areaBoard("এন এস রোড", 41.5, -20.5, 0);
+        areaBoard("কোর্ট স্টেশন", -83.5, -92.5, Math.PI / 2);
+        areaBoard("থানাপাড়া", -38, -44, Math.PI / 4);
+        areaBoard("চৌড়হাস মোড়", -82.5, 82.5, -Math.PI / 4);
+        areaBoard("পাঁচ রাস্তার মোড়", -20.5, 41.5, -Math.PI / 4);
+        areaBoard("হরিপুর", 17.5, 152, 0);
+        areaBoard("ছেঁউড়িয়া", 112.5, 82.5, 0);
+        board("মীর মোশাররফ হোসেন রোড", null, 83.5, -41.5, Math.PI / 2, 8.6, "#0e5c3a", "#ffffff", "#ffd23f");
+        board("লালন শাহ সড়ক", null, 104, 82.5, 0, 7.4, "#0e5c3a", "#ffffff", "#ffd23f");
+        board("কোর্ট স্টেশন রোড", null, -72.5, -82.5, Math.PI / 2, 7.4, "#0e5c3a", "#ffffff", "#ffd23f");
+        dirBoard("লালন শাহের মাজার →", 118, 82.5, 0);
+        dirBoard("শিলাইদহ কুঠিবাড়ি ↑", 104.5, -82.5, Math.PI / 2);
+        dirBoard("গড়াই নদী ↓", 41.5, 141.5, 0);
+
+        /* ----- এন এস রোড: বাজার এলাকা — দুই পাশে ঘন দোকানের সারি,
+           প্রতিটার মাথায় বাংলায় সাইনবোর্ড আর টিনের ছাউনি ----- */
+        var shopNames = ["কুষ্টিয়া বস্ত্র বিতান", "মা ফার্মেসি", "আকাশ ইলেকট্রনিক্স", "মিম কসমেটিকস",
+          "জনতা হোটেল", "নিউ মার্কেট", "সোনালী ব্যাংক", "বিকাশ এজেন্ট", "মোবাইল গ্যালারি",
+          "মিষ্টির দোকান", "বই ঘর", "জুতা ঘর", "ফার্নিচার হাউস", "কম্পিউটার সেন্টার",
+          "গার্মেন্টস", "সাইকেলের দোকান"];
+        var shopSignMats = shopNames.map(function (nm, i) {
+          var bgs = ["#0d3b8c", "#7a1f1f", "#0e5c3a", "#5b2333", "#7a4a12", "#123a6b"];
+          var tex = textTex(nm, null, bgs[i % bgs.length], "#ffffff", "#ffd23f");
+          return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.32 });
+        });
+        var shopBodyMats = [0xe8e3d8, 0xd9c9a8, 0xc9d6c5, 0xe5c9c9, 0xc5d3e0, 0xf0e2c8].map(function (col) {
+          return new THREE.MeshStandardMaterial({ color: col, roughness: 0.9 });
+        });
+        var shutterM = new THREE.MeshStandardMaterial({ color: 0x8a929c, roughness: 0.45, metalness: 0.6 });
+        var awningM = new THREE.MeshStandardMaterial({ color: 0x9fb4bc, roughness: 0.5, metalness: 0.45 });
+        var shopBodyGeo = new THREE.BoxGeometry(7.6, 4.4, 2.4);
+        var shopSignGeo = new THREE.PlaneGeometry(7.3, 1.37);
+        var shopShutGeo = new THREE.PlaneGeometry(6.6, 2.5);
+        var shopAwnGeo = new THREE.BoxGeometry(7.8, 0.1, 1.5);
+        var shopIdx = 0;
+        [-1, 1].forEach(function (side) {
+          for (var sx = -79; sx <= 79; sx += 8.6) {
+            var nearRoad = false;
+            [-93, -31, 31, 93].forEach(function (p) { if (Math.abs(sx - p) < 10.5) nearRoad = true; });
+            if (nearRoad) continue;
+            var sz = -31 + side * 9.8;
+            var grp = new THREE.Group();
+            var body = new THREE.Mesh(shopBodyGeo, shopBodyMats[shopIdx % shopBodyMats.length]);
+            body.position.y = 2.2; body.receiveShadow = true; grp.add(body);
+            var sign = new THREE.Mesh(shopSignGeo, shopSignMats[shopIdx % shopSignMats.length]);
+            sign.position.set(0, 3.85, -side * 1.24);
+            if (side > 0) sign.rotation.y = Math.PI;
+            grp.add(sign);
+            var shut = new THREE.Mesh(shopShutGeo, shutterM);
+            shut.position.set(0, 1.35, -side * 1.23);
+            if (side > 0) shut.rotation.y = Math.PI;
+            grp.add(shut);
+            var awn = new THREE.Mesh(shopAwnGeo, awningM);
+            awn.position.set(0, 2.85, -side * 1.8);
+            awn.rotation.x = side * 0.32;
+            grp.add(awn);
+            grp.position.set(sx, 0.3, sz);
+            scene.add(grp);
+            addCollider(sx, sz, 7.6, 2.6);
+            shopIdx++;
+          }
+        });
+
+        /* ----- বড় বাজার: এন এস রোডের পাশে ছাতা-ঢাকা বাজারের স্টল ----- */
+        board("বড় বাজার", "কুষ্টিয়া", 41.5, -14, Math.PI / 2, 7.6, "#7a1f1f", "#ffffff", "#ffd23f");
+        [-18, -11.5, -5, 1.5].forEach(function (mz) { marketStall(41.2, mz, Math.PI / 2); });
+        [-18, -11.5, -5].forEach(function (mz) { marketStall(20.8, mz, Math.PI / 2); });
+        teaStall(83.8, -41.5, Math.PI / 2);
+        teaStall(83.8, 72.5, Math.PI / 2);
+        teaStall(-83.8, 72.5, -Math.PI / 2);
+        teaStall(-72.5, -72.5, Math.PI / 4);
+
+        /* ----- রিকশা স্ট্যান্ড: কলেজ মোড় আর কাটাইখানা মোড়ে ----- */
+        board("রিকশা স্ট্যান্ড", null, 84.5, -72.5, Math.PI / 2, 5.6, "#7a4a12", "#ffffff", "#ffd23f");
+        [[87.4, -66, 0.2], [87.4, -61.5, -0.15], [87.4, -57, 0.1]].forEach(function (rp) {
+          var r = makeRickshaw();
+          r.position.set(rp[0], 0, rp[1]); r.rotation.y = rp[2];
+          scene.add(r);
+          addCollider(rp[0], rp[1], 1.7, 2.4);
+        });
+        board("রিকশা স্ট্যান্ড", null, 84.5, 103.5, Math.PI / 2, 5.6, "#7a4a12", "#ffffff", "#ffd23f");
+        [[87.4, 108, 3.0], [87.4, 112.5, 3.25]].forEach(function (rp) {
+          var r = makeRickshaw();
+          r.position.set(rp[0], 0, rp[1]); r.rotation.y = rp[2];
+          scene.add(r);
+          addCollider(rp[0], rp[1], 1.7, 2.4);
+        });
+
+        /* ----- রেললাইন: উত্তর-পশ্চিম দিয়ে তির্যকভাবে শহর পার হয়েছে
+           (x+z=-196 রেখা ধরে), দুই জায়গায় লেভেল ক্রসিং ----- */
+        var railRy = Math.atan2(1, -1);
+        var ballastC = document.createElement("canvas"); ballastC.width = 64; ballastC.height = 64;
+        var bg3 = ballastC.getContext("2d");
+        bg3.fillStyle = "#6e6259"; bg3.fillRect(0, 0, 64, 64);
+        bg3.fillStyle = "#4a3b2c"; bg3.fillRect(4, 26, 56, 12);
+        var ballastTex = new THREE.CanvasTexture(ballastC);
+        ballastTex.wrapS = ballastTex.wrapT = THREE.RepeatWrapping;
+        ballastTex.repeat.set(1, 90);
+        ballastTex.colorSpace = THREE.SRGBColorSpace;
+        var ballast = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.22, 232),
+          new THREE.MeshStandardMaterial({ map: ballastTex, roughness: 1 }));
+        ballast.position.set(-98, 0.11, -98);
+        ballast.rotation.y = railRy;
+        ballast.receiveShadow = true;
+        scene.add(ballast);
+        var railM = new THREE.MeshStandardMaterial({ color: 0xb8c0c8, roughness: 0.25, metalness: 0.9 });
+        [-0.75, 0.75].forEach(function (off) {
+          var rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 232), railM);
+          rail.position.set(-98 + off * 0.7071, 0.3, -98 + off * 0.7071);
+          rail.rotation.y = railRy;
+          scene.add(rail);
+        });
+        // লেভেল ক্রসিং: ক্রসবাক সাইন + তোলা ব্যারিয়ার আর্ম
+        function levelCrossing(x, z, ry) {
+          var grp = new THREE.Group();
+          var post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 3.4, 7), poleM);
+          post.position.y = 1.7; grp.add(post);
+          [0.7, -0.7].forEach(function (rz) {
+            var blade = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.3, 0.06), whiteM);
+            blade.position.y = 3.3; blade.rotation.z = rz; grp.add(blade);
+          });
+          var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8),
+            new THREE.MeshBasicMaterial({ color: 0xff2e4d }));
+          lamp.position.y = 2.75; grp.add(lamp);
+          var armC = document.createElement("canvas"); armC.width = 256; armC.height = 32;
+          var ag = armC.getContext("2d");
+          for (var ai = 0; ai < 8; ai++) { ag.fillStyle = ai % 2 ? "#f4f1e8" : "#d7263d"; ag.fillRect(ai * 32, 0, 32, 32); }
+          var armTex = new THREE.CanvasTexture(armC);
+          armTex.colorSpace = THREE.SRGBColorSpace;
+          var arm = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.28, 0.1),
+            new THREE.MeshStandardMaterial({ map: armTex, roughness: 0.6 }));
+          arm.position.set(2.2, 3.6, 0); arm.rotation.z = 1.05; // তোলা অবস্থায় — রাস্তা খোলা
+          grp.add(arm);
+          grp.position.set(x, 0.3, z); grp.rotation.y = ry;
+          scene.add(grp);
+          addCollider(x, z, 0.6, 0.6);
+        }
+        levelCrossing(-83.5, -100.5, -Math.PI / 2);
+        levelCrossing(-100.5, -83.5, Math.PI);
+        board("রেল ক্রসিং", null, -83.5, -106.5, Math.PI / 2, 5.2, "#7a1f1f", "#ffffff", "#ffffff");
+
+        /* ----- কুষ্টিয়া কোর্ট স্টেশন: প্ল্যাটফর্ম, স্টেশন ভবন আর
+           প্ল্যাটফর্মে দাঁড়ানো ট্রেন ----- */
+        var plat = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.85, 34),
+          new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.95 }));
+        plat.position.set(-68.75, 0.42, -120.75);
+        plat.rotation.y = railRy;
+        plat.castShadow = true; plat.receiveShadow = true;
+        scene.add(plat);
+        var stGrp = new THREE.Group();
+        var stHall = new THREE.Mesh(new THREE.BoxGeometry(19, 5.6, 7),
+          new THREE.MeshStandardMaterial({ map: facadeTexture("#e8dcc3", 0.2), roughness: 0.85 }));
+        stHall.position.y = 2.8; stHall.castShadow = true; stHall.receiveShadow = true; stGrp.add(stHall);
+        var stRoof = new THREE.Mesh(new THREE.BoxGeometry(20.4, 0.35, 9.6),
+          new THREE.MeshStandardMaterial({ color: 0x8c2b1d, roughness: 0.7 }));
+        stRoof.position.set(0, 6.1, 0.8); stRoof.rotation.x = 0.14; stRoof.castShadow = true; stGrp.add(stRoof);
+        [-7.5, -2.5, 2.5, 7.5].forEach(function (px) {
+          var post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 3.4, 7), poleM);
+          post.position.set(px, 1.7, 4.9); stGrp.add(post);
+        });
+        var stTex = textTex("কুষ্টিয়া কোর্ট স্টেশন", "KUSHTIA COURT STATION", "#0d2b45", "#ffffff", "#ffd23f");
+        var stSign = new THREE.Mesh(new THREE.PlaneGeometry(13.5, 3.38),
+          new THREE.MeshStandardMaterial({ map: stTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: stTex, emissiveIntensity: 0.4 }));
+        stSign.position.set(0, 4.1, 3.56); stGrp.add(stSign);
+        stGrp.position.set(-64.6, 0.3, -116.6);
+        stGrp.rotation.y = -Math.PI * 0.75;
+        scene.add(stGrp);
+        addCollider(-64.6, -116.6, 11, 11);
+        // ট্রেন: ইঞ্জিন + তিনটা বগি, প্ল্যাটফর্মের পাশে দাঁড়ানো
+        var train = new THREE.Group();
+        var locoM = new THREE.MeshStandardMaterial({ color: 0x1d6fb8, roughness: 0.45, metalness: 0.3 });
+        var coachM = new THREE.MeshStandardMaterial({ color: 0x2a9d8f, roughness: 0.5, metalness: 0.25 });
+        var coachStripeM = new THREE.MeshStandardMaterial({ color: 0xffd23f, roughness: 0.5 });
+        var winM = new THREE.MeshStandardMaterial({ color: 0x18283c, roughness: 0.25, metalness: 0.4 });
+        function trainCar(zPos, isLoco) {
+          var car = new THREE.Group();
+          var body = new THREE.Mesh(new THREE.BoxGeometry(2.9, 2.9, isLoco ? 11 : 12.5), isLoco ? locoM : coachM);
+          body.position.y = 2.15; body.castShadow = true; car.add(body);
+          var stripe = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.55, isLoco ? 11 : 12.5), coachStripeM);
+          stripe.position.y = 1.15; car.add(stripe);
+          var winBand = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.95, (isLoco ? 11 : 12.5) - 1.6), winM);
+          winBand.position.y = 2.75; car.add(winBand);
+          var roof2 = new THREE.Mesh(new THREE.BoxGeometry(3.05, 0.3, (isLoco ? 11 : 12.5) + 0.3),
+            new THREE.MeshStandardMaterial({ color: 0x565d6e, roughness: 0.7 }));
+          roof2.position.y = 3.75; car.add(roof2);
+          if (isLoco) {
+            var cab = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.1, 2.6), locoM);
+            cab.position.set(0, 4.2, 3.4); car.add(cab);
+            var lamp2 = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 8),
+              new THREE.MeshBasicMaterial({ color: 0xfff2c0 }));
+            lamp2.position.set(0, 2.6, -5.65); car.add(lamp2);
+          }
+          [-4.2, 4.2].forEach(function (wz) {
+            [-1.05, 1.05].forEach(function (wx) {
+              var wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.24, 12),
+                new THREE.MeshStandardMaterial({ color: 0x1c1f26, roughness: 0.6, metalness: 0.5 }));
+              wheel.rotation.z = Math.PI / 2;
+              wheel.position.set(wx, 0.52, wz);
+              car.add(wheel);
+            });
+          });
+          car.position.z = zPos;
+          train.add(car);
+        }
+        trainCar(-13, true);
+        trainCar(0, false);
+        trainCar(13, false);
+        train.position.set(-72, 0.32, -124);
+        train.rotation.y = railRy;
+        scene.add(train);
+        addCollider(-81.2, -114.8, 6, 6);
+        addCollider(-72, -124, 6, 6);
+        addCollider(-62.8, -133.2, 6, 6);
+        tree(-70.5, -82.5, 1.15, 0.3);
+        tree(-82.5, -70.5, 1.0, 0.3);
+        teaStall(-66.5, -83.5, Math.PI / 2);
+
+        /* ----- মজমপুর গেট: রাস্তার ওপর খিলান গেট ----- */
+        (function mojompurGate() {
+          var grp = new THREE.Group();
+          var gateM = new THREE.MeshStandardMaterial({ color: 0x0e5c3a, roughness: 0.6 });
+          [-8.6, 8.6].forEach(function (gz) {
+            var pil = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.7, 7.2, 10), gateM);
+            pil.position.set(0, 3.6, gz); pil.castShadow = true; grp.add(pil);
+            var cap = new THREE.Mesh(new THREE.SphereGeometry(0.8, 12, 8), whiteM);
+            cap.position.set(0, 7.5, gz); grp.add(cap);
+          });
+          var tex = textTex("মজমপুর", "কুষ্টিয়া", "#0b3d2a", "#ffffff", "#d4af37");
+          var mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.4 });
+          var beam = new THREE.Mesh(new THREE.BoxGeometry(0.5, 2.6, 18.6), [mat, mat, gateM, gateM, gateM, gateM]);
+          beam.position.y = 6.4; beam.castShadow = true; grp.add(beam);
+          grp.position.set(-31, 0, 93);
+          scene.add(grp);
+          addCollider(-31, 84.4, 1.4, 1.4);
+          addCollider(-31, 101.6, 1.4, 1.4);
+        })();
+
+        /* ----- চৌড়হাস মোড়: দক্ষিণ-পশ্চিমের বড় গোল মোড়, মাঝখানে
+           স্তম্ভ, চারদিকে হাইওয়ের দিক-বোর্ড ----- */
+        function morDisc(x, z, r) {
+          var disc = new THREE.Mesh(new THREE.CircleGeometry(r, 40),
+            new THREE.MeshStandardMaterial({ color: 0x3f4652, roughness: 0.95 }));
+          disc.rotation.x = -Math.PI / 2;
+          disc.position.set(x, 0.045, z);
+          disc.receiveShadow = true;
+          scene.add(disc);
+          var ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.7, r - 0.25, 40),
+            new THREE.MeshBasicMaterial({ color: 0xffd23f }));
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(x, 0.055, z);
+          scene.add(ring);
+          var island = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.5, 0.5, 24),
+            new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.9 }));
+          island.position.set(x, 0.25, z);
+          island.castShadow = true; island.receiveShadow = true;
+          scene.add(island);
+          var pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.62, 5.6, 12), whiteM);
+          pillar.position.set(x, 3.3, z); pillar.castShadow = true; scene.add(pillar);
+          var orb = new THREE.Mesh(new THREE.SphereGeometry(0.95, 16, 12),
+            new THREE.MeshStandardMaterial({ color: 0x1d7a4f, roughness: 0.4, metalness: 0.3 }));
+          orb.position.set(x, 6.7, z); orb.castShadow = true; scene.add(orb);
+          addCollider(x, z, 4.6, 4.6);
+        }
+        morDisc(-93, 93, 11.5);
+        dirBoard("ঝিনাইদহ ←", -82.5, 103.5, -Math.PI / 4);
+        dirBoard("রাজবাড়ী ↓", -103.5, 103.5, Math.PI / 4);
+        dirBoard("পাবনা / ঈশ্বরদী ↑", -103.5, 82.5, Math.PI / 4);
+        dirBoard("ঢাকা →", -82.5, 72.5, -Math.PI / 4);
+        tree(-104.5, 93, 1.1, 0.3);
+        tree(-93, 104.5, 1.0, 0.3);
+
+        /* ----- পাঁচ রাস্তার মোড়: শহরের মাঝখানের ব্যস্ত মোড় ----- */
+        morDisc(-31, 31, 10.5);
+        dirBoard("কলেজ মোড় →", -20.5, 20.5, Math.PI / 4);
+        dirBoard("মজমপুর ↓", -41.5, 41.5, -Math.PI / 4);
+        dirBoard("এন এস রোড ↑", -41.5, 20.5, Math.PI / 4);
+
+        /* ----- গড়াই নদী: পূর্ব ধার দিয়েও নদী বয়ে গেছে (দক্ষিণের
+           নদীর সাথে মিশে), বালির চর, নৌকা আর পাড়ের রাস্তা ----- */
+        var waterM = new THREE.MeshStandardMaterial({ color: 0x2b6fd6, roughness: 0.16, metalness: 0.15 });
+        var eastWater = new THREE.Mesh(new THREE.PlaneGeometry(36, 404), waterM);
+        eastWater.rotation.x = -Math.PI / 2;
+        eastWater.position.set(200, 0.01, 0);
+        eastWater.receiveShadow = true;
+        scene.add(eastWater);
+        var sandM = new THREE.MeshStandardMaterial({ color: 0xcbb27a, roughness: 1 });
+        var eastBank = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 404), sandM);
+        eastBank.rotation.x = -Math.PI / 2;
+        eastBank.position.set(179.5, 0.012, 0);
+        eastBank.receiveShadow = true;
+        scene.add(eastBank);
+        // নদীর পাড়ের রাস্তা (বাঁধ): দক্ষিণ ধার ধরে
+        var embank = new THREE.Mesh(new THREE.PlaneGeometry(336, 5.4),
+          new THREE.MeshStandardMaterial({ color: 0x7d848e, roughness: 0.95 }));
+        embank.rotation.x = -Math.PI / 2;
+        embank.position.set(0, 0.04, 176.3);
+        embank.receiveShadow = true;
+        scene.add(embank);
+        for (var tx2 = -154; tx2 <= 154; tx2 += 22) {
+          if (tx2 > 18 && tx2 < 46) continue; // হরিপুর ব্রিজের মুখ খোলা
+          tree(tx2 + rand(-2, 2), 178.6, rand(0.95, 1.3), 0);
+        }
+        board("গড়াই নদী", "কুষ্টিয়া", -52, 175.5, 0, 9.5, "#0d2b45", "#ffffff", "#4cc9f0", 0);
+        board("হরিপুর ব্রিজ", "গড়াই নদী", 52, 175.5, 0, 8.6, "#0d2b45", "#ffffff", "#4cc9f0", 0);
+        teaStall(64, 172.5, 0, 0);
+        marketStall(-72, 172.5, 0, 0);
+        // নৌকা: দক্ষিণ আর পূর্বের নদীতে
+        function boat(x, z, ry) {
+          var grp = new THREE.Group();
+          var hullM = new THREE.MeshStandardMaterial({ color: 0x8a5a2b, roughness: 0.85 });
+          var hull = new THREE.Mesh(new THREE.BoxGeometry(7.5, 1.0, 2.5), hullM);
+          hull.position.y = 0.45; hull.castShadow = true; grp.add(hull);
+          var bow = new THREE.Mesh(new THREE.ConeGeometry(1.25, 2.6, 4), hullM);
+          bow.rotation.z = -Math.PI / 2; bow.rotation.y = Math.PI / 4;
+          bow.scale.set(1, 1, 0.55);
+          bow.position.set(5.0, 0.45, 0); grp.add(bow);
+          var cabin = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.5, 2.0),
+            new THREE.MeshStandardMaterial({ color: 0x2a9d8f, roughness: 0.8 }));
+          cabin.position.set(-0.6, 1.65, 0); cabin.castShadow = true; grp.add(cabin);
+          var mast = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 4.6, 6), trunkM);
+          mast.position.set(2.2, 3.0, 0); grp.add(mast);
+          grp.position.set(x, 0.05, z); grp.rotation.y = ry;
+          scene.add(grp);
+        }
+        boat(-70, 196, 0.15);
+        boat(92, 205, -0.1);
+        boat(-145, 204, 0.3);
+        boat(198, -52, Math.PI / 2 + 0.12);
+        boat(202, 64, Math.PI / 2 - 0.15);
+        boat(196, 140, Math.PI / 2 + 0.2);
+
+        /* ----- ছেঁউড়িয়া / মাজারের আশপাশে গাছ আর চা স্টল ----- */
+        tree(124, 83.5, 1.2, 0.3);
+        tree(146.5, 82.5, 1.05, 0.3);
+        tree(146.5, 63.5, 1.15, 0.3);
+        teaStall(102.8, 79.5, 0);
+
+        /* ----- শহরের বাইরের পুকুর আর গাছপালা (কুষ্টিয়ার সবুজ ভাব) ----- */
+        function pond(x, z, r) {
+          var p = new THREE.Mesh(new THREE.CircleGeometry(r, 26), waterM);
+          p.rotation.x = -Math.PI / 2;
+          p.position.set(x, 0.02, z);
+          p.receiveShadow = true;
+          scene.add(p);
+          var bank = new THREE.Mesh(new THREE.RingGeometry(r, r + 1.6, 26), sandM);
+          bank.rotation.x = -Math.PI / 2;
+          bank.position.set(x, 0.015, z);
+          scene.add(bank);
+        }
+        pond(-168, 34, 11);
+        pond(166, -150, 10);
+        pond(-160, -158, 9);
+        tree(-156, 48, 1.25, 0); tree(-176, 18, 1.1, 0);
+        tree(154, -140, 1.2, 0); tree(172, -162, 1.05, 0);
+        tree(-148, -150, 1.15, 0); tree(-168, -172, 1.0, 0);
+        tree(158, 118, 1.2, 0); tree(-158, 140, 1.15, 0);
       })();
 
       /* ---------- ট্রাফিক লাইট, ট্রাফিক পুলিশ আর পুলিশ ----------
@@ -7882,6 +8661,33 @@
           mm.stroke();
         });
         mm.setLineDash([]);
+        // পূর্ব ধারের গড়াই নদী, রেললাইন আর চৌড়হাস মোড়ের গোল
+        mm.fillStyle = "#2b6fd6";
+        mm.fillRect(mx(182), 0, 36 / (2 * W2) * S, S);
+        mm.strokeStyle = "#c9d1da"; mm.lineWidth = 2.4; mm.setLineDash([6, 4]);
+        mm.beginPath(); mm.moveTo(mx(-176), mz(-20)); mm.lineTo(mx(-20), mz(-176)); mm.stroke();
+        mm.setLineDash([]);
+        mm.strokeStyle = "#ffd23f"; mm.lineWidth = 2.2;
+        mm.beginPath(); mm.arc(mx(-93), mz(93), 11.5 / (2 * W2) * S, 0, 6.29); mm.stroke();
+        mm.beginPath(); mm.arc(mx(-31), mz(31), 10.5 / (2 * W2) * S, 0, 6.29); mm.stroke();
+        // এলাকার নাম (ছোট করে, যাতে মিনিম্যাপ দেখেই কুষ্টিয়া চেনা যায়)
+        mm.font = "800 " + Math.round(S * 0.045) + "px 'Hind Siliguri', sans-serif";
+        mm.textAlign = "center"; mm.textBaseline = "middle";
+        [["গড়াই নদী", -60, 198], ["চৌড়হাস", -93, 112], ["কোর্ট স্টেশন", -62, -104],
+         ["এন এস রোড", 0, -31], ["কলেজ মোড়", 93, -108], ["পলিটেকনিক", 124, 108],
+         ["মজমপুর", -31, 108], ["ছেঁউড়িয়া", 135, 92]].forEach(function (lb) {
+          mm.lineWidth = 3.4; mm.strokeStyle = "rgba(10,6,24,0.85)";
+          mm.strokeText(lb[0], mx(lb[1]), mz(lb[2]));
+          mm.fillStyle = "#ffffff";
+          mm.fillText(lb[0], mx(lb[1]), mz(lb[2]));
+        });
+        // আকাশের গাড়ি (সোনালি বিন্দু)
+        if (akashCarState) {
+          mm.fillStyle = "#ffd23f";
+          mm.beginPath(); mm.arc(mx(akashCarState.mesh.position.x), mz(akashCarState.mesh.position.z), 4.6, 0, 6.29); mm.fill();
+          mm.strokeStyle = "#0a1e4a"; mm.lineWidth = 1.8;
+          mm.beginPath(); mm.arc(mx(akashCarState.mesh.position.x), mz(akashCarState.mesh.position.z), 4.6, 0, 6.29); mm.stroke();
+        }
         mm.fillStyle = "#ffd23f";
         coins.forEach(function (c) {
           mm.beginPath(); mm.arc(mx(c.mesh.position.x), mz(c.mesh.position.z), 3.4, 0, 6.29); mm.fill();
@@ -7940,7 +8746,20 @@
         { x: 11, z: -51, name: "গ্যারেজ (মেরামত ৳১০০)", col: "#ffa63d" },
         { x: 51, z: 51, name: "গ্যারেজ (মেরামত ৳১০০)", col: "#ffa63d" },
         { x: -73, z: -51, name: "গ্যারেজ (মেরামত ৳১০০)", col: "#ffa63d" },
-        { x: -100, z: 198, name: "নদী", col: "#2b6fd6" }
+        { x: -100, z: 198, name: "গড়াই নদী", col: "#2b6fd6" },
+        { x: 200, z: -40, name: "গড়াই নদী", col: "#2b6fd6" },
+        { x: 0, z: -31, name: "এন এস রোড", col: "#ffd23f" },
+        { x: 31, z: -14, name: "বড় বাজার", col: "#ff8c42" },
+        { x: -64, z: -117, name: "কুষ্টিয়া কোর্ট স্টেশন", col: "#e8edf2" },
+        { x: -93, z: 93, name: "চৌড়হাস মোড়", col: "#80ed99" },
+        { x: -31, z: 31, name: "পাঁচ রাস্তার মোড়", col: "#80ed99" },
+        { x: -31, z: 93, name: "মজমপুর গেট", col: "#2eff8a" },
+        { x: -51, z: -51, name: "কুষ্টিয়া ইসলামিয়া কলেজ (থানাপাড়া)", col: "#a7e8bd" },
+        { x: -11, z: -73, name: "কুষ্টিয়া জিলা স্কুল", col: "#ffc53d" },
+        { x: 135, z: 73, name: "লালন শাহের মাজার (ছেঁউড়িয়া)", col: "#2eff8a" },
+        { x: 124, z: 93, name: "লালন শাহ সড়ক", col: "#ffd23f" },
+        { x: 31, z: 160, name: "হরিপুর", col: "#4cc9f0" },
+        { x: -98.6, z: -113, name: "আকাশের গাড়ি", col: "#ffd23f" }
       ];
       var bigMapState = { open: false, zoom: 1, cx: 31, cz: 31 };
       var bigCv = document.getElementById("bigMap");
@@ -7975,6 +8794,8 @@
         g.fillRect(X(-290), Z(182), 580 * u, 32 * u);
         g.fillStyle = "#8a8f98";
         g.fillRect(X(25.5), Z(167), 11 * u, 30 * u);
+        g.fillStyle = "#2b6fd6";
+        g.fillRect(X(182), Z(-202), 36 * u, 404 * u);
         // গোল রিং রোড
         g.strokeStyle = "#565d6e"; g.lineWidth = 16 * u;
         g.beginPath(); g.arc(X(0), Z(0), 166 * u, 0, 6.29); g.stroke();
@@ -8010,6 +8831,13 @@
           g.stroke();
         });
         g.setLineDash([]);
+        // রেললাইন (ড্যাশ দাগ) আর চৌড়হাস / পাঁচ রাস্তার মোড়ের গোল
+        g.strokeStyle = "#e8edf2"; g.lineWidth = 3.2 * u; g.setLineDash([10 * u, 7 * u]);
+        g.beginPath(); g.moveTo(X(-176), Z(-20)); g.lineTo(X(-20), Z(-176)); g.stroke();
+        g.setLineDash([]);
+        g.strokeStyle = "#ffd23f"; g.lineWidth = 2.6 * u;
+        g.beginPath(); g.arc(X(-93), Z(93), 11.5 * u, 0, 6.29); g.stroke();
+        g.beginPath(); g.arc(X(-31), Z(31), 10.5 * u, 0, 6.29); g.stroke();
         // ট্রাফিক লাইটের হাল: বাম বিন্দুটা পূর্ব-পশ্চিমের, ডানটা উত্তর-দক্ষিণের
         var ls = lightState(t || 0);
         function sigCol(s) { return s === "g" ? "#2eff8a" : s === "y" ? "#ffc53d" : "#ff2e4d"; }
@@ -8190,7 +9018,16 @@
         { x: -26.5, z: -11, name: "কুষ্টিয়া পৌরসভা ভবনের সামনে" },
         { x: 11, z: -51, name: "গ্যারেজ (মাঝখানেরটা)" },
         { x: 51, z: 51, name: "গ্যারেজ (উত্তর-পূর্বেরটা)" },
-        { x: -73, z: -51, name: "গ্যারেজ (পশ্চিমেরটা)" }
+        { x: -73, z: -51, name: "গ্যারেজ (পশ্চিমেরটা)" },
+        { x: -93, z: 86, name: "চৌড়হাস মোড়" },
+        { x: -62, z: -104, name: "কুষ্টিয়া কোর্ট স্টেশন" },
+        { x: 0, z: -31, name: "এন এস রোড" },
+        { x: 31, z: -14, name: "বড় বাজার" },
+        { x: -31, z: 86, name: "মজমপুর গেট" },
+        { x: -31, z: 24, name: "পাঁচ রাস্তার মোড়" },
+        { x: 135, z: 88, name: "লালন শাহের মাজার (ছেঁউড়িয়া)" },
+        { x: 31, z: 160, name: "হরিপুর ব্রিজের মুখ" },
+        { x: -40, z: -51, name: "থানাপাড়া (ইসলামিয়া কলেজ)" }
       ];
       function mDistTo(tx, tz) { return Math.hypot(tx - player.position.x, tz - player.position.z); }
       function mTimeFor(d) { return clamp(Math.round(d / 3.2), 75, 300); }
