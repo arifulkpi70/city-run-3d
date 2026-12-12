@@ -7897,7 +7897,11 @@
         }
         var px = driving ? driving.mesh.position.x : player.position.x;
         var pz = driving ? driving.mesh.position.z : player.position.z;
-        var hd = driving ? driving.heading : playerState.heading;
+        // গাড়ির heading-এর সামনের দিক পায়ে হাঁটার heading-এর ঠিক উল্টো
+        // (গাড়ি এগোয় -sin/-cos ধরে, মানুষ sin/cos ধরে) — তাই গাড়িতে
+        // থাকলে অর্ধেক ঘূর্ণন যোগ না করলে ত্রিভুজের এক কোণা (ডগা) পেছন
+        // দিকে আর দুই কোণা সামনে থাকত। এতে ডগা সবসময় চলার দিকেই থাকে।
+        var hd = driving ? driving.heading + Math.PI : playerState.heading;
         mm.save();
         mm.translate(mx(px), mz(pz));
         mm.rotate(Math.PI - hd);
@@ -8047,7 +8051,9 @@
         // খেলোয়াড়ের অবস্থান
         var px2 = driving ? driving.mesh.position.x : player.position.x;
         var pz2 = driving ? driving.mesh.position.z : player.position.z;
-        var hd = driving ? driving.heading : playerState.heading;
+        // মিনিম্যাপের মতোই: গাড়ির heading উল্টো নিয়মে, তাই +PI —
+        // নইলে বড় ম্যাপেও ত্রিভুজের ডগা পেছন দিকে মুখ করে থাকত
+        var hd = driving ? driving.heading + Math.PI : playerState.heading;
         g.save();
         g.translate(X(px2), Z(pz2));
         g.rotate(Math.PI - hd);
