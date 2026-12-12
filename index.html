@@ -213,28 +213,35 @@
       .touchOnly { display: none; }
       body.touch .touchOnly { display: block; }
 
-      /* ---------- ফোনে ল্যান্ডস্কেপ: খাড়া (পোর্ট্রেট) ধরে থাকলে
-         ঘোরানোর নির্দেশ; আড়াআড়ি (ল্যান্ডস্কেপ) হলে চওড়া স্ক্রিনে
-         দুই পাশে কন্ট্রোল, মাঝখানটা পুরো গেমের জন্য খালি।
-         কম্পিউটার/ল্যাপটপে এর কিছুই আসে না — সেখানে আগের মতোই ---------- */
-      #rotatePrompt {
-        position: fixed; inset: 0; z-index: 60; display: none;
-        flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-        background: rgba(10, 6, 24, .93); color: #fff; text-align: center; padding: 24px;
+      /* ---------- ফোন / ট্যাবলেট ব্লক: এই গেম শুধু ল্যাপটপ / পিসিতে
+         খেলা যাবে। ফোন বা ট্যাবলেটে খুললে পুরো স্ক্রিনে এই পর্দাটাই
+         থাকবে — স্টার্ট বাটন, HUD, জয়স্টিক কিছুই দেখা/ছোঁয়া যাবে না,
+         আর গেমও পেছনে শুরু হবে না (bootGame-ই চালানো হয় না)।
+         ল্যাপটপ / পিসিতে (টাচস্ক্রিন হলেও) এর কিছুই আসে না। ---------- */
+      #phoneBlock {
+        position: fixed; inset: 0; z-index: 999; display: none;
+        flex-direction: column; align-items: center; justify-content: center;
+        background: radial-gradient(120% 90% at 50% 0%, #3d2b63 0%, #1b1030 58%, #120826 100%);
+        color: #fff; text-align: center;
+        padding: 24px 20px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
-      #rotatePrompt .rpIcon { animation: rpTurn 1.8s ease-in-out infinite; }
-      @keyframes rpTurn {
-        0%, 25% { transform: rotate(0deg); }
-        60%, 100% { transform: rotate(90deg); }
+      body.phoneBlocked #phoneBlock { display: flex; }
+      body.phoneBlocked #hud, body.phoneBlocked #touchUI,
+      body.phoneBlocked .cardWrap, body.phoneBlocked #bigMapWrap,
+      body.phoneBlocked #shopWrap { display: none !important; }
+      #phoneBlock .pbCard {
+        width: min(92vw, 430px); padding: 30px 24px 26px; border-radius: 20px;
+        background: rgba(22, 12, 44, 0.88); border: 1px solid rgba(255,255,255,.2);
+        box-shadow: 0 18px 50px rgba(0,0,0,.5);
       }
-      @media (prefers-reduced-motion: reduce) { #rotatePrompt .rpIcon { animation: none; } }
-      #rotatePrompt .rpTitle { font-size: 21px; font-weight: 800; }
-      #rotatePrompt .rpText { font-size: 15px; color: #cfc4e8; max-width: 300px; line-height: 1.55; }
-      /* খাড়া করে খেলার কোনো উপায় নেই — আড়াআড়ি না করা পর্যন্ত
-         এই পর্দাটাই থাকবে, গেমও থেমে থাকবে (frame()-এ pause) */
-      @media (orientation: portrait) and (max-width: 700px) {
-        body.touch #rotatePrompt { display: flex; }
+      #phoneBlock .pbGame {
+        font-family: "Archivo", "Hind Siliguri", sans-serif; font-weight: 800; font-size: 19px;
+        background: linear-gradient(90deg, #ffd23f, #ff5d8f, #19d3c5);
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
       }
+      #phoneBlock .pbIcon { font-size: 58px; line-height: 1.15; margin: 14px 0 4px; }
+      #phoneBlock .pbTitle { font-size: clamp(21px, 6vw, 26px); font-weight: 800; line-height: 1.35; }
+      #phoneBlock .pbText { margin-top: 10px; font-size: 16px; color: #cfc4e8; line-height: 1.6; }
       @media (orientation: landscape) and (max-height: 540px) {
         #hud { font-size: 12.5px; padding: 8px 10px; }
         #minimap { width: 92px; height: 92px; }
@@ -423,16 +430,60 @@
       </div>
     </div>
 
-    <div id="rotatePrompt" role="dialog" aria-label="ফোন ঘোরানোর নির্দেশ">
-      <svg class="rpIcon" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
-        <rect x="24" y="10" width="24" height="44" rx="5" fill="none" stroke="#7dfce9" stroke-width="3.5"/>
-        <line x1="31" y1="47" x2="41" y2="47" stroke="#7dfce9" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M52 14a14 14 0 0 1 6 10" fill="none" stroke="#ff8fb8" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M60 17l-1.5 8L51 22.5z" fill="#ff8fb8"/>
-      </svg>
-      <div class="rpTitle">ফোনটা আড়াআড়ি করে ধরো</div>
-      <div class="rpText">খাড়া করে ধরে এই গেম খেলা যাবে না। ফোনটা আড়াআড়ি (ল্যান্ডস্কেপ) করে ধরলেই খেলা শুরু হবে — দুই পাশে কন্ট্রোল থাকবে, মাঝখানে পুরো রাস্তা পরিষ্কার দেখা যাবে।</div>
+    <div id="phoneBlock" role="dialog" aria-modal="true" aria-hidden="true" aria-label="ফোনে এই গেম খেলা যাবে না">
+      <div class="pbCard">
+        <div class="pbGame">কুষ্টিয়া সিটি রান 3D</div>
+        <div class="pbIcon" aria-hidden="true">📵</div>
+        <div class="pbTitle">এই গেমটা শুধু ল্যাপটপ / পিসিতে খেলা যাবে</div>
+        <div class="pbText">ফোনে খেলা যাবে না। ল্যাপটপ বা কম্পিউটার থেকে এই লিংকটা খোলো, তাহলেই খেলতে পারবে।</div>
+      </div>
     </div>
+    <script>
+      /*PHONE-GATE-START*/
+      (function () {
+        "use strict";
+        /* ফোন / ট্যাবলেট কিনা বোঝার নিয়ম:
+           - মোবাইল / ট্যাবলেটের user-agent (Android, iPhone, iPad ইত্যাদি), অথবা
+           - iPad-এর ডেস্কটপ-ভান করা UA (MacIntel + অনেক টাচ পয়েন্ট), অথবা
+           - মোটা পয়েন্টার (আঙুল) + হোভার নেই + ছোট স্ক্রিন।
+           টাচস্ক্রিন ল্যাপটপ / পিসিতে প্রধান পয়েন্টার মাউস (fine) আর
+           হোভার থাকে, স্ক্রিনও বড় — তাই সেখানে ব্লক হবে না, আগের
+           মতোই কিবোর্ড-মাউসে খেলা যাবে। */
+        function isPhoneOrTablet() {
+          var ua = navigator.userAgent || "";
+          if (/Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet/i.test(ua)) return true;
+          if (navigator.userAgentData && navigator.userAgentData.mobile) return true;
+          if (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) return true;
+          var coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+          var noHover = !!(window.matchMedia && window.matchMedia("(hover: none)").matches);
+          var touch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+          var screenMax = 0;
+          try { screenMax = Math.max(screen.width || 0, screen.height || 0); } catch (e) {}
+          var viewMax = Math.max(window.innerWidth || 0, window.innerHeight || 0);
+          var smallScreen = screenMax > 0 ? screenMax < 1024 : viewMax < 1024;
+          return !!(coarse && noHover && touch && smallScreen);
+        }
+        function applyPhoneGate() {
+          var blocked = isPhoneOrTablet();
+          document.body.classList.toggle("phoneBlocked", blocked);
+          var el = document.getElementById("phoneBlock");
+          if (el) el.setAttribute("aria-hidden", blocked ? "false" : "true");
+          return blocked;
+        }
+        window.__isPhoneBlocked = isPhoneOrTablet;
+        window.__applyPhoneGate = applyPhoneGate;
+        applyPhoneGate();
+        /* ফোন ঘোরালে / স্ক্রিনের মাপ বদলালেও ব্লক থেকে যাবে */
+        window.addEventListener("resize", applyPhoneGate);
+        window.addEventListener("orientationchange", function () {
+          applyPhoneGate();
+          setTimeout(applyPhoneGate, 60);
+          setTimeout(applyPhoneGate, 350);
+        });
+        if (window.visualViewport) window.visualViewport.addEventListener("resize", applyPhoneGate);
+      })();
+      /*PHONE-GATE-END*/
+    </script>
 
     <div class="cardWrap" id="startCard">
       <div class="card">
@@ -11073,12 +11124,14 @@
         requestAnimationFrame(frame);
         var dt = Math.min(clock.getDelta(), 0.05);
         var t = clock.elapsedTime;
-        // ফোন খাড়া (পোর্ট্রেট) ধরে থাকলে খেলা যাবে না: ঘোরানোর
-        // পর্দা দেখায় আর গেম থেমে থাকে; আড়াআড়ি করলেই আবার চলে
-        var portraitBlocked = document.body.classList.contains("touch") &&
-          window.innerWidth <= 700 && window.innerHeight > window.innerWidth;
+        // ফোন / ট্যাবলেটে ব্লক থাকলে গেম একদম থেমে থাকে: আপডেটও
+        // নয়, রেন্ডারও নয়, গানও বন্ধ — শুধু ব্লকের পর্দাটাই দেখা যায়
+        if (document.body.classList.contains("phoneBlocked")) {
+          try { var cs = curSong(); if (cs && !cs.paused) cs.pause(); } catch (e) {}
+          return;
+        }
         try {
-          if (state === "play" && !portraitBlocked) {
+          if (state === "play") {
             if (thrown) updateThrown(dt); else if (boarding) updateBoarding(dt); else if (driving) updateCar(dt); else updatePlayer(dt);
             // ফোনে: গাড়িতে উঠলেই ড্রাইভিং বাটনের সেট, নামলেই হাঁটার সেট
             document.body.classList.toggle("driving", !!driving);
@@ -11097,8 +11150,8 @@
           }
           if (state !== "play") { donateBox.classList.remove("show"); setCarBtn(""); }
           if (!IS_TOUCH || mmTick % 3 === 0) updateAim(t);
-          updateWorld(portraitBlocked ? 0 : dt, t);
-          updateCamera(portraitBlocked ? 0 : dt, t);
+          updateWorld(dt, t);
+          updateCamera(dt, t);
           mmTick++;
           if (mmTick % (IS_TOUCH ? 4 : 2) === 0) drawMinimap();
           if (bigMapState.open && (mmTick & 1) === 0) drawBigMap(t);
@@ -11118,10 +11171,22 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
       }
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", bootGame);
-      } else {
+      /* ফোন / ট্যাবলেটে গেম শুরুই হয় না — ব্লকের পর্দাটাই থাকে।
+         কোনোভাবে পরে ডিভাইসটা ল্যাপটপ / পিসি হিসেবে ধরা পড়লে
+         (যেমন ব্রাউজারের মাপ বদলালে) তখন একবার বুট হয়ে যাবে। */
+      var gameBooted = false;
+      function maybeBootGame() {
+        if (gameBooted) return;
+        if (window.__applyPhoneGate && window.__applyPhoneGate()) return;
+        gameBooted = true;
         bootGame();
+      }
+      window.addEventListener("resize", maybeBootGame);
+      window.addEventListener("orientationchange", maybeBootGame);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", maybeBootGame);
+      } else {
+        maybeBootGame();
       }
     </script>
 </body>
