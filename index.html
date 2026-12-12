@@ -441,7 +441,6 @@
         <p style="margin:2px 0 10px;font-size:15px;line-height:1.55;opacity:.92">গুগল ম্যাপের আসল কুষ্টিয়া শহর — কলেজ মোড়, এন এস রোড, কোর্ট স্টেশন, মজমপুর, চৌড়হাস মোড়, গড়াই নদী আর লালন শাহের মাজার ঘুরে দেখো! আকাশ টাওয়ারের পাশে আছে আকাশের ছবি-নামওয়ালা বিশেষ গাড়ি।</p>
         <button class="bigbtn" id="btnContinue" type="button" style="display:none">আগের খেলা চালিয়ে যাও</button>
         <button class="bigbtn" id="btnStart" type="button">নতুন খেলা শুরু করো</button>
-        <button class="bigbtn" id="btnRagTest" type="button" style="min-height:44px;font-size:16px;background:linear-gradient(90deg,#0e5c3a,#1d9e75);box-shadow:0 6px 18px rgba(14,92,58,.45)">🔊 রাগ করলা সাউন্ড টেস্ট</button>
         <p id="saveInfo" style="display:none"></p>
         <input id="nameInput" type="text" maxlength="20" placeholder="তোমার নাম লেখো" autocomplete="off" />
         <div class="charLabel">ক্যারেক্টার বেছে নাও — যেটা নেবে, সেটা নিয়েই খেলবে</div>
@@ -9306,15 +9305,6 @@
       optBoy.addEventListener("click", function () { selectedGender = "boy"; refreshCharPick(); });
       optGirl.addEventListener("click", function () { selectedGender = "girl"; refreshCharPick(); });
       document.getElementById("btnStart").addEventListener("click", startGame);
-      // স্টার্ট স্ক্রিনের সাউন্ড টেস্ট: চাপলেই "রাগ করলা?" বাজবে —
-      // খেলা শুরুর আগেই শুনে নেওয়া যায় সাউন্ড ঠিক আছে কিনা
-      var btnRagTest = document.getElementById("btnRagTest");
-      btnRagTest.addEventListener("click", function () {
-        audio();
-        playRagKorla(true);
-        btnRagTest.textContent = "🔊 বাজছে… রাগ করলা?";
-        setTimeout(function () { btnRagTest.textContent = "🔊 রাগ করলা সাউন্ড টেস্ট"; }, 1600);
-      });
       document.getElementById("nameInput").addEventListener("keydown", function (e) {
         e.stopPropagation();
         if (e.code === "Enter") menuEnter();
