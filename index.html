@@ -441,6 +441,7 @@
         <p style="margin:2px 0 10px;font-size:15px;line-height:1.55;opacity:.92">গুগল ম্যাপের আসল কুষ্টিয়া শহর — কলেজ মোড়, এন এস রোড, কোর্ট স্টেশন, মজমপুর, চৌড়হাস মোড়, গড়াই নদী আর লালন শাহের মাজার ঘুরে দেখো! আকাশ টাওয়ারের পাশে আছে আকাশের ছবি-নামওয়ালা বিশেষ গাড়ি।</p>
         <button class="bigbtn" id="btnContinue" type="button" style="display:none">আগের খেলা চালিয়ে যাও</button>
         <button class="bigbtn" id="btnStart" type="button">নতুন খেলা শুরু করো</button>
+        <button class="bigbtn" id="btnRagTest" type="button" style="min-height:44px;font-size:16px;background:linear-gradient(90deg,#0e5c3a,#1d9e75);box-shadow:0 6px 18px rgba(14,92,58,.45)">🔊 রাগ করলা সাউন্ড টেস্ট</button>
         <p id="saveInfo" style="display:none"></p>
         <input id="nameInput" type="text" maxlength="20" placeholder="তোমার নাম লেখো" autocomplete="off" />
         <div class="charLabel">ক্যারেক্টার বেছে নাও — যেটা নেবে, সেটা নিয়েই খেলবে</div>
@@ -657,6 +658,8 @@
       }
 
       var colliders = []; // {minX,maxX,minZ,maxZ}
+      var trainState = null;   // কোর্ট স্টেশনের ট্রেন (buildKushtia বসায়, updateTrain চালায়)
+      var crossingUnits = [];  // লেভেল ক্রসিংয়ের ব্যারিয়ার আর্ম + লাল বাতি
 
       function addCollider(cx, cz, w, d, topY) {
         // topY দেওয়া থাকলে (যেমন ওভারব্রিজের নিচের খুঁটি) যার পা ওই
@@ -4463,9 +4466,9 @@
         bg3.fillStyle = "#4a3b2c"; bg3.fillRect(4, 26, 56, 12);
         var ballastTex = new THREE.CanvasTexture(ballastC);
         ballastTex.wrapS = ballastTex.wrapT = THREE.RepeatWrapping;
-        ballastTex.repeat.set(1, 90);
+        ballastTex.repeat.set(1, 140);
         ballastTex.colorSpace = THREE.SRGBColorSpace;
-        var ballast = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.22, 232),
+        var ballast = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.22, 360),
           new THREE.MeshStandardMaterial({ map: ballastTex, roughness: 1 }));
         ballast.position.set(-98, 0.11, -98);
         ballast.rotation.y = railRy;
@@ -4473,7 +4476,7 @@
         scene.add(ballast);
         var railM = new THREE.MeshStandardMaterial({ color: 0xb8c0c8, roughness: 0.25, metalness: 0.9 });
         [-0.75, 0.75].forEach(function (off) {
-          var rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 232), railM);
+          var rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 360), railM);
           rail.position.set(-98 + off * 0.7071, 0.3, -98 + off * 0.7071);
           rail.rotation.y = railRy;
           scene.add(rail);
@@ -4495,13 +4498,21 @@
           for (var ai = 0; ai < 8; ai++) { ag.fillStyle = ai % 2 ? "#f4f1e8" : "#d7263d"; ag.fillRect(ai * 32, 0, 32, 32); }
           var armTex = new THREE.CanvasTexture(armC);
           armTex.colorSpace = THREE.SRGBColorSpace;
+          var armPivot = new THREE.Group();
+          armPivot.position.set(0, 3.55, 0);
           var arm = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.28, 0.1),
             new THREE.MeshStandardMaterial({ map: armTex, roughness: 0.6 }));
-          arm.position.set(2.2, 3.6, 0); arm.rotation.z = 1.05; // তোলা অবস্থায় — রাস্তা খোলা
-          grp.add(arm);
+          arm.position.set(2.2, 0, 0);
+          armPivot.add(arm);
+          var counterW = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.55, 0.3), poleM);
+          counterW.position.set(-0.85, 0, 0);
+          armPivot.add(counterW);
+          armPivot.rotation.z = 1.06; // তোলা অবস্থায় — রাস্তা খোলা; ট্রেন এলে updateTrain নামায়
+          grp.add(armPivot);
           grp.position.set(x, 0.3, z); grp.rotation.y = ry;
           scene.add(grp);
           addCollider(x, z, 0.6, 0.6);
+          crossingUnits.push({ pivot: armPivot, lamp: lamp });
         }
         levelCrossing(-83.5, -100.5, -Math.PI / 2);
         levelCrossing(-100.5, -83.5, Math.PI);
@@ -4509,7 +4520,7 @@
 
         /* ----- কুষ্টিয়া কোর্ট স্টেশন: প্ল্যাটফর্ম, স্টেশন ভবন আর
            প্ল্যাটফর্মে দাঁড়ানো ট্রেন ----- */
-        var plat = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.85, 34),
+        var plat = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.85, 56),
           new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.95 }));
         plat.position.set(-68.75, 0.42, -120.75);
         plat.rotation.y = railRy;
@@ -4534,51 +4545,380 @@
         stGrp.rotation.y = -Math.PI * 0.75;
         scene.add(stGrp);
         addCollider(-64.6, -116.6, 11, 11);
-        // ট্রেন: ইঞ্জিন + তিনটা বগি, প্ল্যাটফর্মের পাশে দাঁড়ানো
-        var train = new THREE.Group();
-        var locoM = new THREE.MeshStandardMaterial({ color: 0x1d6fb8, roughness: 0.45, metalness: 0.3 });
-        var coachM = new THREE.MeshStandardMaterial({ color: 0x2a9d8f, roughness: 0.5, metalness: 0.25 });
-        var coachStripeM = new THREE.MeshStandardMaterial({ color: 0xffd23f, roughness: 0.5 });
-        var winM = new THREE.MeshStandardMaterial({ color: 0x18283c, roughness: 0.25, metalness: 0.4 });
-        function trainCar(zPos, isLoco) {
-          var car = new THREE.Group();
-          var body = new THREE.Mesh(new THREE.BoxGeometry(2.9, 2.9, isLoco ? 11 : 12.5), isLoco ? locoM : coachM);
-          body.position.y = 2.15; body.castShadow = true; car.add(body);
-          var stripe = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.55, isLoco ? 11 : 12.5), coachStripeM);
-          stripe.position.y = 1.15; car.add(stripe);
-          var winBand = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.95, (isLoco ? 11 : 12.5) - 1.6), winM);
-          winBand.position.y = 2.75; car.add(winBand);
-          var roof2 = new THREE.Mesh(new THREE.BoxGeometry(3.05, 0.3, (isLoco ? 11 : 12.5) + 0.3),
-            new THREE.MeshStandardMaterial({ color: 0x565d6e, roughness: 0.7 }));
-          roof2.position.y = 3.75; car.add(roof2);
-          if (isLoco) {
-            var cab = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.1, 2.6), locoM);
-            cab.position.set(0, 4.2, 3.4); car.add(cab);
-            var lamp2 = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 8),
-              new THREE.MeshBasicMaterial({ color: 0xfff2c0 }));
-            lamp2.position.set(0, 2.6, -5.65); car.add(lamp2);
-          }
-          [-4.2, 4.2].forEach(function (wz) {
-            [-1.05, 1.05].forEach(function (wx) {
-              var wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.24, 12),
-                new THREE.MeshStandardMaterial({ color: 0x1c1f26, roughness: 0.6, metalness: 0.5 }));
-              wheel.rotation.z = Math.PI / 2;
-              wheel.position.set(wx, 0.52, wz);
-              car.add(wheel);
+        /* ----- বাংলাদেশ রেলওয়ের ট্রেন: WDM ডিজেল লোকো + ৫টা আন্তঃনগর
+           কোচ — সুন্দরবন এক্সপ্রেস। ট্রেনটা কোর্ট স্টেশনে থামে, হর্ন
+           দিয়ে ছাড়ে, কিছুক্ষণ পর উল্টো দিক থেকে আরেকটা এসে থামে;
+           চলাচলের হিসাব updateTrain()-এ। লোকোর মুখ স্থানীয় +Z দিকে,
+           কোচগুলো পেছনে -Z ধরে সাজানো। ----- */
+        var trGreen = new THREE.MeshStandardMaterial({ color: 0x0d6e3f, roughness: 0.42, metalness: 0.25 });
+        var trGreenDark = new THREE.MeshStandardMaterial({ color: 0x084c2a, roughness: 0.5, metalness: 0.2 });
+        var trRed = new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: 0.45, metalness: 0.15 });
+        var trRoofM = new THREE.MeshStandardMaterial({ color: 0x8b939c, roughness: 0.65, metalness: 0.35 });
+        var trDark = new THREE.MeshStandardMaterial({ color: 0x22262c, roughness: 0.7, metalness: 0.45 });
+        var trGlass = new THREE.MeshStandardMaterial({ color: 0x1b3247, roughness: 0.12, metalness: 0.55 });
+        var trSteel = new THREE.MeshStandardMaterial({ color: 0xc7ced6, roughness: 0.3, metalness: 0.85 });
+        var trLampM = new THREE.MeshBasicMaterial({ color: 0xfff3c4 });
+        var trTailM = new THREE.MeshBasicMaterial({ color: 0xff2e4d });
+        var geoCache = {};
+        function boxGeo(w, h, d) {
+          var k = w + "," + h + "," + d;
+          if (!geoCache[k]) geoCache[k] = new THREE.BoxGeometry(w, h, d);
+          return geoCache[k];
+        }
+        function tBox(parent, w, h, d, mat, x, y, z) {
+          var m = new THREE.Mesh(boxGeo(w, h, d), mat);
+          m.position.set(x, y, z);
+          parent.add(m);
+          return m;
+        }
+        function tCyl(parent, r1, r2, h, mat, x, y, z, seg) {
+          var m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg || 12), mat);
+          m.position.set(x, y, z);
+          parent.add(m);
+          return m;
+        }
+        // বগি (bogie): ফ্রেম, পাশের ফ্রেম, অ্যাক্সেল আর চাকা — কোচে
+        // ২ অ্যাক্সেল, লোকোতে ৩ অ্যাক্সেল (Co-Co)
+        var trWheels = [];
+        var wheelGeo = new THREE.CylinderGeometry(0.5, 0.5, 0.2, 16);
+        wheelGeo.rotateZ(Math.PI / 2);
+        var locoWheelGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.22, 16);
+        locoWheelGeo.rotateZ(Math.PI / 2);
+        function bogie(parent, z, axles, isLoco) {
+          var g = new THREE.Group();
+          g.position.set(0, 0, z);
+          parent.add(g);
+          var blen = axles === 3 ? 3.7 : 3.0;
+          var wy = isLoco ? 0.55 : 0.5;
+          tBox(g, 2.1, 0.4, blen, trDark, 0, 0.82, 0);
+          [-1.02, 1.02].forEach(function (sx) {
+            tBox(g, 0.16, 0.6, blen, trDark, sx, 0.52, 0);
+          });
+          var offs = axles === 3 ? [-1.3, 0, 1.3] : [-0.98, 0.98];
+          offs.forEach(function (oz) {
+            var axle = tCyl(g, 0.09, 0.09, 1.7, trSteel, 0, wy, oz, 8);
+            axle.rotation.z = Math.PI / 2;
+            [-0.78, 0.78].forEach(function (wx) {
+              var w = new THREE.Mesh(isLoco ? locoWheelGeo : wheelGeo, trDark);
+              w.position.set(wx, wy, oz);
+              g.add(w);
+              trWheels.push(w);
+            });
+            [-1.02, 1.02].forEach(function (sx) {
+              tBox(g, 0.2, 0.34, 0.5, trSteel, sx, 0.86, oz); // জার্নাল বাক্স
             });
           });
-          car.position.z = zPos;
-          train.add(car);
+          return g;
         }
-        trainCar(-13, true);
-        trainCar(0, false);
-        trainCar(13, false);
+        // কোচের পাশের পুরো ছবি এক ক্যানভাসে: ক্রিম-সবুজ লিভারি, লাল
+        // স্ট্রাইপ, জানালার সারি, দুই মাথায় দরজা, "বাংলাদেশ রেলওয়ে",
+        // নামের বোর্ড আর শ্রেণির বোর্ড
+        function coachSideTex(cls, num) {
+          var c = document.createElement("canvas"); c.width = 1024; c.height = 256;
+          var g = c.getContext("2d");
+          g.fillStyle = "#f2ead8"; g.fillRect(0, 0, 1024, 118);
+          g.fillStyle = "#0d6e3f"; g.fillRect(0, 118, 1024, 138);
+          g.fillStyle = "#ffffff"; g.fillRect(0, 104, 1024, 6);
+          g.fillStyle = "#c8102e"; g.fillRect(0, 110, 1024, 12);
+          g.fillStyle = "#22262c"; g.fillRect(0, 240, 1024, 16);
+          for (var i = 0; i < 9; i++) {
+            var wx = 158 + i * 79;
+            g.fillStyle = "#3a4149"; g.fillRect(wx - 4, 30, 68, 72);
+            var gr = g.createLinearGradient(wx, 34, wx + 60, 98);
+            gr.addColorStop(0, "#8fc3dd"); gr.addColorStop(0.45, "#2c4a63"); gr.addColorStop(1, "#16283c");
+            g.fillStyle = gr; g.fillRect(wx, 34, 60, 64);
+            g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(wx + 6, 34, 12, 64);
+            g.fillStyle = "#3a4149"; g.fillRect(wx + 28, 34, 4, 64);
+          }
+          [30, 918].forEach(function (dx) {
+            g.strokeStyle = "#084c2a"; g.lineWidth = 5; g.strokeRect(dx, 26, 76, 214);
+            g.fillStyle = "#2c4a63"; g.fillRect(dx + 12, 38, 52, 58);
+            g.fillStyle = "#c7ced6"; g.fillRect(dx + 60, 128, 8, 26);
+            g.fillStyle = "#ffd23f"; g.fillRect(dx, 26, 76, 8);
+          });
+          g.fillStyle = "#083d24"; g.fillRect(332, 2, 360, 26);
+          g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle";
+          g.font = "700 24px 'Hind Siliguri', sans-serif";
+          g.fillText("সুন্দরবন এক্সপ্রেস", 512, 16);
+          g.font = "800 56px 'Hind Siliguri', sans-serif";
+          g.fillText("বাংলাদেশ রেলওয়ে", 512, 168);
+          g.font = "700 25px 'Hind Siliguri', sans-serif"; g.fillStyle = "#ffd23f";
+          g.fillText("B A N G L A D E S H   R A I L W A Y", 512, 214);
+          g.fillStyle = "#ffffff"; g.fillRect(122, 140, 156, 40);
+          g.fillStyle = "#0d6e3f";
+          var cfs = 30;
+          g.font = "800 " + cfs + "px 'Hind Siliguri', sans-serif";
+          while (g.measureText(cls).width > 144 && cfs > 18) { cfs -= 2; g.font = "800 " + cfs + "px 'Hind Siliguri', sans-serif"; }
+          g.fillText(cls, 200, 161);
+          g.fillStyle = "#ffffff"; g.font = "700 28px 'Hind Siliguri', sans-serif";
+          g.fillText(num, 845, 161);
+          var t = new THREE.CanvasTexture(c);
+          t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+          return t;
+        }
+        var coachTexSnigdha = coachSideTex("স্নিগ্ধা", "৯৩২৪");
+        var coachTexShovon = coachSideTex("শোভন চেয়ার", "৯৩৫১");
+        function coach(zPos, tex, isLast) {
+          var g = new THREE.Group();
+          g.position.z = zPos;
+          var body = tBox(g, 2.9, 2.75, 11, trGreen, 0, 2.42, 0);
+          body.castShadow = true;
+          var sideM = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, metalness: 0.15 });
+          [1, -1].forEach(function (sd) {
+            var p = new THREE.Mesh(new THREE.PlaneGeometry(11, 2.75), sideM);
+            p.position.set(sd * 1.462, 2.42, 0);
+            p.rotation.y = sd * Math.PI / 2;
+            g.add(p);
+          });
+          tBox(g, 3.02, 0.24, 11.25, trRoofM, 0, 3.92, 0);
+          tBox(g, 2.5, 0.18, 10.6, trRoofM, 0, 4.1, 0);
+          [-2.6, 2.6].forEach(function (az) {
+            tBox(g, 1.7, 0.32, 2.6, trSteel, 0, 4.3, az); // ছাদের এসি পড
+            tBox(g, 1.74, 0.1, 2.2, trDark, 0, 4.18, az);
+          });
+          tBox(g, 2.5, 0.5, 10.2, trDark, 0, 0.92, 0); // আন্ডারফ্রেম
+          [-1.15, 1.15].forEach(function (sx) {
+            tBox(g, 0.35, 0.55, 3.2, trDark, sx, 0.72, 0); // ব্যাটারি বাক্স
+          });
+          [-5.56, 5.56].forEach(function (ez) {
+            tBox(g, 1.5, 2.2, 0.18, trDark, 0, 2.35, ez); // গ্যাংওয়ে বেলো
+            tBox(g, 0.62, 0.8, 0.06, trGlass, 0, 2.95, ez + (ez > 0 ? 0.11 : -0.11));
+          });
+          if (isLast) {
+            [-0.95, 0.95].forEach(function (lx) {
+              var tl = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), trTailM);
+              tl.position.set(lx, 2.9, -5.62);
+              g.add(tl);
+            });
+          }
+          // দরজার নিচে সিঁড়ি, দুই পাশেই
+          [-4.9, 4.9].forEach(function (dz) {
+            [1, -1].forEach(function (sd) {
+              tBox(g, 0.34, 0.08, 0.85, trSteel, sd * 1.58, 0.78, dz);
+              tBox(g, 0.34, 0.08, 0.85, trSteel, sd * 1.66, 0.46, dz);
+            });
+          });
+          tBox(g, 0.3, 0.3, 0.85, trDark, 0, 1.0, 5.85); // কাপলার
+          bogie(g, -3.7, 2, false);
+          bogie(g, 3.7, 2, false);
+          return g;
+        }
+        // লোকোর গায়ের লেখা (স্বচ্ছ প্লেট): বাংলাদেশ রেলওয়ে + নম্বর
+        function locoPlateTex() {
+          var c = document.createElement("canvas"); c.width = 1024; c.height = 176;
+          var g = c.getContext("2d");
+          g.textAlign = "center"; g.textBaseline = "middle";
+          g.fillStyle = "#ffffff";
+          g.font = "800 82px 'Hind Siliguri', sans-serif";
+          g.fillText("বাংলাদেশ রেলওয়ে", 512, 58);
+          g.fillStyle = "#ffd23f";
+          g.font = "800 62px 'Hind Siliguri', sans-serif";
+          g.fillText("৬৫২৩", 512, 140);
+          var t = new THREE.CanvasTexture(c);
+          t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+          return t;
+        }
+        function locomotive(zPos) {
+          var g = new THREE.Group();
+          g.position.z = zPos;
+          tBox(g, 2.95, 0.35, 12.3, trDark, 0, 1.12, 0);          // ফ্রেম
+          tBox(g, 3.0, 0.12, 12.4, trGreenDark, 0, 1.36, 0);      // ওয়াকওয়ে ডেক
+          var hood = tBox(g, 2.25, 2.15, 7.4, trGreen, 0, 2.5, -2.15); // লং হুড
+          hood.castShadow = true;
+          tBox(g, 2.35, 0.14, 7.5, trRoofM, 0, 3.64, -2.15);
+          tBox(g, 2.31, 0.3, 7.44, trRed, 0, 1.74, -2.15);        // লাল স্ট্রাইপ
+          tBox(g, 2.31, 0.1, 7.44, whiteM, 0, 1.94, -2.15);       // সাদা স্ট্রাইপ
+          [1, -1].forEach(function (sd) {
+            tBox(g, 0.05, 1.05, 2.5, trDark, sd * 1.14, 2.78, -4.55); // রেডিয়েটর গ্রিল
+            tBox(g, 0.05, 0.8, 1.7, trGreenDark, sd * 1.14, 2.72, -0.4); // ইঞ্জিন দরজা
+          });
+          var plateM = new THREE.MeshStandardMaterial({ map: locoPlateTex(), transparent: true, roughness: 0.5 });
+          [1, -1].forEach(function (sd) {
+            var p = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.76), plateM);
+            p.position.set(sd * 1.145, 2.42, -1.55);
+            p.rotation.y = sd * Math.PI / 2;
+            g.add(p);
+          });
+          // ছাদের ফ্যান, এক্সহস্ট, হর্ন
+          [-3.4, -4.6, -5.5].forEach(function (fz) {
+            tCyl(g, 0.55, 0.55, 0.14, trRoofM, 0, 3.76, fz, 18);
+            tCyl(g, 0.2, 0.2, 0.2, trDark, 0, 3.8, fz, 12);
+          });
+          [-0.6, -1.5].forEach(function (ez) {
+            tCyl(g, 0.17, 0.2, 0.38, trDark, 0, 3.86, ez, 12);
+          });
+          tBox(g, 1.5, 0.34, 1.9, trGreenDark, 0, 3.82, 0.55);    // ডায়নামিক ব্রেক গ্রিড
+          var cab = tBox(g, 2.9, 2.75, 2.7, trGreen, 0, 2.72, 2.95); // ক্যাব
+          cab.castShadow = true;
+          tBox(g, 3.06, 0.18, 2.95, trRoofM, 0, 4.19, 2.95);
+          tBox(g, 2.94, 0.3, 2.74, trRed, 0, 1.74, 2.95);
+          tBox(g, 2.94, 0.1, 2.74, whiteM, 0, 1.94, 2.95);
+          [-0.68, 0.68].forEach(function (wx) {
+            tBox(g, 0.98, 0.88, 0.07, trGlass, wx, 3.38, 4.32);   // সামনের জানালা
+            tBox(g, 1.06, 0.08, 0.1, trDark, wx, 3.86, 4.32);
+          });
+          [1, -1].forEach(function (sd) {
+            tBox(g, 0.07, 0.82, 1.05, trGlass, sd * 1.46, 3.38, 3.15); // পাশের জানালা
+            tBox(g, 0.05, 1.9, 0.72, trGreenDark, sd * 1.46, 2.35, 2.05); // ক্যাবের দরজা
+            // ক্যাবে ওঠার সিঁড়ি
+            tBox(g, 0.4, 0.08, 0.8, trSteel, sd * 1.62, 1.05, 2.05);
+            tBox(g, 0.4, 0.08, 0.8, trSteel, sd * 1.72, 0.68, 2.05);
+            tBox(g, 0.4, 0.08, 0.8, trSteel, sd * 1.82, 0.32, 2.05);
+          });
+          [-0.42, 0.42].forEach(function (hx) {
+            var horn = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.62, 12),
+              new THREE.MeshStandardMaterial({ color: 0xc9a227, roughness: 0.35, metalness: 0.8 }));
+            horn.rotation.x = Math.PI / 2;
+            horn.position.set(hx, 4.42, 3.75);
+            g.add(horn);
+          });
+          var nose = tBox(g, 2.3, 1.25, 1.7, trGreen, 0, 2.04, 5.15); // শর্ট নোজ
+          nose.castShadow = true;
+          tBox(g, 2.36, 0.12, 1.76, trRoofM, 0, 2.72, 5.15);
+          tBox(g, 2.34, 0.3, 1.74, trRed, 0, 1.74, 5.15);
+          [-0.55, 0.55].forEach(function (lx) {
+            var hl = tCyl(g, 0.21, 0.24, 0.14, trDark, lx, 2.28, 6.02, 14);
+            hl.rotation.x = Math.PI / 2;
+            var lens = new THREE.Mesh(new THREE.CircleGeometry(0.17, 14), trLampM);
+            lens.position.set(lx, 2.28, 6.1);
+            g.add(lens);
+          });
+          var numTex = textTex("৬৫২৩", null, "#10243a", "#ffffff", "#ffd23f");
+          var numPlate = new THREE.Mesh(new THREE.PlaneGeometry(1.55, 0.3),
+            new THREE.MeshStandardMaterial({ map: numTex, roughness: 0.5 }));
+          numPlate.position.set(0, 2.86, 4.33);
+          g.add(numPlate);
+          tBox(g, 2.95, 0.52, 0.24, trRed, 0, 1.06, 6.18);        // বাফার বিম
+          [-1.05, 1.05].forEach(function (bx) {
+            var buf = tCyl(g, 0.17, 0.17, 0.34, trSteel, bx, 1.06, 6.42, 12);
+            buf.rotation.x = Math.PI / 2;
+          });
+          tBox(g, 0.34, 0.34, 0.7, trDark, 0, 1.0, 6.45);         // কাপলার
+          var pilot = tBox(g, 2.6, 0.95, 0.14, trDark, 0, 0.52, 6.02); // পাইলট
+          pilot.rotation.x = 0.62;
+          // হুডের পাশে হ্যান্ডরেল
+          [1, -1].forEach(function (sd) {
+            tBox(g, 0.045, 0.045, 7.7, trSteel, sd * 1.42, 2.28, -2.1);
+            for (var pi = 0; pi < 6; pi++) {
+              tBox(g, 0.045, 0.88, 0.045, trSteel, sd * 1.42, 1.85, -5.7 + pi * 1.44);
+            }
+            tBox(g, 0.045, 0.045, 1.8, trSteel, sd * 1.42, 2.28, 5.15);
+          });
+          tBox(g, 1.9, 0.85, 3.4, trDark, 0, 0.6, -0.2);          // ফুয়েল ট্যাংক
+          [1, -1].forEach(function (sd) {
+            var air = tCyl(g, 0.3, 0.3, 2.4, trSteel, sd * 1.12, 0.72, 2.6, 12);
+            air.rotation.x = Math.PI / 2;                          // এয়ার রিজার্ভার
+          });
+          [-0.95, 0.95].forEach(function (lx) {
+            var tl = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), trTailM);
+            tl.position.set(lx, 2.6, -6.18);
+            g.add(tl);
+          });
+          bogie(g, -3.95, 3, true);
+          bogie(g, 3.95, 3, true);
+          return g;
+        }
+        var train = new THREE.Group();
+        var TRAIN_HALF = 35.4;
+        train.add(locomotive(29.25));
+        train.add(coach(16.9, coachTexSnigdha, false));
+        train.add(coach(5.2, coachTexShovon, false));
+        train.add(coach(-6.5, coachTexShovon, false));
+        train.add(coach(-18.2, coachTexShovon, false));
+        train.add(coach(-29.9, coachTexSnigdha, true));
         train.position.set(-72, 0.32, -124);
         train.rotation.y = railRy;
         scene.add(train);
-        addCollider(-81.2, -114.8, 6, 6);
-        addCollider(-72, -124, 6, 6);
-        addCollider(-62.8, -133.2, 6, 6);
+
+        /* ----- প্ল্যাটফর্ম সাজ: ক্যানোপি, বেঞ্চ, বাতি, নামের বোর্ড আর
+           ট্রেনের অপেক্ষায় যাত্রী। platGrp-এর স্থানীয় +Z রেললাইন ধরে,
+           -X প্ল্যাটফর্মের দিকে (perp) ----- */
+        var platGrp = new THREE.Group();
+        platGrp.position.set(-72, 0, -124);
+        platGrp.rotation.y = railRy;
+        scene.add(platGrp);
+        tBox(platGrp, 0.45, 0.05, 56, whiteM, -2.15, 0.87, 0);     // প্ল্যাটফর্মের কিনারার দাগ
+        tBox(platGrp, 0.3, 0.05, 56, new THREE.MeshStandardMaterial({ color: 0xffd23f, roughness: 0.8 }), -2.62, 0.87, 0);
+        var canopyRoof = tBox(platGrp, 5.4, 0.14, 30, new THREE.MeshStandardMaterial({ color: 0x8c2b1d, roughness: 0.7 }), -5.9, 4.65, 0);
+        canopyRoof.castShadow = true;
+        canopyRoof.rotation.z = 0.05;
+        tBox(platGrp, 0.16, 0.55, 30, trGreen, -3.28, 4.32, 0);    // ক্যানোপির সামনের বিম
+        var beamC = document.createElement("canvas"); beamC.width = 1024; beamC.height = 56;
+        var beamG = beamC.getContext("2d");
+        beamG.fillStyle = "#0d6e3f"; beamG.fillRect(0, 0, 1024, 56);
+        beamG.fillStyle = "#ffffff"; beamG.textAlign = "center"; beamG.textBaseline = "middle";
+        beamG.font = "800 42px 'Hind Siliguri', sans-serif";
+        beamG.fillText("কুষ্টিয়া কোর্ট স্টেশন", 512, 30);
+        var beamTex = new THREE.CanvasTexture(beamC);
+        beamTex.colorSpace = THREE.SRGBColorSpace; beamTex.anisotropy = 4;
+        var beamSign = new THREE.Mesh(new THREE.PlaneGeometry(13, 0.52),
+          new THREE.MeshStandardMaterial({ map: beamTex, roughness: 0.55 }));
+        beamSign.position.set(-3.18, 4.32, 0);
+        beamSign.rotation.y = Math.PI / 2;
+        platGrp.add(beamSign);
+        for (var cpi = -14; cpi <= 14; cpi += 7) {
+          tCyl(platGrp, 0.09, 0.11, 3.8, poleM, -7.0, 2.75, cpi, 8);
+        }
+        [-10, 0, 10].forEach(function (bz) {
+          tBox(platGrp, 0.6, 0.1, 2.6, new THREE.MeshStandardMaterial({ color: 0x8a5a2b, roughness: 0.9 }), -5.6, 1.3, bz);
+          tBox(platGrp, 0.1, 0.55, 2.6, new THREE.MeshStandardMaterial({ color: 0x8a5a2b, roughness: 0.9 }), -5.95, 1.72, bz);
+          [-1.05, 1.05].forEach(function (lz) {
+            tBox(platGrp, 0.5, 0.45, 0.12, trDark, -5.6, 1.06, bz + lz);
+          });
+        });
+        [-19, 19].forEach(function (lz) {
+          tCyl(platGrp, 0.07, 0.09, 3.7, poleM, -4.0, 2.7, lz, 8);
+          tBox(platGrp, 1.1, 0.08, 0.08, poleM, -3.55, 4.5, lz);
+          var lampBall = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10),
+            new THREE.MeshBasicMaterial({ color: 0xffe9b0 }));
+          lampBall.position.set(-3.05, 4.4, lz);
+          platGrp.add(lampBall);
+        });
+        [-16, 16].forEach(function (sz) {
+          [-1.9, 1.9].forEach(function (pz) {
+            tCyl(platGrp, 0.06, 0.06, 1.9, poleM, -4.4, 1.8, sz + pz, 8);
+          });
+          var sTex = textTex("কুষ্টিয়া কোর্ট", "KUSHTIA COURT", "#0d2b45", "#ffffff", "#ffd23f");
+          var sMat = new THREE.MeshStandardMaterial({ map: sTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: sTex, emissiveIntensity: 0.35 });
+          [1, -1].forEach(function (sd) {
+            var sp = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.15), sMat);
+            sp.position.set(-4.4 + sd * 0.04, 2.8, sz);
+            sp.rotation.y = sd * Math.PI / 2;
+            platGrp.add(sp);
+          });
+        });
+        var trPassengers = [];
+        var passCols = [
+          [0xc0392b, 0x2c3e50, 0xc98a5e], [0x2471a3, 0x1b2631, 0xb87a52],
+          [0x7d3c98, 0x4a235a, 0xd9a066], [0x148f77, 0x212f3d, 0xc98a5e],
+          [0xd4820a, 0x5d4037, 0xa66a42], [0xecf0f1, 0x2e4053, 0xc98a5e],
+          [0x922b21, 0x17202a, 0xb87a52]
+        ];
+        var passSpots = [[-16, 4.5], [-9, 4.9], [-4, 4.3], [2, 4.7], [7, 4.4], [12, 5.0], [18, 4.6]];
+        passSpots.forEach(function (spot, idx) {
+          var col = passCols[idx % passCols.length];
+          var person = makePerson(col[0], col[1], col[2], {});
+          var holder = new THREE.Group();
+          holder.position.set(-spot[1], 0.85, spot[0]);
+          holder.rotation.y = Math.PI / 2 + (idx % 3 - 1) * 0.22; // রেললাইনের দিকে মুখ
+          holder.add(person);
+          var bag = tBox(holder, 0.42, 0.55, 0.24,
+            new THREE.MeshStandardMaterial({ color: pick([0x8e2de2, 0xe8437e, 0x2471a3, 0xca6f1e]), roughness: 0.8 }),
+            0.48, 0.28, 0.12);
+          bag.castShadow = true;
+          platGrp.add(holder);
+          trPassengers.push({ mesh: holder, baseY: 0.85, s: spot[0], phase: idx * 1.37, parts: person.userData.parts });
+        });
+        trainState = {
+          mesh: train,
+          veh: { mesh: train, _ext: { hw: 1.62, hl: TRAIN_HALF } },
+          ry: railRy, half: TRAIN_HALF,
+          s: 0, dir: 1, speed: 0,
+          phase: "dwell", timer: 14,
+          wheels: trWheels, passengers: trPassengers,
+          barrier: 1, bellT: 0, hornFar: false, hornNear: false
+        };
+        window.__cityTrain = trainState;
         tree(-70.5, -82.5, 1.15, 0.3);
         tree(-82.5, -70.5, 1.0, 0.3);
         teaStall(-66.5, -83.5, Math.PI / 2);
@@ -7976,57 +8316,73 @@
       // এক্সিডেন্টের অডিও: গাড়ি/বাইক দিয়ে অন্য গাড়ি (চলন্ত বা
       // পার্ক করা), মানুষ, ফেরিওয়ালা, ঠেলাগাড়ি, মিশুক, রিকশা বা
       // সাইকেলে ধাক্কা লাগলেই — যত আস্তেই হোক — একবার "রাগ করলা?"
-      // বাজে। আকাশের দেওয়া অডিওতে কয়েকবার বলা ছিল, সেখান থেকে
-      // একবারের অংশটুকু crop করা। গাড়িতে গান চলতে থাকে, তার
-      // ওপরেই পুরো ভলিউমে বাজে; ভয়েস বন্ধ থাকলেও বাজে (এটা
-      // ভয়েস লাইন নয়, ধাক্কার সাউন্ড)। দেয়াল/বাড়ি/গাছে ধাক্কায়
-      // বাজে না। এক ধাক্কায় একবারই — ঘষতে থাকলে ১.৪ সেকেন্ডের
-      // আগে আবার বাজে না।
-      var ragKorlaAudio = new Audio("assets/rag-korla.mp3");
-      ragKorlaAudio.preload = "auto";
-      ragKorlaAudio.volume = 1;
+      // বাজে। গাড়িতে গান চলতে থাকে, তার ওপরেই পুরো ভলিউমে বাজে;
+      // ভয়েস বন্ধ থাকলেও বাজে (এটা ভয়েস লাইন নয়, ধাক্কার সাউন্ড)।
+      // দেয়াল/বাড়ি/গাছে ধাক্কায় বাজে না। এক ধাক্কায় একবারই —
+      // ঘষতে থাকলে ১.৪ সেকেন্ডের আগে আবার বাজে না।
+      // আগের সংস্করণে ক্লিপটা বাইরের ফাইল
+      // থেকে <audio> এলিমেন্টে বাজানো হতো — ফোনে সেটা কখনোই
+      // শোনা যায়নি (ফাইলের পথ/autoplay-তালার ঝামেলা)। এখন ক্লিপটা
+      // এই পেজের ভেতরেই base64 করে বসানো, আর ভয়েস লাইনগুলোর
+      // মতোই WebAudio দিয়ে বাজে — ওই পথটা ফোনে কাজ করে বলে
+      // প্রমাণিত। স্টার্ট স্ক্রিনে টেস্ট বাটনও আছে।
+      var RAG_KORLA_B64 = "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";
+      var ragKorlaBuf = null;      // decode করা অডিও বাফার
+      var ragKorlaLoading = false; // decode চলছে কিনা
       var ragKorlaLastAt = 0;      // শেষবার বাজানোর সময় (cooldown)
-      var ragKorlaPrimed = false;  // ব্রাউজারের autoplay-তালা খোলা হয়েছে কিনা
-      var ragKorlaPriming = false; // নিঃশব্দে unlock চলছে কিনা
-      // গেম শুরুর ট্যাপেই অডিওটা নিঃশব্দে একবার চালিয়ে-থামিয়ে
-      // unlock করে রাখা হয়, যাতে প্রথম ধাক্কাতেই শব্দ শোনা যায় —
-      // autoplay নীতির কারণে প্রথমবার চুপ না থাকে।
-      function primeRagKorla() {
-        if (ragKorlaPrimed || ragKorlaPriming) return;
-        ragKorlaPriming = true;
+      var ragKorlaSrc = null;      // এখন বাজতে থাকা সোর্স
+      var ragKorlaRetry = false;   // decode শেষ হলে বাজানোর অপেক্ষা
+      function loadRagKorla() {
+        if (ragKorlaBuf || ragKorlaLoading) return;
+        var ac = audio(); if (!ac) return;
+        ragKorlaLoading = true;
         try {
-          ragKorlaAudio.muted = true;
-          var pp = ragKorlaAudio.play();
-          var done = function (ok) {
-            ragKorlaPriming = false;
-            if (ok) {
-              ragKorlaPrimed = true;
-              try { ragKorlaAudio.pause(); ragKorlaAudio.currentTime = 0; } catch (e) {}
-            }
-            ragKorlaAudio.muted = false;
-            ragKorlaAudio.volume = 1;
+          var bin = atob(RAG_KORLA_B64);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          var done = function (buf) {
+            ragKorlaLoading = false;
+            if (buf) { ragKorlaBuf = buf; window.__ragKorlaReady = true; }
           };
-          if (pp && pp.then) pp.then(function () { done(true); }, function () { done(false); });
-          else done(true);
-        } catch (e) { ragKorlaPriming = false; ragKorlaAudio.muted = false; }
+          var p = ac.decodeAudioData(bytes.buffer, done, function () { ragKorlaLoading = false; });
+          if (p && p.then) p.then(done, function () { ragKorlaLoading = false; });
+        } catch (e) { ragKorlaLoading = false; }
       }
-      // প্রথম ট্যাপ/কী চাপলেই unlock-এর চেষ্টা (হয়ে গেলে আর কিছু করে না)
+      // প্রথম ট্যাপ/কী চাপলেই AudioContext খুলে ক্লিপটা decode করে
+      // রাখা হয়, যাতে প্রথম ধাক্কাতেই শব্দ শোনা যায়
+      function primeRagKorla() { audio(); loadRagKorla(); }
       window.addEventListener("pointerdown", primeRagKorla, { passive: true });
       window.addEventListener("keydown", primeRagKorla);
-      function playRagKorla() {
+      function playRagKorla(force) {
         var now = performance.now();
-        if (now - ragKorlaLastAt < 1400) return; // এক ধাক্কায় একবার
+        if (!force && now - ragKorlaLastAt < 1400) return; // এক ধাক্কায় একবার
         ragKorlaLastAt = now;
+        var ac = audio();
+        if (!ac) { ragKorlaLastAt = 0; return; }
+        if (ac.state === "suspended") { try { ac.resume(); } catch (e) {} }
+        if (!ragKorlaBuf) {
+          // এখনো decode হয়নি — শুরু করে দাও, হয়ে গেলে এই ধাক্কার
+          // শব্দটা একটু দেরিতে হলেও বাজবে, হারিয়ে যাবে না
+          loadRagKorla();
+          if (!ragKorlaRetry) {
+            ragKorlaRetry = true;
+            setTimeout(function () {
+              ragKorlaRetry = false;
+              if (ragKorlaBuf) playRagKorla(true);
+            }, 400);
+          }
+          return;
+        }
         try {
-          ragKorlaAudio.muted = false;
-          ragKorlaAudio.volume = 1;
-          ragKorlaAudio.currentTime = 0;
-          var rp = ragKorlaAudio.play();
-          if (rp && rp.catch) rp.catch(function () {
-            // বাজানো আটকে গেলে cooldown মুছে দাও — পরের ধাক্কায়
-            // আবার চেষ্টা হবে, শব্দটা হারিয়ে যাবে না
-            ragKorlaLastAt = 0;
-          });
+          if (ragKorlaSrc) { try { ragKorlaSrc.stop(); } catch (e) {} ragKorlaSrc = null; }
+          var src = ac.createBufferSource();
+          src.buffer = ragKorlaBuf;
+          var g = ac.createGain(); g.gain.value = 1.0;
+          src.connect(g); g.connect(ac.destination);
+          ragKorlaSrc = src;
+          src.onended = function () { if (ragKorlaSrc === src) ragKorlaSrc = null; };
+          src.start();
+          window.__ragKorlaPlays = (window.__ragKorlaPlays || 0) + 1;
         } catch (e) { ragKorlaLastAt = 0; }
       }
       function sfxClick() { beep(880, 0, 0.06, "triangle", 0.08); }
@@ -8950,6 +9306,15 @@
       optBoy.addEventListener("click", function () { selectedGender = "boy"; refreshCharPick(); });
       optGirl.addEventListener("click", function () { selectedGender = "girl"; refreshCharPick(); });
       document.getElementById("btnStart").addEventListener("click", startGame);
+      // স্টার্ট স্ক্রিনের সাউন্ড টেস্ট: চাপলেই "রাগ করলা?" বাজবে —
+      // খেলা শুরুর আগেই শুনে নেওয়া যায় সাউন্ড ঠিক আছে কিনা
+      var btnRagTest = document.getElementById("btnRagTest");
+      btnRagTest.addEventListener("click", function () {
+        audio();
+        playRagKorla(true);
+        btnRagTest.textContent = "🔊 বাজছে… রাগ করলা?";
+        setTimeout(function () { btnRagTest.textContent = "🔊 রাগ করলা সাউন্ড টেস্ট"; }, 1600);
+      });
       document.getElementById("nameInput").addEventListener("keydown", function (e) {
         e.stopPropagation();
         if (e.code === "Enter") menuEnter();
@@ -9947,6 +10312,24 @@
             }
           }
         }
+        // ট্রেনও শক্ত — পায়ে হেঁটে ভেতর দিয়ে যাওয়া যাবে না;
+        // চলন্ত ট্রেন ধাক্কা দিলে লাইফ কমে
+        if (trainState && trainState.mesh.visible) {
+          var pushTrP = pointVsVehicle(player.position.x, player.position.z, trainState.veh, 0.35);
+          if (pushTrP) {
+            player.position.x = pushTrP.x;
+            player.position.z = pushTrP.z;
+            if (trainState.speed > 3 && pedHitCd <= 0 && state === "play") {
+              pedHitCd = 1.6;
+              health = Math.max(0, health - 22);
+              sfxBump(); playRagKorla();
+              if (!reducedMotion) shake = Math.max(shake, 0.55);
+              showToast("ট্রেন ধাক্কা দিলো! তোমার লাইফ কমলো");
+              refreshHUD();
+              if (health <= 0) die();
+            }
+          }
+        }
         bumpCooldown -= dt;
         pedHitCd -= dt;
         // মাটির উচ্চতা অনুসরণ: ওপরে ওঠা আর ছোট ধাপে নামা সাথে সাথে হয়,
@@ -10125,6 +10508,25 @@
             c.speed *= -0.3;
           }
         }
+        // ট্রেন শক্ত: ধাক্কা লাগলেই "রাগ করলা?", জোরে লাগলে
+        // গাড়ির ক্ষতি — ট্রেনের ভেতর দিয়ে যাওয়া যাবে না
+        if (trainState && trainState.mesh.visible) {
+          var pushTr = obbVsObb(c, trainState.veh);
+          if (pushTr) {
+            c.mesh.position.x += pushTr.nx * pushTr.depth;
+            c.mesh.position.z += pushTr.nz * pushTr.depth;
+            playRagKorla();
+            var trImpact = Math.abs(c.speed) + Math.abs(trainState.speed);
+            if (trImpact > 6 && c.crashCd <= 0) {
+              damageCar(c, clamp(trImpact * 0.9, 6, 26));
+              c.crashCd = 0.8;
+              sfxBump();
+              if (!reducedMotion) shake = Math.max(shake, 0.45);
+              showToast("ট্রেনে ধাক্কা লাগলো! গাড়ির লাইফ কমলো");
+            }
+            c.speed *= -0.25;
+          }
+        }
         // street life is solid for vehicles too: drive a rickshaw or any
         // vehicle into a hawker and he goes down like anyone else; his
         // push-cart, the bicycles and the mishuk vans all block the way
@@ -10244,7 +10646,117 @@
         return ahead - (vehExtents(c).hl + ob.r) < 4;
       }
 
+      /* ----- ট্রেন চলাচল: কোর্ট স্টেশনে থামে, হর্ন দিয়ে ছাড়ে,
+         শহরের বাইরে গিয়ে অপেক্ষা করে, তারপর উল্টো দিক থেকে
+         আরেকটা ট্রেন এসে থামে। লেভেল ক্রসিংয়ে ব্যারিয়ার নামে,
+         লাল বাতি জ্বলে-নেভে, ঘণ্টা বাজে। ----- */
+      function trainHorn(vol) {
+        if (!AC || vol <= 0.02) return;
+        var ac = AC;
+        if (ac.state === "suspended") { try { ac.resume(); } catch (e) {} }
+        [311, 370].forEach(function (f) {
+          var o = ac.createOscillator(), g = ac.createGain(), fl = ac.createBiquadFilter();
+          o.type = "sawtooth"; o.frequency.value = f;
+          fl.type = "lowpass"; fl.frequency.value = 900;
+          var t0 = ac.currentTime;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(vol, t0 + 0.09);
+          g.gain.setValueAtTime(vol, t0 + 0.85);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.3);
+          o.connect(fl); fl.connect(g); g.connect(ac.destination);
+          o.start(t0); o.stop(t0 + 1.35);
+        });
+      }
+      function trainHornNear() {
+        if (!trainState) return;
+        var dx = trainState.mesh.position.x - player.position.x;
+        var dz = trainState.mesh.position.z - player.position.z;
+        var dist = Math.hypot(dx, dz);
+        trainHorn(clamp(0.62 - dist * 0.0045, 0, 0.62));
+      }
+      function updateTrain(dt, t) {
+        var tr = trainState;
+        if (!tr || dt <= 0) return;
+        if (tr.phase === "dwell") {
+          tr.speed = 0;
+          tr.timer -= dt;
+          if (tr.timer <= 0) { tr.phase = "depart"; trainHornNear(); }
+        } else if (tr.phase === "depart") {
+          tr.speed = Math.min(24, tr.speed + 4.2 * dt);
+          tr.s += tr.dir * tr.speed * dt;
+          if (Math.abs(tr.s) > 178) {
+            // শহরের বাইরে গিয়ে অদৃশ্য অপেক্ষা; পরের ট্রেনটা
+            // উল্টো দিক থেকে লোকো সামনে করে আসবে
+            tr.phase = "wait";
+            tr.timer = rand(14, 22);
+            tr.speed = 0;
+            tr.mesh.visible = false;
+            tr.dir = -tr.dir;
+            tr.s = -tr.dir * 178;
+          }
+        } else if (tr.phase === "wait") {
+          tr.timer -= dt;
+          if (tr.timer <= 0) {
+            tr.phase = "arrive";
+            tr.mesh.visible = true;
+            tr.hornFar = false; tr.hornNear = false;
+          }
+        } else if (tr.phase === "arrive") {
+          var dist = Math.abs(tr.s);
+          var target = clamp(dist * 0.34, 1.7, 24);
+          tr.speed += clamp(target - tr.speed, -7 * dt, 5 * dt);
+          tr.s += tr.dir * tr.speed * dt;
+          if (!tr.hornFar && dist < 105) { tr.hornFar = true; trainHornNear(); }
+          if (!tr.hornNear && dist < 50) { tr.hornNear = true; trainHornNear(); }
+          if (Math.abs(tr.s) < 0.6) {
+            tr.s = 0; tr.speed = 0;
+            tr.phase = "dwell"; tr.timer = 12;
+          }
+        }
+        tr.mesh.position.set(-72 + 0.7071 * tr.s, 0.32, -124 - 0.7071 * tr.s);
+        tr.mesh.rotation.y = tr.ry + (tr.dir > 0 ? 0 : Math.PI);
+        if (tr.speed > 0) {
+          var wr = tr.speed * dt / 0.5;
+          for (var wi = 0; wi < tr.wheels.length; wi++) tr.wheels[wi].rotation.x -= wr;
+        }
+        // লেভেল ক্রসিং (রেললাইনের s ≈ -৩৭ জায়গায়): ট্রেন এগিয়ে
+        // এলে বা ক্রসিং জুড়ে থাকলে ব্যারিয়ার নামে
+        var crossS = -37;
+        var tMin = Math.min(tr.s - tr.half, tr.s + tr.half);
+        var tMax = Math.max(tr.s - tr.half, tr.s + tr.half);
+        var lo = tr.dir > 0 ? tMin - 4 : tMin - 42;
+        var hi = tr.dir > 0 ? tMax + 42 : tMax + 4;
+        var barrierDown = tr.mesh.visible && crossS >= lo && crossS <= hi;
+        var bTarget = barrierDown ? 0 : 1;
+        tr.barrier += clamp(bTarget - tr.barrier, -dt * 0.5, dt * 0.5);
+        crossingUnits.forEach(function (cu, idx) {
+          cu.pivot.rotation.z = 0.04 + tr.barrier * 1.02;
+          var flashing = tr.barrier < 0.97;
+          cu.lamp.material.color.setHex(
+            flashing && Math.floor(t * 2.4 + idx) % 2 === 0 ? 0xff2e4d : 0x66101f);
+        });
+        if (barrierDown && tr.speed > 0.5 && AC) {
+          tr.bellT -= dt;
+          if (tr.bellT <= 0) {
+            tr.bellT = 0.85;
+            var bdx = -92 - player.position.x, bdz = -92 - player.position.z;
+            var bvol = clamp(0.16 - Math.hypot(bdx, bdz) * 0.0016, 0, 0.16);
+            if (bvol > 0.01) { beep(1568, 0, 0.1, "square", bvol); beep(1175, 0.13, 0.1, "square", bvol * 0.8); }
+          }
+        }
+        // প্ল্যাটফর্মের যাত্রীরা: হালকা দোল, ট্রেনের দিকে তাকিয়ে থাকে
+        tr.passengers.forEach(function (p) {
+          p.mesh.position.y = p.baseY + Math.sin(t * 1.7 + p.phase) * 0.02;
+          if (p.parts && p.parts.head) {
+            var look = tr.mesh.visible ? clamp((tr.s - p.s) * 0.014, -0.55, 0.55) : 0;
+            p.parts.head.rotation.y += (look - p.parts.head.rotation.y) * Math.min(1, dt * 2);
+          }
+          if (p.parts && p.parts.armR) p.parts.armR.rotation.x = Math.sin(t * 1.3 + p.phase) * 0.08;
+        });
+      }
+
       function updateWorld(dt, t) {
+        updateTrain(dt, t);
         // ট্রাফিক লাইটের হাল বদলালে সিগন্যালের বাতি বদলায়, আর ট্রাফিক
         // পুলিশ ঘুরে দাঁড়ায় যেদিকের রাস্তা চলছে সেদিকে, হাত নেড়ে
         var lsNow = lightState(t);
