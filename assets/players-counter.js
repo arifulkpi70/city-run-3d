@@ -8,6 +8,9 @@
    (localStorage-এ পতাকা থাকে), একই ব্রাউজার বারবার খুললে বাড়ে না।
    কাউন্টার লোড না হলে লাইনটা শুধু দেখাবে না — গেম আটকাবে না। */
 (function () {
+  /* ফোন / ট্যাবলেট ব্লক করা ভিজিটর কাউন্টে যোগ হবে না —
+     গেম শুধু ল্যাপটপ / পিসিতে, ব্লক স্ক্রিন দেখলেই ফিরে যাবে। */
+  if (window.__isPhoneBlocked && window.__isPhoneBlocked()) return;
   var el = document.getElementById("playerCount");
   if (!el) return;
   var FLAG = "cityRun3d.playerCounted";
