@@ -8,7 +8,7 @@
     <title>কুষ্টিয়া সিটি রান 3D</title>
     <style>
       * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-      html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1030; }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #87b7d9; }
       body {
         font-family: "Hind Siliguri", system-ui, sans-serif;
         color: #fff;
@@ -21,7 +21,7 @@
 
       /* ---------- HUD ---------- */
       .plate {
-        background: rgba(16, 10, 34, 0.62);
+        background: rgba(8, 31, 43, 0.68);
         border: 1px solid rgba(255, 255, 255, 0.16);
         border-radius: 10px;
         backdrop-filter: blur(6px);
@@ -32,10 +32,10 @@
         padding: 8px 14px 9px; min-width: 168px;
       }
       #stats .row { display: flex; justify-content: space-between; gap: 18px; font-size: 15px; line-height: 1.5; }
-      #stats .lbl { color: #ffd9ec; font-weight: 500; }
+      #stats .lbl { color: #cfe8ef; font-weight: 500; }
       #stats .val { font-family: "Archivo", "Hind Siliguri", sans-serif; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
       #moneyVal { color: #ffe066; }
-      #checkVal { color: #ff8fb8; }
+      #checkVal { color: #ffb3cd; }
       @keyframes blink { 50% { opacity: .35; } }
       #lifebar { height: 7px; background: rgba(255,255,255,.15); border-radius: 4px; margin-top: 5px; overflow: hidden; }
       #lifefill { height: 100%; width: 100%; background: linear-gradient(90deg, #2ec4b6, #80ed99); border-radius: 4px; transition: width .25s; }
@@ -58,7 +58,7 @@
       #nameInput:focus { border-color: #19d3c5; }
 
       /* ---------- Character picker (start card) ---------- */
-      .charLabel { margin: 14px 0 7px; font-size: 14.5px; font-weight: 600; color: #cfc4e8; }
+      .charLabel { margin: 14px 0 7px; font-size: 14.5px; font-weight: 600; color: #bfd8de; }
       .charPick { display: flex; gap: 10px; }
       .charOpt {
         flex: 1; display: flex; align-items: center; gap: 11px; padding: 10px 12px; min-height: 62px;
@@ -68,7 +68,7 @@
       .charOpt:active { transform: scale(.97); }
       .charOpt svg { flex: none; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.1); }
       .charOpt .nm { display: block; font-size: 17px; font-weight: 700; line-height: 1.25; }
-      .charOpt .ds { display: block; font-size: 12.5px; color: #cfc4e8; line-height: 1.3; }
+      .charOpt .ds { display: block; font-size: 12.5px; color: #bfd8de; line-height: 1.3; }
       .charOpt .tick {
         margin-left: auto; flex: none; width: 24px; height: 24px; border-radius: 50%;
         display: none; align-items: center; justify-content: center;
@@ -82,7 +82,7 @@
       #toggles { display: flex; gap: 8px; pointer-events: auto; }
       .tgl {
         min-height: 38px; min-width: 62px; padding: 6px 10px; border-radius: 9px; cursor: pointer;
-        background: rgba(16,10,34,.62); border: 1px solid rgba(255,255,255,.18); color: #fff;
+        background: rgba(8,31,43,.68); border: 1px solid rgba(255,255,255,.18); color: #fff;
         font-family: inherit; font-size: 14px; font-weight: 600;
       }
       .tgl.off { opacity: .45; }
@@ -91,7 +91,7 @@
         position: absolute; right: 12px; bottom: 118px; padding: 6px 14px; text-align: center; display: none;
       }
       #speedo .num { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 30px; font-variant-numeric: tabular-nums; color: #7dfce9; line-height: 1; }
-      #speedo .unit { font-size: 12px; color: #cfc4e8; }
+      #speedo .unit { font-size: 12px; color: #bfd8de; }
 
       #toast {
         position: absolute; left: 50%; top: 16%; transform: translateX(-50%) scale(.9);
@@ -221,7 +221,7 @@
       #phoneBlock {
         position: fixed; inset: 0; z-index: 999; display: none;
         flex-direction: column; align-items: center; justify-content: center;
-        background: radial-gradient(120% 90% at 50% 0%, #3d2b63 0%, #1b1030 58%, #120826 100%);
+        background: radial-gradient(120% 90% at 50% 0%, #2e6f8e 0%, #12394f 58%, #0a2536 100%);
         color: #fff; text-align: center;
         padding: 24px 20px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
@@ -231,17 +231,17 @@
       body.phoneBlocked #shopWrap { display: none !important; }
       #phoneBlock .pbCard {
         width: min(92vw, 430px); padding: 30px 24px 26px; border-radius: 20px;
-        background: rgba(22, 12, 44, 0.88); border: 1px solid rgba(255,255,255,.2);
+        background: rgba(8, 35, 48, 0.9); border: 1px solid rgba(255,255,255,.2);
         box-shadow: 0 18px 50px rgba(0,0,0,.5);
       }
       #phoneBlock .pbGame {
         font-family: "Archivo", "Hind Siliguri", sans-serif; font-weight: 800; font-size: 19px;
-        background: linear-gradient(90deg, #ffd23f, #ff5d8f, #19d3c5);
+        background: linear-gradient(90deg, #ffe08a, #ffffff, #7fe3c3);
         -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
       }
       #phoneBlock .pbIcon { font-size: 58px; line-height: 1.15; margin: 14px 0 4px; }
       #phoneBlock .pbTitle { font-size: clamp(21px, 6vw, 26px); font-weight: 800; line-height: 1.35; }
-      #phoneBlock .pbText { margin-top: 10px; font-size: 16px; color: #cfc4e8; line-height: 1.6; }
+      #phoneBlock .pbText { margin-top: 10px; font-size: 16px; color: #bfd8de; line-height: 1.6; }
       @media (orientation: landscape) and (max-height: 540px) {
         #hud { font-size: 12.5px; padding: 8px 10px; }
         #minimap { width: 92px; height: 92px; }
@@ -268,38 +268,38 @@
       .cardWrap {
         position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; justify-content: center;
         padding: 14px 14px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        background: linear-gradient(to top, rgba(20,8,40,.55), transparent 55%);
+        background: linear-gradient(to top, rgba(5,35,48,.5), transparent 55%);
         overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
       }
       .card {
         width: min(94vw, 430px); padding: 18px 20px 16px; border-radius: 16px;
-        background: rgba(22, 12, 44, 0.88); border: 1px solid rgba(255,255,255,.2);
-        box-shadow: 0 18px 50px rgba(0,0,0,.5); backdrop-filter: blur(10px);
+        background: rgba(8, 35, 48, 0.9); border: 1px solid rgba(255,255,255,.22);
+        box-shadow: 0 18px 50px rgba(0,0,0,.45); backdrop-filter: blur(10px);
         max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
         margin-top: auto;
       }
       .card h1 {
         margin: 0 0 2px; font-family: "Archivo", "Hind Siliguri", sans-serif; font-weight: 800;
         font-size: 30px; letter-spacing: .01em;
-        background: linear-gradient(90deg, #ffd23f, #ff5d8f, #19d3c5);
+        background: linear-gradient(90deg, #ffe08a, #ffffff, #7fe3c3);
         -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
       }
-      .card p { margin: 6px 0; font-size: 15.5px; line-height: 1.55; color: #e9e2f7; }
+      .card p { margin: 6px 0; font-size: 15.5px; line-height: 1.55; color: #e6f2f4; }
       #playerCount { text-align: center; font-size: 17px; font-weight: 700; color: #ffe066; margin: 2px 0 4px; }
-      .card .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; margin: 10px 0 4px; font-size: 14.5px; color: #cfc4e8; }
+      .card .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; margin: 10px 0 4px; font-size: 14.5px; color: #bfd8de; }
       .card .rules b { color: #7dfce9; font-weight: 600; }
       .bigbtn {
         display: block; width: 100%; margin-top: 12px; min-height: 54px; border: none; border-radius: 12px; cursor: pointer;
         font-family: inherit; font-size: 19px; font-weight: 700; color: #fff;
-        background: linear-gradient(90deg, #e8437e, #8e2de2);
-        box-shadow: 0 8px 24px rgba(232,67,126,.45);
+        background: linear-gradient(90deg, #0e7c4f, #0b5f7a);
+        box-shadow: 0 8px 24px rgba(11,95,122,.45);
       }
       .bigbtn:active { transform: scale(.97); }
       #endCard { display: none; }
       #endStats { display: flex; gap: 10px; margin-top: 10px; }
       #endStats .cell { flex: 1; text-align: center; padding: 8px 4px; border-radius: 10px; background: rgba(255,255,255,.07); }
       #endStats .n { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 24px; font-variant-numeric: tabular-nums; color: #ffe066; }
-      #endStats .t { font-size: 13px; color: #cfc4e8; }
+      #endStats .t { font-size: 13px; color: #bfd8de; }
 
       #err {
         position: fixed; left: 10px; right: 10px; top: 10px; z-index: 50; display: none;
@@ -308,13 +308,13 @@
       /* ---------- Big map overlay ---------- */
       #bigMapWrap {
         position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center;
-        background: rgba(12, 6, 26, 0.78); padding: 12px;
+        background: rgba(5, 28, 40, 0.72); padding: 12px;
         padding-bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       #bigMapWrap.open { display: flex; }
       #bigMapPanel { width: min(94vw, 600px); padding: 12px; border-radius: 14px; }
       #bigMapHead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 17px; font-weight: 700; }
-      #bigMap { width: 100%; height: auto; display: block; border-radius: 10px; background: #241536; touch-action: none; }
+      #bigMap { width: 100%; height: auto; display: block; border-radius: 10px; background: #17303c; touch-action: none; }
       #bigMapBtns { display: flex; gap: 8px; margin-top: 10px; }
       #bigMapBtns .tgl { flex: 1; }
 
@@ -345,7 +345,7 @@
       }
       .shopBtn:active { transform: scale(.95); }
       .shopBtn:disabled { opacity: .55; cursor: default; background: rgba(255,255,255,.15); }
-      #shopNote { font-size: 13px; color: #cfc4e8; margin: 8px 0 0; }
+      #shopNote { font-size: 13px; color: #bfd8de; margin: 8px 0 0; }
 
       @media (min-width: 760px) {
         #minimap { width: 150px; height: 150px; }
@@ -606,8 +606,20 @@
       var IS_TOUCH = !!(window.matchMedia && (window.matchMedia("(pointer: coarse)").matches ||
         (window.matchMedia("(max-width: 1024px)").matches && "ontouchstart" in window)));
       var container = document.getElementById("game");
-      var renderer = new THREE.WebGLRenderer({ antialias: !IS_TOUCH, powerPreference: "high-performance" });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_TOUCH ? 1 : 1.5));
+      // সফটওয়্যার রেন্ডারার (GPU নেই এমন মেশিন) হলে হালকা সেটিং:
+      // আসল ল্যাপটপ/পিসির GPU-তে পুরো মানই থাকে
+      var IS_SOFTWARE_GL = false;
+      try {
+        var probeCanvas = document.createElement("canvas");
+        var probeGl = probeCanvas.getContext("webgl2") || probeCanvas.getContext("webgl");
+        if (probeGl) {
+          var dbg = probeGl.getExtension("WEBGL_debug_renderer_info");
+          var rendererName = dbg ? String(probeGl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || "") : "";
+          IS_SOFTWARE_GL = /swiftshader|software|llvmpipe|basic render/i.test(rendererName);
+        }
+      } catch (e) {}
+      var renderer = new THREE.WebGLRenderer({ antialias: !IS_TOUCH && !IS_SOFTWARE_GL, powerPreference: "high-performance" });
+      renderer.setPixelRatio(IS_SOFTWARE_GL ? 1 : Math.min(window.devicePixelRatio || 1, IS_TOUCH ? 1 : 1.75));
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -615,42 +627,86 @@
       // (frame()-এ needsUpdate) — ছায়া প্রায় একই থাকে, খাটনি অর্ধেক
       if (IS_TOUCH) renderer.shadowMap.autoUpdate = false;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.24;
+      renderer.toneMappingExposure = 1.08;
+      if ("outputColorSpace" in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
       container.appendChild(renderer.domElement);
 
       var scene = new THREE.Scene();
+      var envTex = null; // শুধু গাড়ি/কাচ/ক্রোমের প্রতিফলনের জন্য
+      /* আসল কুষ্টিয়ার দিনের আকাশ: ওপরে গাঢ় নীল, দিগন্তে হালকা
+         কুয়াশা-মেশানো সাদাটে নীল, সূর্যের দিকে নরম উষ্ণ আভা।
+         স্ক্রিনে আটকানো ছবি নয় — ক্যামেরা ঘুরলে আকাশও সত্যিকারের
+         আকাশের মতোই আচরণ করে। */
       (function makeSky() {
-        var c = document.createElement("canvas"); c.width = 4; c.height = 512;
-        var g = c.getContext("2d");
-        var gr = g.createLinearGradient(0, 0, 0, 512);
-        gr.addColorStop(0.0, "#3d2b63");
-        gr.addColorStop(0.35, "#8e4a8f");
-        gr.addColorStop(0.62, "#e85d8a");
-        gr.addColorStop(0.82, "#ff9e64");
-        gr.addColorStop(1.0, "#ffc46b");
-        g.fillStyle = gr; g.fillRect(0, 0, 4, 512);
-        var tex = new THREE.CanvasTexture(c);
-        tex.colorSpace = THREE.SRGBColorSpace;
-        scene.background = tex;
+        var skyMat = new THREE.ShaderMaterial({
+          side: THREE.BackSide, depthWrite: false, fog: false,
+          uniforms: {
+            topColor: { value: new THREE.Color(0x2f6fb4) },
+            midColor: { value: new THREE.Color(0x7fb6dc) },
+            horizonColor: { value: new THREE.Color(0xdcecf2) },
+            sunDir: { value: new THREE.Vector3(-0.55, 0.62, -0.37).normalize() },
+            sunColor: { value: new THREE.Color(0xfff0c4) }
+          },
+          vertexShader: "varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+          fragmentShader: [
+            "uniform vec3 topColor; uniform vec3 midColor; uniform vec3 horizonColor;",
+            "uniform vec3 sunDir; uniform vec3 sunColor; varying vec3 vDir;",
+            "void main(){",
+            "  float h = clamp(vDir.y, -0.08, 1.0);",
+            "  vec3 col = mix(horizonColor, midColor, smoothstep(0.0, 0.22, h));",
+            "  col = mix(col, topColor, smoothstep(0.18, 0.72, h));",
+            "  float sd = max(dot(normalize(vDir), sunDir), 0.0);",
+            "  col += sunColor * (pow(sd, 350.0) * 1.15 + pow(sd, 24.0) * 0.18 + pow(sd, 5.0) * 0.07);",
+            "  gl_FragColor = vec4(col, 1.0);",
+            "}"
+          ].join("\n")
+        });
+        var sky = new THREE.Mesh(new THREE.SphereGeometry(700, 32, 16), skyMat);
+        sky.renderOrder = -10;
+        scene.add(sky);
+        scene.background = new THREE.Color(0xa9cfe4);
+        /* পরিবেশের প্রতিফলন: আকাশ-মাটির গ্রেডিয়েন্টের ছোট্ট
+           equirect টেক্সচার — গাড়ির রং, কাচ আর ক্রোমে আকাশের
+           আলো পড়ে চকচক করে। পুরো সিনে না দিয়ে শুধু যানবাহনের
+           ম্যাটেরিয়ালে দেওয়া হয়, যাতে খেলা হালকা থাকে। */
+        try {
+          var ec = document.createElement("canvas"); ec.width = 256; ec.height = 128;
+          var eg = ec.getContext("2d");
+          var egr = eg.createLinearGradient(0, 0, 0, 128);
+          egr.addColorStop(0, "#2f6fb4"); egr.addColorStop(0.42, "#9fcbe8");
+          egr.addColorStop(0.52, "#e8f0ee"); egr.addColorStop(0.58, "#8a7f68");
+          egr.addColorStop(1, "#4c463c");
+          eg.fillStyle = egr; eg.fillRect(0, 0, 256, 128);
+          var sunG = eg.createRadialGradient(52, 34, 2, 52, 34, 42);
+          sunG.addColorStop(0, "rgba(255,250,224,1)");
+          sunG.addColorStop(0.25, "rgba(255,240,196,0.75)");
+          sunG.addColorStop(1, "rgba(255,240,196,0)");
+          eg.fillStyle = sunG; eg.fillRect(0, 0, 256, 128);
+          envTex = IS_SOFTWARE_GL ? null : new THREE.CanvasTexture(ec);
+          envTex.mapping = THREE.EquirectangularReflectionMapping;
+          envTex.colorSpace = THREE.SRGBColorSpace;
+        } catch (e) { envTex = null; }
       })();
-      scene.fog = new THREE.Fog(0xd9809b, IS_TOUCH ? 95 : 120, IS_TOUCH ? 320 : 420);
+      scene.fog = new THREE.Fog(0xc4dbe8, IS_TOUCH ? 105 : 135, IS_TOUCH ? 340 : 470);
 
-      var camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, IS_TOUCH ? 650 : 900);
+      var camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, IS_TOUCH ? 820 : 1000);
       camera.position.set(0, 26, 46);
 
-      var hemi = new THREE.HemisphereLight(0xffe3cc, 0x4a3a6b, 1.45);
+      var hemi = new THREE.HemisphereLight(0xbfe0f5, 0x77684f, 1.05);
       scene.add(hemi);
-      var sun = new THREE.DirectionalLight(0xffb37a, 2.4);
+      var sun = new THREE.DirectionalLight(0xfff1d6, 2.85);
       sun.position.set(-60, 90, -40);
       sun.castShadow = true;
-      sun.shadow.mapSize.set(IS_TOUCH ? 512 : 1024, IS_TOUCH ? 512 : 1024);
-      var SHADOW_R = IS_TOUCH ? 62 : 80;
+      sun.shadow.mapSize.set(IS_TOUCH || IS_SOFTWARE_GL ? 1024 : 1536, IS_TOUCH || IS_SOFTWARE_GL ? 1024 : 1536);
+      var SHADOW_R = IS_TOUCH ? 62 : 84;
       sun.shadow.camera.left = -SHADOW_R; sun.shadow.camera.right = SHADOW_R;
       sun.shadow.camera.top = SHADOW_R; sun.shadow.camera.bottom = -SHADOW_R;
       sun.shadow.camera.near = 10; sun.shadow.camera.far = 320;
-      sun.shadow.bias = -0.0006;
+      sun.shadow.bias = -0.00025;
+      sun.shadow.normalBias = 0.025;
+      if ("radius" in sun.shadow) sun.shadow.radius = 2;
       scene.add(sun); scene.add(sun.target);
-      var fill = new THREE.DirectionalLight(0x7fb2ff, 0.5);
+      var fill = new THREE.DirectionalLight(0xa9cfee, 0.42);
       fill.position.set(70, 40, 80);
       scene.add(fill);
 
@@ -921,45 +977,162 @@
         return hit;
       }
 
+
+      /* ---------- বাস্তব টেক্সচারের কারখানা ----------
+         সব টেক্সচার ক্যানভাসে আঁকা (কোনো বাইরের ছবি নয়): পিচের
+         দানা-পাথর, ফাটল, টায়ারের ঘষা দাগ, ফুটপাতের স্ল্যাবের জোড়,
+         ঘাস-মাটির ছোপ, বালি আর নদীর পানির ঢেউ। একই টেক্সচার
+         bumpMap হিসেবেও যায়, তাই আলো পড়লে পৃষ্ঠটা সমতল রঙের
+         বদলে সত্যিকারের খসখসে লাগে। */
+      function canvasTexture(w, h, draw, rx, ry) {
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        draw(c.getContext("2d"), w, h);
+        var t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        if (rx) t.repeat.set(rx, ry || rx);
+        t.anisotropy = IS_TOUCH ? 2 : 8;
+        return t;
+      }
+      function speckle(g, w, h, n, cols, maxSize) {
+        for (var i = 0; i < n; i++) {
+          g.fillStyle = cols[(Math.random() * cols.length) | 0];
+          var sz = 1 + Math.random() * (maxSize || 2);
+          g.fillRect(Math.random() * w, Math.random() * h, sz, sz);
+        }
+      }
+      function wornLine(g, x, y, w, h, col) {
+        g.fillStyle = col; g.fillRect(x, y, w, h);
+        g.fillStyle = "rgba(52,56,62,0.5)";
+        for (var i = 0; i < h / 7; i++) g.fillRect(x + Math.random() * w, y + Math.random() * h, 2, 3 + Math.random() * 8);
+      }
+      var asphaltCache = {};
+      function asphaltTexture(marked) {
+        var key = marked ? "marked" : "plain";
+        if (asphaltCache[key]) {
+          var clone = asphaltCache[key].clone();
+          clone.needsUpdate = true;
+          return clone;
+        }
+        var made = canvasTexture(512, 512, function (g, w, h) {
+          g.fillStyle = "#3b4046"; g.fillRect(0, 0, w, h);
+          // বড় বড় মেরামতের প্যাচ আর হালকা-গাঢ় ছোপ
+          for (var i = 0; i < 26; i++) {
+            g.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,0.045)" : "rgba(0,0,0,0.09)";
+            g.beginPath();
+            g.ellipse(Math.random() * w, Math.random() * h, 30 + Math.random() * 90, 18 + Math.random() * 55, Math.random() * 3, 0, 6.29);
+            g.fill();
+          }
+          // চাকার ঘষায় মসৃণ হয়ে যাওয়া দুই লেনের দাগ
+          [0.25, 0.75].forEach(function (fx) {
+            [-52, 52].forEach(function (off) {
+              var grd = g.createLinearGradient(w * fx + off - 34, 0, w * fx + off + 34, 0);
+              grd.addColorStop(0, "rgba(0,0,0,0)");
+              grd.addColorStop(0.5, "rgba(12,13,16,0.20)");
+              grd.addColorStop(1, "rgba(0,0,0,0)");
+              g.fillStyle = grd; g.fillRect(w * fx + off - 34, 0, 68, h);
+            });
+          });
+          speckle(g, w, h, 5200, ["rgba(255,255,255,0.10)", "rgba(0,0,0,0.16)", "rgba(190,198,205,0.12)", "rgba(120,112,96,0.10)"], 2.2);
+          // সরু ফাটল
+          g.strokeStyle = "rgba(18,19,22,0.30)"; g.lineWidth = 1;
+          for (var k = 0; k < 6; k++) {
+            var x = Math.random() * w, y = Math.random() * h;
+            g.beginPath(); g.moveTo(x, y);
+            for (var j = 0; j < 6; j++) { x += rand(-34, 34); y += rand(12, 44); g.lineTo(x, y); }
+            g.stroke();
+          }
+          if (!marked) return;
+          wornLine(g, 15, 0, 7, h, "rgba(238,236,226,0.88)");
+          wornLine(g, w - 22, 0, 7, h, "rgba(238,236,226,0.88)");
+          // লেন ভাগের সাদা ড্যাশ
+          [128, 384].forEach(function (x) {
+            wornLine(g, x - 3, 18, 6, 92, "rgba(240,240,232,0.82)");
+            wornLine(g, x - 3, 274, 6, 92, "rgba(240,240,232,0.82)");
+          });
+          // মাঝখানে হলুদ ড্যাশ
+          wornLine(g, 251, 0, 10, 118, "rgba(244,190,45,0.92)");
+          wornLine(g, 251, 256, 10, 118, "rgba(244,190,45,0.92)");
+        });
+        asphaltCache[key] = made;
+        return made;
+      }
+      var concreteTex = canvasTexture(256, 256, function (g, w, h) {
+        g.fillStyle = "#aaa59a"; g.fillRect(0, 0, w, h);
+        for (var i = 0; i < 18; i++) {
+          g.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,0.06)" : "rgba(70,64,54,0.08)";
+          g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 22 + Math.random() * 60, 14 + Math.random() * 36, Math.random() * 3, 0, 6.29); g.fill();
+        }
+        speckle(g, w, h, 2600, ["rgba(255,255,255,0.10)", "rgba(0,0,0,0.12)", "rgba(122,110,92,0.12)"], 2);
+        g.strokeStyle = "rgba(74,70,62,0.65)"; g.lineWidth = 3;
+        g.strokeRect(1, 1, w - 2, h - 2);
+        g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+      });
+      var grassTex = canvasTexture(256, 256, function (g, w, h) {
+        g.fillStyle = "#5c7a3e"; g.fillRect(0, 0, w, h);
+        for (var i = 0; i < 30; i++) {
+          g.fillStyle = ["rgba(112,148,66,0.35)", "rgba(70,102,45,0.4)", "rgba(143,124,78,0.22)"][(Math.random() * 3) | 0];
+          g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 18 + Math.random() * 55, 12 + Math.random() * 34, Math.random() * 3, 0, 6.29); g.fill();
+        }
+        for (var k = 0; k < 2200; k++) {
+          g.strokeStyle = ["rgba(126,168,76,0.5)", "rgba(58,92,38,0.55)", "rgba(168,184,96,0.35)"][(Math.random() * 3) | 0];
+          var x = Math.random() * w, y = Math.random() * h;
+          g.beginPath(); g.moveTo(x, y); g.lineTo(x + rand(-2, 2), y - rand(3, 7)); g.stroke();
+        }
+      }, 120, 120);
+      var sandTex = canvasTexture(256, 256, function (g, w, h) {
+        g.fillStyle = "#c9b183"; g.fillRect(0, 0, w, h);
+        for (var i = 0; i < 20; i++) {
+          g.fillStyle = Math.random() < 0.5 ? "rgba(255,246,214,0.16)" : "rgba(146,118,76,0.14)";
+          g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 24 + Math.random() * 60, 8 + Math.random() * 20, 0, 0, 6.29); g.fill();
+        }
+        speckle(g, w, h, 3000, ["rgba(255,255,255,0.14)", "rgba(120,96,58,0.16)"], 1.8);
+      }, 60, 2);
+      var riverTex = canvasTexture(256, 256, function (g, w, h) {
+        var grd = g.createLinearGradient(0, 0, 0, h);
+        grd.addColorStop(0, "#2e6f9e"); grd.addColorStop(0.5, "#3d84b4"); grd.addColorStop(1, "#2a648f");
+        g.fillStyle = grd; g.fillRect(0, 0, w, h);
+        for (var i = 0; i < 90; i++) {
+          g.strokeStyle = Math.random() < 0.6 ? "rgba(205,235,250,0.20)" : "rgba(16,58,88,0.22)";
+          g.lineWidth = 1 + Math.random() * 2;
+          var y = Math.random() * h, x = Math.random() * w, len = 24 + Math.random() * 80;
+          g.beginPath(); g.moveTo(x, y);
+          g.quadraticCurveTo(x + len / 2, y + rand(-4, 4), x + len, y);
+          g.stroke();
+        }
+        speckle(g, w, h, 500, ["rgba(255,255,255,0.16)"], 1.6);
+      }, 46, 3);
+      var plainAsphaltTex = asphaltTexture(false);
+      plainAsphaltTex.repeat.set(2, 2);
+
       /* ---------- Ground & roads ---------- */
       (function buildGround() {
         var grass = new THREE.Mesh(
-          new THREE.PlaneGeometry(760, 760),
-          new THREE.MeshStandardMaterial({ color: 0x4a6741, roughness: 1 })
+          new THREE.PlaneGeometry(980, 980),
+          new THREE.MeshStandardMaterial({ map: grassTex, roughness: 1 })
         );
         grass.rotation.x = -Math.PI / 2; grass.position.y = -0.05;
         grass.receiveShadow = true;
         scene.add(grass);
 
-        // road surface texture: asphalt with edge lines + center dashes
-        var c = document.createElement("canvas"); c.width = 128; c.height = 256;
-        var g = c.getContext("2d");
-        g.fillStyle = "#454a56"; g.fillRect(0, 0, 128, 256);
-        g.fillStyle = "rgba(255,255,255,0.05)";
-        for (var i = 0; i < 260; i++) g.fillRect(Math.random() * 128, Math.random() * 256, 2, 2);
-        g.fillStyle = "#e8e4da"; g.fillRect(4, 0, 3, 256); g.fillRect(121, 0, 3, 256);
-        g.fillStyle = "#ffd23f"; g.fillRect(61, 10, 6, 74); g.fillRect(61, 138, 6, 74);
-        var roadTex = new THREE.CanvasTexture(c);
-        roadTex.wrapS = roadTex.wrapT = THREE.RepeatWrapping;
-        roadTex.colorSpace = THREE.SRGBColorSpace;
-        var roadMat = new THREE.MeshStandardMaterial({ map: roadTex, roughness: 0.94 });
+        var roadTex = asphaltTexture(true);
 
         var citySize = 348; // সোজা রাস্তাগুলো গোল রিং রোড পর্যন্ত গিয়ে মেশে
         roadLines.forEach(function (p) {
           var t1 = roadTex.clone(); t1.needsUpdate = true; t1.repeat.set(1, citySize / 32);
-          var m1 = new THREE.MeshStandardMaterial({ map: t1, roughness: 0.94 });
+          var m1 = new THREE.MeshStandardMaterial({ map: t1, roughness: 0.96 });
           var v = new THREE.Mesh(new THREE.PlaneGeometry(ROAD, citySize), m1);
           v.rotation.x = -Math.PI / 2; v.rotation.z = Math.PI / 2;
           v.position.set(0, 0.02, p); v.receiveShadow = true; scene.add(v);
           var t2 = roadTex.clone(); t2.needsUpdate = true; t2.repeat.set(1, citySize / 32);
-          var m2 = new THREE.MeshStandardMaterial({ map: t2, roughness: 0.94 });
+          var m2 = new THREE.MeshStandardMaterial({ map: t2, roughness: 0.96 });
           var h = new THREE.Mesh(new THREE.PlaneGeometry(ROAD, citySize), m2);
           h.rotation.x = -Math.PI / 2;
           h.position.set(p, 0.021, 0); h.receiveShadow = true; scene.add(h);
         });
 
         // plain asphalt squares over intersections (covers dash overlap)
-        var sqMat = new THREE.MeshStandardMaterial({ color: 0x454a56, roughness: 0.94 });
+        var sqMat = new THREE.MeshStandardMaterial({ map: plainAsphaltTex, roughness: 0.96 });
         roadLines.forEach(function (px) {
           roadLines.forEach(function (pz) {
             var sq = new THREE.Mesh(new THREE.PlaneGeometry(ROAD, ROAD), sqMat);
@@ -970,10 +1143,63 @@
           });
         });
 
+        /* জেব্রা ক্রসিং: প্রতিটা বড় মোড়ের চার মুখে সাদা দাগের
+           সারি — একটাই InstancedMesh, তাই খরচ প্রায় নেই বললেই চলে */
+        (function zebraCrossings() {
+          var mats4 = [];
+          var inner = roadLines.slice(1, 5);
+          inner.forEach(function (px) {
+            inner.forEach(function (pz) {
+              [-10.4, 10.4].forEach(function (off) {
+                for (var k = -3; k <= 3; k++) {
+                  mats4.push([px + k * 2.05, pz + off, 0]);
+                  mats4.push([px + off, pz + k * 2.05, Math.PI / 2]);
+                }
+              });
+            });
+          });
+          var zebra = new THREE.InstancedMesh(
+            new THREE.PlaneGeometry(0.72, 3.6),
+            new THREE.MeshStandardMaterial({ color: 0xf2f0e6, roughness: 0.9, transparent: true, opacity: 0.86, polygonOffset: true, polygonOffsetFactor: -2 }),
+            mats4.length);
+          var zm = new THREE.Matrix4(), zq = new THREE.Quaternion(), ze = new THREE.Euler(), zv = new THREE.Vector3(), zs = new THREE.Vector3(1, 1, 1);
+          mats4.forEach(function (m, idx) {
+            ze.set(-Math.PI / 2, 0, m[2]); zq.setFromEuler(ze);
+            zm.compose(zv.set(m[0], 0.042, m[1]), zq, zs);
+            zebra.setMatrixAt(idx, zm);
+          });
+          zebra.instanceMatrix.needsUpdate = true;
+          zebra.receiveShadow = true;
+          scene.add(zebra);
+          // রাস্তার দুই ধারে কংক্রিটের কার্ব (মোড় বাদে খণ্ডে খণ্ডে)
+          var curbMats = [];
+          roadLines.forEach(function (p) {
+            for (var a = -174; a < 174; a += 62) {
+              var mid = a + 31;
+              [-8.22, 8.22].forEach(function (off) {
+                curbMats.push([mid, p + off, 0]);
+                curbMats.push([p + off, mid, Math.PI / 2]);
+              });
+            }
+          });
+          var curbs = new THREE.InstancedMesh(
+            new THREE.BoxGeometry(45.6, 0.2, 0.34),
+            new THREE.MeshStandardMaterial({ map: concreteTex, roughness: 0.95 }),
+            curbMats.length);
+          curbMats.forEach(function (m, idx) {
+            ze.set(0, m[2], 0); zq.setFromEuler(ze);
+            zm.compose(zv.set(m[0], 0.1, m[1]), zq, zs);
+            curbs.setMatrixAt(idx, zm);
+          });
+          curbs.instanceMatrix.needsUpdate = true;
+          curbs.receiveShadow = true;
+          scene.add(curbs);
+        })();
+
         // sidewalks + block bases — built from small tiles so the
         // curved roads can carve their way through a block: any tile
         // that would sit under a curved road is simply left out
-        var walkMat = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.95 });
+        var walkMat = new THREE.MeshStandardMaterial({ map: concreteTex, roughness: 0.96 });
         var tilePos = [];
         GRID.forEach(function (i) {
           GRID.forEach(function (j) {
@@ -1004,18 +1230,9 @@
          ফুটপাতের ধার। ত্রিভুজের মুখ ওপরের দিকে রাখা হয়েছে, নইলে
          ফিতে কালো দেখায়। এই রাস্তাগুলোতে কোনো ল্যাম্পপোস্ট নেই ---------- */
       (function buildCurvedRoads() {
-        var c = document.createElement("canvas"); c.width = 128; c.height = 256;
-        var g = c.getContext("2d");
-        g.fillStyle = "#454a56"; g.fillRect(0, 0, 128, 256);
-        g.fillStyle = "rgba(255,255,255,0.05)";
-        for (var i = 0; i < 260; i++) g.fillRect(Math.random() * 128, Math.random() * 256, 2, 2);
-        g.fillStyle = "#e8e4da"; g.fillRect(4, 0, 3, 256); g.fillRect(121, 0, 3, 256);
-        g.fillStyle = "#ffd23f"; g.fillRect(61, 10, 6, 74); g.fillRect(61, 138, 6, 74);
-        var tex = new THREE.CanvasTexture(c);
-        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-        tex.colorSpace = THREE.SRGBColorSpace;
-        var roadMatC = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.94, side: THREE.DoubleSide });
-        var edgeMatC = new THREE.MeshStandardMaterial({ color: 0x9aa0a8, roughness: 0.95, side: THREE.DoubleSide });
+        var tex = asphaltTexture(true);
+        var roadMatC = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.96, side: THREE.DoubleSide });
+        var edgeMatC = new THREE.MeshStandardMaterial({ map: concreteTex, roughness: 0.96, side: THREE.DoubleSide });
         CURVES.forEach(function (cd) {
           var N = Math.max(24, Math.floor(cd.length / 3));
           var posArr = [], norArr = [], uvArr = [], idxArr = [];
@@ -1063,9 +1280,9 @@
       (function ringRoad() {
         var c = document.createElement("canvas"); c.width = 512; c.height = 512;
         var g = c.getContext("2d");
-        g.fillStyle = "#454a56"; g.fillRect(0, 0, 512, 512);
+        g.fillStyle = "#363a40"; g.fillRect(0, 0, 512, 512);
         g.fillStyle = "rgba(255,255,255,0.05)";
-        for (var i = 0; i < 500; i++) g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+        for (var i = 0; i < 5200; i++) { g.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,0.09)" : "rgba(0,0,0,0.15)"; g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); }
         g.strokeStyle = "#e8e4da"; g.lineWidth = 3;
         g.beginPath(); g.arc(256, 256, 253, 0, 6.29); g.stroke();
         g.beginPath(); g.arc(256, 256, 235, 0, 6.29); g.stroke();
@@ -1075,7 +1292,7 @@
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = 4;
         var ring = new THREE.Mesh(new THREE.RingGeometry(158, 174, 96),
-          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.94 }));
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.96 }));
         ring.rotation.x = -Math.PI / 2;
         ring.position.y = 0.015;
         ring.receiveShadow = true;
@@ -1089,12 +1306,12 @@
       (function buildRiver() {
         // the river itself, flowing east-west across the whole south
         var water = new THREE.Mesh(new THREE.PlaneGeometry(580, 32),
-          new THREE.MeshStandardMaterial({ color: 0x2b6fd6, roughness: 0.16, metalness: 0.15 }));
+          new THREE.MeshPhysicalMaterial({ map: riverTex, roughness: 0.12, metalness: 0.05, clearcoat: 0.7, envMapIntensity: 1.25 }));
         water.rotation.x = -Math.PI / 2;
         water.position.set(0, 0.01, 198);
         water.receiveShadow = true;
         scene.add(water);
-        var streakM = new THREE.MeshBasicMaterial({ color: 0x9fd0ff, transparent: true, opacity: 0.45 });
+        var streakM = new THREE.MeshBasicMaterial({ color: 0xd8f2ff, transparent: true, opacity: 0.28 });
         for (var i = 0; i < 30; i++) {
           var st = new THREE.Mesh(new THREE.PlaneGeometry(rand(9, 22), 0.55), streakM);
           st.rotation.x = -Math.PI / 2;
@@ -1103,7 +1320,7 @@
           scene.add(st);
         }
         // sandy banks on both sides
-        var sandM = new THREE.MeshStandardMaterial({ color: 0xcbb27a, roughness: 1 });
+        var sandM = new THREE.MeshStandardMaterial({ map: sandTex, roughness: 1 });
         [[180.6], [215.4]].forEach(function (bz) {
           var bank = new THREE.Mesh(new THREE.PlaneGeometry(580, 3.6), sandM);
           bank.rotation.x = -Math.PI / 2;
@@ -1112,13 +1329,14 @@
           scene.add(bank);
         });
         // bridge deck: from the ring-road side out to mid-river only
-        var deckM = new THREE.MeshStandardMaterial({ color: 0x565d6e, roughness: 0.9 });
+        var deckM = new THREE.MeshStandardMaterial({ map: concreteTex, roughness: 0.92 });
         var deck = new THREE.Mesh(new THREE.BoxGeometry(11, 0.24, 30), deckM);
         deck.position.set(31, 0, 182.5);
         deck.castShadow = true; deck.receiveShadow = true;
         scene.add(deck);
+        var deckTex = asphaltTexture(true);
         var deckTop = new THREE.Mesh(new THREE.PlaneGeometry(10.2, 29),
-          new THREE.MeshStandardMaterial({ color: 0x454a56, roughness: 0.94 }));
+          new THREE.MeshStandardMaterial({ map: deckTex, roughness: 0.96 }));
         deckTop.rotation.x = -Math.PI / 2;
         deckTop.position.set(31, 0.125, 182.5);
         deckTop.receiveShadow = true;
@@ -1133,6 +1351,36 @@
             post.position.set(rx, 0.55, pz);
             scene.add(post);
           }
+        });
+        // ব্রিজের কংক্রিট পিলার পানিতে নেমে গেছে, দুই পাশে দ্বিতীয়
+        // রেলিং আর বাতির খুঁটি — ডেকটা আর ভাসমান মনে হয় না
+        var pierM = new THREE.MeshStandardMaterial({ map: concreteTex, roughness: 0.95 });
+        [176, 186, 195].forEach(function (pz2) {
+          [-3.6, 3.6].forEach(function (off) {
+            var pier = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.92, 2.6, 14), pierM);
+            pier.position.set(31 + off, -1.05, pz2);
+            pier.castShadow = true;
+            scene.add(pier);
+          });
+          var beam2 = new THREE.Mesh(new THREE.BoxGeometry(10.8, 0.55, 1.1), pierM);
+          beam2.position.set(31, -0.32, pz2);
+          scene.add(beam2);
+        });
+        [25.9, 36.1].forEach(function (rx) {
+          var rail2 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 29), railM);
+          rail2.position.set(rx, 0.62, 182.5);
+          scene.add(rail2);
+        });
+        [174, 184, 194].forEach(function (lz, li) {
+          var side = li % 2 ? 1 : -1;
+          var lx = 31 + side * 4.9;
+          var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 3.6, 8), railM);
+          pole.position.set(lx, 1.9, lz); pole.castShadow = true; scene.add(pole);
+          var arm = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 0.08), railM);
+          arm.position.set(lx - side * 0.7, 3.68, lz); scene.add(arm);
+          var head = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.12, 0.28),
+            new THREE.MeshStandardMaterial({ color: 0x2e3138, roughness: 0.5, metalness: 0.5, emissive: 0xffe9a3, emissiveIntensity: 0.095 }));
+          head.position.set(lx - side * 1.35, 3.62, lz); scene.add(head);
         });
         // name texture for the entrance arch and the end barrier
         function bridgeSignTexture(big) {
@@ -1160,7 +1408,7 @@
           pole.position.set(rx, 2.3, 169.5); pole.castShadow = true; scene.add(pole);
         });
         var archSign = new THREE.Mesh(new THREE.BoxGeometry(11.4, 1.9, 0.3),
-          new THREE.MeshStandardMaterial({ map: bridgeSignTexture(true), roughness: 0.5, emissive: 0xffffff, emissiveMap: bridgeSignTexture(true), emissiveIntensity: 0.35 }));
+          new THREE.MeshStandardMaterial({ map: bridgeSignTexture(true), roughness: 0.5, emissive: 0xffffff, emissiveMap: bridgeSignTexture(true), emissiveIntensity: 0.133 }));
         archSign.position.set(31, 4.1, 169.5);
         archSign.castShadow = true;
         scene.add(archSign);
@@ -1185,7 +1433,7 @@
           t.colorSpace = THREE.SRGBColorSpace;
           t.anisotropy = 4;
           var sign = new THREE.Mesh(new THREE.BoxGeometry(8.6, 1.05, 0.16),
-            new THREE.MeshStandardMaterial({ map: t, roughness: 0.55, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.22 }));
+            new THREE.MeshStandardMaterial({ map: t, roughness: 0.55, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.084 }));
           sign.position.set(31, 2.55, 169.5);
           sign.castShadow = true;
           scene.add(sign);
@@ -1230,31 +1478,201 @@
       })();
 
       /* ---------- Buildings ---------- */
-      function facadeTexture(base, litRatio) {
-        var c = document.createElement("canvas"); c.width = 128; c.height = 256;
-        var g = c.getContext("2d");
-        g.fillStyle = base; g.fillRect(0, 0, 128, 256);
-        g.fillStyle = "rgba(0,0,0,0.16)"; g.fillRect(0, 0, 128, 10);
-        var cols = 5, rows = 12, cw = 128 / cols, ch = 256 / rows;
-        for (var x = 0; x < cols; x++) {
-          for (var y = 0; y < rows; y++) {
-            var lit = Math.random() < litRatio;
-            g.fillStyle = lit ? "#ffd98a" : "rgba(24,32,52,0.85)";
-            g.fillRect(x * cw + 4, y * ch + 5, cw - 8, ch - 9);
-            if (lit) { g.fillStyle = "rgba(255,255,255,0.35)"; g.fillRect(x * cw + 4, y * ch + 5, cw - 8, 3); }
+      /* বিল্ডিংয়ের দেয়াল: প্লাস্টারের ছোপ-দাগ, তলায় তলায় স্ল্যাবের
+         লাইন, ফ্রেমসহ জানালা (কাচে আকাশের প্রতিফলন, পর্দা, খোলা
+         পাল্লা), জানালার নিচে এসির আউটডোর ইউনিট, বারান্দার রেলিং,
+         বারান্দায় শুকাতে দেওয়া কাপড়, পানির পাইপ আর নিচতলায়
+         দোকানের শাটার — কুষ্টিয়ার রাস্তার ধারের ভবনের চেনা ছবি */
+      function facadeTexture(base, litRatio, floors) {
+        floors = floors || 7;
+        var W = 384, H = Math.max(320, floors * 88);
+        return canvasTexture(W, H, function (g, w, h) {
+          g.fillStyle = base; g.fillRect(0, 0, w, h);
+          // প্লাস্টারের বয়স: হালকা-গাঢ় ছোপ, বৃষ্টির পানির দাগ
+          for (var i = 0; i < 42; i++) {
+            g.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,0.07)" : "rgba(84,70,52,0.08)";
+            g.beginPath();
+            g.ellipse(Math.random() * w, Math.random() * h, 24 + Math.random() * 80, 16 + Math.random() * 52, Math.random() * 3, 0, 6.29);
+            g.fill();
           }
-        }
-        var t = new THREE.CanvasTexture(c);
-        t.colorSpace = THREE.SRGBColorSpace;
-        return t;
+          for (var st = 0; st < 16; st++) {
+            var sx = Math.random() * w;
+            var grd = g.createLinearGradient(0, 0, 0, h);
+            grd.addColorStop(0, "rgba(70,62,50,0.14)"); grd.addColorStop(1, "rgba(70,62,50,0)");
+            g.fillStyle = grd;
+            g.fillRect(sx, Math.random() * h * 0.4, 3 + Math.random() * 7, h * (0.25 + Math.random() * 0.5));
+          }
+          speckle(g, w, h, 2600, ["rgba(255,255,255,0.08)", "rgba(0,0,0,0.07)"], 2);
+          var cols = 5, cw = w / cols, fh = h / floors;
+          // ছাদের প্যারাপেটের ছায়া-লাইন
+          g.fillStyle = "rgba(0,0,0,0.22)"; g.fillRect(0, 0, w, 9);
+          g.fillStyle = "rgba(255,255,255,0.20)"; g.fillRect(0, 9, w, 3);
+          for (var f = 0; f < floors; f++) {
+            var fy = f * fh, ground = f === floors - 1;
+            // তলার স্ল্যাবের লাইন
+            g.fillStyle = "rgba(0,0,0,0.16)"; g.fillRect(0, fy + fh - 4, w, 4);
+            g.fillStyle = "rgba(255,255,255,0.14)"; g.fillRect(0, fy + fh - 7, w, 3);
+            for (var cx2 = 0; cx2 < cols; cx2++) {
+              var x0 = cx2 * cw;
+              if (ground && cx2 > 0 && cx2 < 4) {
+                // নিচতলা: দোকানের শাটার / কাচের সামনে
+                var shop = Math.random() < 0.72;
+                g.fillStyle = "rgba(0,0,0,0.28)"; g.fillRect(x0 + 7, fy + 16, cw - 14, fh - 20);
+                if (shop) {
+                  g.fillStyle = "#8d969e"; g.fillRect(x0 + 11, fy + 20, cw - 22, fh - 28);
+                  g.fillStyle = "rgba(0,0,0,0.20)";
+                  for (var sl = 0; sl < fh - 34; sl += 7) g.fillRect(x0 + 11, fy + 24 + sl, cw - 22, 2);
+                  g.fillStyle = "rgba(255,255,255,0.16)"; g.fillRect(x0 + 11, fy + 20, 7, fh - 28);
+                } else {
+                  var gg = g.createLinearGradient(x0, fy, x0 + cw, fy + fh);
+                  gg.addColorStop(0, "#9fc6d8"); gg.addColorStop(0.45, "#33566b"); gg.addColorStop(1, "#1d3444");
+                  g.fillStyle = gg; g.fillRect(x0 + 11, fy + 20, cw - 22, fh - 28);
+                  g.fillStyle = "rgba(255,255,255,0.28)";
+                  g.beginPath(); g.moveTo(x0 + 18, fy + fh - 12); g.lineTo(x0 + 48, fy + 20); g.lineTo(x0 + 68, fy + 20); g.lineTo(x0 + 38, fy + fh - 12); g.fill();
+                }
+                continue;
+              }
+              // জানালা: ফ্রেম, কাচ, মাঝের ভাগ, পর্দা
+              var wx = x0 + cw * 0.22, wy = fy + fh * 0.18, ww = cw * 0.56, wh = fh * 0.58;
+              g.fillStyle = "rgba(0,0,0,0.30)"; g.fillRect(wx - 4, wy - 4, ww + 8, wh + 10);
+              g.fillStyle = "#e8e4da"; g.fillRect(wx - 2, wy - 2, ww + 4, wh + 4);
+              var open = Math.random() < 0.16;
+              var glass = g.createLinearGradient(wx, wy, wx + ww, wy + wh);
+              if (open) { glass.addColorStop(0, "#20262c"); glass.addColorStop(1, "#11151a"); }
+              else if (Math.random() < litRatio) { glass.addColorStop(0, "#b9d9e8"); glass.addColorStop(0.5, "#5d87a0"); glass.addColorStop(1, "#2c4a5e"); }
+              else { glass.addColorStop(0, "#7fa8bc"); glass.addColorStop(0.55, "#3c5a6e"); glass.addColorStop(1, "#243a4a"); }
+              g.fillStyle = glass; g.fillRect(wx, wy, ww, wh);
+              if (!open && Math.random() < 0.45) { // পর্দা
+                g.fillStyle = ["rgba(244,238,224,0.85)", "rgba(214,178,196,0.8)", "rgba(178,205,196,0.8)"][(Math.random() * 3) | 0];
+                var pw2 = ww * (0.32 + Math.random() * 0.3);
+                if (Math.random() < 0.5) g.fillRect(wx, wy, pw2, wh); else g.fillRect(wx + ww - pw2, wy, pw2, wh);
+              }
+              if (!open) { // কাচে আকাশের ঝলক
+                g.fillStyle = "rgba(255,255,255,0.30)";
+                g.beginPath();
+                g.moveTo(wx + ww * 0.08, wy + wh); g.lineTo(wx + ww * 0.52, wy);
+                g.lineTo(wx + ww * 0.74, wy); g.lineTo(wx + ww * 0.3, wy + wh);
+                g.fill();
+              }
+              g.fillStyle = "#d8d2c4";
+              g.fillRect(wx + ww / 2 - 2, wy, 4, wh);
+              g.fillRect(wx, wy + wh * 0.42, ww, 3);
+              // সিল
+              g.fillStyle = "rgba(0,0,0,0.20)"; g.fillRect(wx - 5, wy + wh + 4, ww + 10, 4);
+              // এসির আউটডোর ইউনিট
+              if (!ground && Math.random() < 0.34) {
+                var ax = wx + ww * 0.12, ay = wy + wh + 9;
+                g.fillStyle = "#cfd4d6"; g.fillRect(ax, ay, ww * 0.72, fh * 0.17);
+                g.strokeStyle = "rgba(70,78,84,0.7)"; g.lineWidth = 2;
+                g.strokeRect(ax, ay, ww * 0.72, fh * 0.17);
+                g.beginPath(); g.arc(ax + ww * 0.24, ay + fh * 0.085, fh * 0.062, 0, 6.29); g.stroke();
+                g.fillStyle = "rgba(70,78,84,0.55)";
+                for (var gv = 0; gv < 4; gv++) g.fillRect(ax + ww * 0.44, ay + 4 + gv * fh * 0.038, ww * 0.22, 2);
+              }
+              // বারান্দা: স্ল্যাব, রেলিং, মাঝে মাঝে শুকানো কাপড়
+              if (!ground && f > 0 && Math.random() < 0.30) {
+                var by = wy + wh + 8;
+                g.fillStyle = "rgba(0,0,0,0.24)"; g.fillRect(x0 + 5, by + fh * 0.2, cw - 10, 5);
+                g.strokeStyle = "rgba(52,58,64,0.85)"; g.lineWidth = 2.4;
+                g.beginPath(); g.moveTo(x0 + 7, by); g.lineTo(x0 + cw - 7, by); g.stroke();
+                g.lineWidth = 1.6;
+                for (var rb = 0; rb <= 8; rb++) {
+                  g.beginPath(); g.moveTo(x0 + 7 + rb * (cw - 14) / 8, by); g.lineTo(x0 + 7 + rb * (cw - 14) / 8, by + fh * 0.2); g.stroke();
+                }
+                if (Math.random() < 0.5) {
+                  var clothCols = ["#e63946", "#ffd23f", "#2a9d8f", "#f4f1de", "#ff8fab"];
+                  for (var cl2 = 0; cl2 < 3; cl2++) {
+                    g.fillStyle = clothCols[(Math.random() * clothCols.length) | 0];
+                    g.fillRect(x0 + 12 + cl2 * (cw - 30) / 3, by + 2, (cw - 42) / 3, fh * 0.15);
+                  }
+                }
+              }
+            }
+          }
+          // পানির পাইপ ও তারের গোছা
+          [0.06, 0.94].forEach(function (fx2) {
+            g.fillStyle = "rgba(90,96,100,0.8)"; g.fillRect(w * fx2, 0, 5, h);
+            g.fillStyle = "rgba(255,255,255,0.18)"; g.fillRect(w * fx2, 0, 2, h);
+          });
+          g.fillStyle = "rgba(52,46,40,0.55)"; g.fillRect(0, h - 12, w, 12); // নিচের ময়লা প্লিন্থ
+        });
       }
-      var facadeMats = ["#e8e3d8", "#d9a08c", "#a8c3cf", "#cbb8dd", "#9fbfae", "#e5c07a", "#b08968"].map(function (col) {
-        var t = facadeTexture(col, 0.42);
-        return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
+      function facadeMaterial(col, lit, floors) {
+        var t = facadeTexture(col, lit, floors);
+        return new THREE.MeshStandardMaterial({ map: t, roughness: 0.88, envMapIntensity: 0.35 });
+      }
+      var FACADE_COLS = ["#e9e2d2", "#dfc3a8", "#c3d2d6", "#e6d7b8", "#c9d8c2", "#e8c9b8", "#d8cfc0", "#b9c9c4"];
+      // উচ্চতা অনুযায়ী তলার সংখ্যা — জানালা যেন টেনে লম্বা না হয়।
+      // টেক্সচার অলসভাবে বানানো হয়: যেটা সত্যিই ব্যবহার হয় শুধু
+      // সেটাই আঁকা হয়, তাই গেম শুরু হতে দেরি হয় না
+      var FACADE_FLOORS = [3, 5, 8, 11];
+      var facadeBands = FACADE_FLOORS.map(function () {
+        return FACADE_COLS.map(function () { return null; });
       });
-      var roofMat = new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.85, metalness: 0.25 });
-      var tinMats = [0x9fb4bc, 0x7d9b8a, 0xb08968, 0x8a9bb5].map(function (col) {
-        return new THREE.MeshStandardMaterial({ color: col, roughness: 0.5, metalness: 0.45 });
+      function facadeForHeight(h) {
+        var band = h < 11 ? 0 : h < 17 ? 1 : h < 24 ? 2 : 3;
+        var idx = (Math.random() * FACADE_COLS.length) | 0;
+        if (!facadeBands[band][idx]) {
+          facadeBands[band][idx] = facadeMaterial(FACADE_COLS[idx], 0.42, FACADE_FLOORS[band]);
+        }
+        return facadeBands[band][idx];
+      }
+      var roofTex = canvasTexture(256, 256, function (g, w, h) {
+        g.fillStyle = "#7c7a72"; g.fillRect(0, 0, w, h);
+        for (var i = 0; i < 24; i++) {
+          g.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,0.06)" : "rgba(40,38,32,0.10)";
+          g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 20 + Math.random() * 60, 14 + Math.random() * 40, Math.random() * 3, 0, 6.29); g.fill();
+        }
+        speckle(g, w, h, 2400, ["rgba(255,255,255,0.09)", "rgba(0,0,0,0.12)"], 2);
+        g.strokeStyle = "rgba(60,58,52,0.5)"; g.lineWidth = 2;
+        g.strokeRect(1, 1, w - 2, h - 2);
+      }, 3, 3);
+      var roofMat = new THREE.MeshStandardMaterial({ map: roofTex, roughness: 0.94 });
+      var tinTex = canvasTexture(256, 256, function (g, w, h) {
+        g.fillStyle = "#c8ced2"; g.fillRect(0, 0, w, h);
+        for (var x = 0; x < w; x += 16) {
+          var grd = g.createLinearGradient(x, 0, x + 16, 0);
+          grd.addColorStop(0, "rgba(0,0,0,0.28)"); grd.addColorStop(0.45, "rgba(255,255,255,0.30)"); grd.addColorStop(1, "rgba(0,0,0,0.28)");
+          g.fillStyle = grd; g.fillRect(x, 0, 16, h);
+        }
+        for (var i = 0; i < 14; i++) {
+          g.fillStyle = "rgba(146,92,54,0.16)";
+          g.beginPath(); g.ellipse(Math.random() * w, Math.random() * h, 8 + Math.random() * 30, 20 + Math.random() * 60, 0, 0, 6.29); g.fill();
+        }
+        speckle(g, w, h, 900, ["rgba(0,0,0,0.10)", "rgba(255,255,255,0.12)"], 2);
+      }, 4, 2);
+      var tinMats = [0xb8c4ca, 0x9db8a8, 0xc4a888, 0xa8b8cc].map(function (col) {
+        return new THREE.MeshStandardMaterial({ color: col, map: tinTex, bumpMap: tinTex, bumpScale: 0.5, roughness: 0.48, metalness: 0.55, envMapIntensity: 0.8 });
+      });
+      /* রাস্তার ধারের দোকানের সাইনবোর্ড আর শাটার — সাধারণ ভবনের
+         নিচতলায় বসে, কুষ্টিয়ার বাজারের মতো ঘন সাইনবোর্ডের সারি */
+      var shutterTex = canvasTexture(256, 256, function (g, w, h) {
+        g.fillStyle = "#98a1a8"; g.fillRect(0, 0, w, h);
+        for (var y = 0; y < h; y += 14) {
+          g.fillStyle = "rgba(255,255,255,0.20)"; g.fillRect(0, y, w, 3);
+          g.fillStyle = "rgba(0,0,0,0.26)"; g.fillRect(0, y + 10, w, 4);
+        }
+        speckle(g, w, h, 700, ["rgba(90,70,50,0.14)", "rgba(255,255,255,0.10)"], 2);
+        g.fillStyle = "rgba(40,44,48,0.8)"; g.fillRect(w / 2 - 26, h - 34, 52, 9);
+      }, 2, 1);
+      var shopSignMats2 = [
+        ["কুষ্টিয়া ফার্মেসি", "#0e5c3a"], ["মা বস্ত্র বিতান", "#7a1f1f"], ["আকাশ ইলেকট্রনিক্স", "#0d3b8c"],
+        ["জনতা হোটেল অ্যান্ড রেস্টুরেন্ট", "#7a4a12"], ["মিম কসমেটিকস", "#8e2a5c"], ["সোনালী জুয়েলার্স", "#5b3a0e"],
+        ["নিউ মোবাইল গ্যালারি", "#123a6b"], ["বই ঘর ও স্টেশনারি", "#14532d"], ["মিষ্টি মুখ", "#9c2b2e"],
+        ["ফার্নিচার হাউস", "#4a3421"], ["কম্পিউটার সেন্টার", "#1d3557"], ["গার্মেন্টস গ্যালারি", "#6d214f"],
+        ["হার্ডওয়্যার অ্যান্ড স্যানিটারি", "#37474f"], ["চা ও নাস্তা ঘর", "#7a3b12"]
+      ].map(function (d) {
+        var t = canvasTexture(768, 144, function (g, w, h) {
+          g.fillStyle = d[1]; g.fillRect(0, 0, w, h);
+          g.strokeStyle = "rgba(255,255,255,0.85)"; g.lineWidth = 6; g.strokeRect(9, 9, w - 18, h - 18);
+          g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle";
+          var fs = 70;
+          g.font = "800 " + fs + "px 'Hind Siliguri', sans-serif";
+          while (g.measureText(d[0]).width > w - 90 && fs > 40) { fs -= 4; g.font = "800 " + fs + "px 'Hind Siliguri', sans-serif"; }
+          g.fillText(d[0], w / 2, h / 2 + 4);
+        });
+        t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+        return new THREE.MeshStandardMaterial({ map: t, roughness: 0.55, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.14 });
       });
 
       /* ---------- Small paper posters, Dhaka style — coaching, tuition,
@@ -1396,6 +1814,13 @@
       var mallHome = null; // মলের অবস্থান — ক্রেতারা পিপল-ফ্যাক্টরি তৈরি হওয়ার পরে বসে
       var garages = []; // গ্যারেজগুলোর অবস্থা (শাটার/মেরামত) — buildGarage ভরে
       (function buildCity() {
+        var parapetList = [], tankList = [];
+        var signLists = shopSignMats2.map(function () { return []; });
+        var shutterList = [], awningLists = [[], [], [], []];
+        var shutterMat2 = new THREE.MeshStandardMaterial({ map: shutterTex, bumpMap: shutterTex, bumpScale: 0.4, roughness: 0.5, metalness: 0.55 });
+        var awningMats2 = [0x9e3b32, 0x1d6a5a, 0x2c4a7c, 0xb57a1e].map(function (col) {
+          return new THREE.MeshStandardMaterial({ color: col, roughness: 0.8 });
+        });
         GRID.forEach(function (i) {
           GRID.forEach(function (j) {
             if (i === 2 && j === 2) return; // এই ব্লকে কুষ্টিয়া পলিটেকনিক ইনস্টিটিউট ক্যাম্পাস (নিচে আলাদা করে বানানো)
@@ -1427,7 +1852,7 @@
               if (Math.random() < 0.14) return; // empty lot sometimes
               var w = rand(15, 19), d = rand(15, 19), h = rand(7, 19); // কুষ্টিয়া মফস্বল শহর — বেশিরভাগই নিচু ভবন
               if (Math.random() < 0.12) h = rand(20, 29); // হাতে গোনা কয়েকটা উঁচু ভবন
-              var mat = pick(facadeMats);
+              var mat = facadeForHeight(h);
               var b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [mat, mat, roofMat, roofMat, mat, mat]);
               b.position.set(cx + s[0], 0.3 + h / 2, cz + s[1]);
               b.castShadow = true; b.receiveShadow = true;
@@ -1435,15 +1860,15 @@
               addCollider(cx + s[0], cz + s[1], w, d);
               if (Math.random() < 0.85) addBuildingPosters(cx + s[0], cz + s[1], w, d);
               if (Math.random() < 0.28) { // neon ground-floor storefront glow
-                var neonCol = pick([0xff2e7e, 0x19d3c5, 0xffc53d, 0x9b5de5, 0x4cc9f0]);
+                var neonCol = pick([0x8e2a3c, 0x14665a, 0xb57a1e, 0x3d4a7a, 0x6d4a2f]);
                 var band = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, 1.5, d + 0.24),
-                  new THREE.MeshStandardMaterial({ color: 0x1c1f26, emissive: neonCol, emissiveIntensity: 0.55, roughness: 0.4 }));
+                  new THREE.MeshStandardMaterial({ color: neonCol, roughness: 0.6 }));
                 band.position.set(cx + s[0], 1.05, cz + s[1]);
                 scene.add(band);
               }
               if (Math.random() < 0.16 && h > 16) { // vertical neon sign
                 var sign = new THREE.Mesh(new THREE.BoxGeometry(0.3, h * 0.55, 1.5),
-                  new THREE.MeshBasicMaterial({ color: pick([0xff5d8f, 0x35f2e2, 0xffd23f, 0xc77dff]) }));
+                  new THREE.MeshStandardMaterial({ color: pick([0xc22e4a, 0x0e7c74, 0xd99a26, 0x5b4a9e]), roughness: 0.55 }));
                 var face = Math.floor(rand(0, 4));
                 var off = (face < 2 ? w : d) / 2 + 0.18;
                 sign.position.set(
@@ -1464,9 +1889,99 @@
                 rb.position.set(cx + s[0], 0.3 + h + 1.1, cz + s[1]);
                 rb.castShadow = true; scene.add(rb);
               }
+              /* রাস্তার দিকের মুখে দোকান: বাংলায় সাইনবোর্ড, নিচে
+                 শাটার আর টিন/কাপড়ের ছাউনি — বাজারের রাস্তার ছবি */
+              var bx2 = cx + s[0], bz2 = cz + s[1];
+              parapetList.push([bx2, bz2, w, d, h]);
+              if (h >= 12.5 && Math.random() < 0.62) {
+                tankList.push([bx2 + rand(-w / 4, w / 4), 0.3 + h, bz2 + rand(-d / 4, d / 4)]);
+              }
+              if (Math.random() < 0.88) {
+                var faceX = Math.random() < 0.5;
+                var fSign = faceX ? Math.sign(s[0]) : Math.sign(s[1]);
+                var faceW = faceX ? d : w;
+                var signW = Math.min(faceW - 1.6, 9.5);
+                var signIdx = (Math.random() * shopSignMats2.length) | 0;
+                var awnIdx = (Math.random() * awningMats2.length) | 0;
+                if (faceX) {
+                  var ry2 = fSign > 0 ? Math.PI / 2 : -Math.PI / 2;
+                  signLists[signIdx].push([bx2 + fSign * (w / 2 + 0.09), 3.95, bz2, ry2, signW, 1.28]);
+                  shutterList.push([bx2 + fSign * (w / 2 + 0.07), 1.62, bz2, ry2, Math.min(faceW - 2.4, 7.6), 2.55]);
+                  awningLists[awnIdx].push([bx2 + fSign * (w / 2 + 0.68), 3.12, bz2, 0, -fSign * 0.3, 1.35, signW]);
+                } else {
+                  var ry3 = fSign > 0 ? 0 : Math.PI;
+                  signLists[signIdx].push([bx2, 3.95, bz2 + fSign * (d / 2 + 0.09), ry3, signW, 1.28]);
+                  shutterList.push([bx2, 1.62, bz2 + fSign * (d / 2 + 0.07), ry3, Math.min(faceW - 2.4, 7.6), 2.55]);
+                  awningLists[awnIdx].push([bx2, 3.12, bz2 + fSign * (d / 2 + 0.68), fSign * 0.3, 0, signW, 1.35]);
+                }
+              }
             });
           });
         });
+        /* দোকানের সাইনবোর্ড/শাটার/ছাউনি — ম্যাটেরিয়াল অনুযায়ী
+           InstancedMesh, শত শত আলাদা মেশের বদলে হাতে-গোনা draw call */
+        var im4 = new THREE.Matrix4(), iq = new THREE.Quaternion(), ie = new THREE.Euler(), iv = new THREE.Vector3(), isc = new THREE.Vector3();
+        function instancedPlanes(list, mat) {
+          if (!list.length) return;
+          var mesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), mat, list.length);
+          list.forEach(function (t, idx) {
+            ie.set(0, t[3], 0); iq.setFromEuler(ie);
+            im4.compose(iv.set(t[0], t[1], t[2]), iq, isc.set(t[4], t[5], 1));
+            mesh.setMatrixAt(idx, im4);
+          });
+          mesh.instanceMatrix.needsUpdate = true;
+          mesh.receiveShadow = true;
+          scene.add(mesh);
+        }
+        signLists.forEach(function (list, idx) { instancedPlanes(list, shopSignMats2[idx]); });
+        instancedPlanes(shutterList, shutterMat2);
+        awningLists.forEach(function (list, idx) {
+          if (!list.length) return;
+          var mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.08, 1), awningMats2[idx], list.length);
+          list.forEach(function (t, i2) {
+            ie.set(t[3], 0, t[4]); iq.setFromEuler(ie);
+            im4.compose(iv.set(t[0], t[1], t[2]), iq, isc.set(t[5], 1, t[6]));
+            mesh.setMatrixAt(i2, im4);
+          });
+          mesh.instanceMatrix.needsUpdate = true;
+          mesh.castShadow = true;
+          scene.add(mesh);
+        });
+        /* ছাদের প্যারাপেট আর কালো পানির ট্যাংক — InstancedMesh-এ
+           একসাথে, তাই শত ভবনেও draw call মাত্র কয়েকটা */
+        var pm4 = new THREE.Matrix4(), pq = new THREE.Quaternion(), pv = new THREE.Vector3(), ps = new THREE.Vector3();
+        var parapets = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1),
+          new THREE.MeshStandardMaterial({ map: concreteTex, roughness: 0.95 }), parapetList.length * 4);
+        var pIdx = 0;
+        parapetList.forEach(function (b) {
+          var topY = 0.3 + b[4] + 0.22;
+          [[b[0], b[1] - b[3] / 2 + 0.14, b[2] + 0.1, 0.28],
+           [b[0], b[1] + b[3] / 2 - 0.14, b[2] + 0.1, 0.28],
+           [b[0] - b[2] / 2 + 0.14, b[1], 0.28, b[3] + 0.1],
+           [b[0] + b[2] / 2 - 0.14, b[1], 0.28, b[3] + 0.1]].forEach(function (e) {
+            pm4.compose(pv.set(e[0], topY, e[1]), pq.identity(), ps.set(e[2], 0.46, e[3]));
+            parapets.setMatrixAt(pIdx++, pm4);
+          });
+        });
+        parapets.instanceMatrix.needsUpdate = true;
+        parapets.receiveShadow = true;
+        scene.add(parapets);
+        if (tankList.length) {
+          var tanks = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.02, 1.08, 1.5, 16),
+            new THREE.MeshStandardMaterial({ color: 0x1c1e22, roughness: 0.55 }), tankList.length);
+          var lids = new THREE.InstancedMesh(new THREE.CylinderGeometry(1.1, 1.1, 0.18, 16),
+            new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.5 }), tankList.length);
+          tankList.forEach(function (t, idx) {
+            pm4.compose(pv.set(t[0], t[1] + 0.75, t[2]), pq.identity(), ps.set(1, 1, 1));
+            tanks.setMatrixAt(idx, pm4);
+            pm4.compose(pv.set(t[0], t[1] + 1.58, t[2]), pq, ps);
+            lids.setMatrixAt(idx, pm4);
+          });
+          tanks.instanceMatrix.needsUpdate = true;
+          lids.instanceMatrix.needsUpdate = true;
+          tanks.castShadow = true;
+          scene.add(tanks); scene.add(lids);
+        }
       })();
 
       /* ---------- Mim's Avenue: one whole big building that is a single
@@ -1601,7 +2116,7 @@
           var velvet = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.06, 0.9),
             new THREE.MeshStandardMaterial({ color: 0x5b1220, roughness: 1 }));
           velvet.position.y = 1.05; jg.add(velvet);
-          var goldM = new THREE.MeshStandardMaterial({ color: 0xffc53d, metalness: 0.95, roughness: 0.18, emissive: 0x664d00, emissiveIntensity: 0.4 });
+          var goldM = new THREE.MeshStandardMaterial({ color: 0xffc53d, metalness: 0.95, roughness: 0.18, emissive: 0x664d00, emissiveIntensity: 0.152 });
           for (var gi = 0; gi < 5; gi++) { // সোনার চুড়ি-আংটির সারি
             var ring = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.028, 8, 18), goldM);
             ring.position.set(-1.3 + gi * 0.65, 1.16, -0.18); ring.rotation.x = 0.35;
@@ -1627,7 +2142,7 @@
           sg.fillText("স্বর্ণ জুয়েলারি", 256, 58);
           var signTex = new THREE.CanvasTexture(signC); signTex.colorSpace = THREE.SRGBColorSpace;
           var sign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.74),
-            new THREE.MeshStandardMaterial({ map: signTex, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: 0.45, roughness: 0.5 }));
+            new THREE.MeshStandardMaterial({ map: signTex, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: 0.171, roughness: 0.5 }));
           sign.position.set(0, 2.35, 0.62); jg.add(sign);
           jg.position.set(-7.2, 0.51, -5.6); jg.rotation.y = 0.5;
           grp.add(jg);
@@ -1659,7 +2174,7 @@
         // the name in big letters: a roof board readable from all four
         // sides, plus wall signs facing the two nearest roads
         var signTex = mallSignTexture();
-        var signMat = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: 0.5 });
+        var signMat = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: 0.19 });
         var board = new THREE.Mesh(new THREE.BoxGeometry(15, 3.6, 15),
           [signMat, signMat, pinkDarkM, pinkDarkM, signMat, signMat]);
         board.position.y = 0.3 + H + 2.4; board.castShadow = true; grp.add(board);
@@ -1726,7 +2241,7 @@
           new THREE.MeshStandardMaterial({ map: shTex, roughness: 0.45, metalness: 0.6 }));
         shutter.position.set(0, 4.6, -4.3); shutter.castShadow = true; grp.add(shutter);
         var sign = new THREE.Mesh(new THREE.PlaneGeometry(8.8, 1.92),
-          new THREE.MeshStandardMaterial({ map: garageSignTexture(), emissive: 0xffffff, emissiveMap: garageSignTexture(), emissiveIntensity: 0.4, roughness: 0.5 }));
+          new THREE.MeshStandardMaterial({ map: garageSignTexture(), emissive: 0xffffff, emissiveMap: garageSignTexture(), emissiveIntensity: 0.152, roughness: 0.5 }));
         sign.position.set(0, 5.95, -4.35); sign.rotation.y = Math.PI; grp.add(sign);
         var signBack = new THREE.Mesh(new THREE.BoxGeometry(9.2, 2.1, 0.25),
           new THREE.MeshStandardMaterial({ color: 0x0d2b45, roughness: 0.7 }));
@@ -1838,7 +2353,7 @@
       }
       function buildAkashTower(x, z) {
         var w = 17, d = 17, h = 58;
-        var glassMat = new THREE.MeshStandardMaterial({ map: facadeTexture("#7ea8cc", 0.5), roughness: 0.35, metalness: 0.25 });
+        var glassMat = facadeMaterial("#7ea8cc", 0.68, 13); glassMat.roughness = 0.32; glassMat.metalness = 0.3; glassMat.envMapIntensity = 1.1; if (envTex) glassMat.envMap = envTex;
         var b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [glassMat, glassMat, roofMat, roofMat, glassMat, glassMat]);
         b.position.set(x, 0.3 + h / 2, z);
         b.castShadow = true; b.receiveShadow = true;
@@ -1851,7 +2366,7 @@
         scene.add(band);
         // big name board on the roof, readable from all four sides
         var signTex = towerSignTexture();
-        var signMat = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: 0.55 });
+        var signMat = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: 0.209 });
         var darkMat = new THREE.MeshStandardMaterial({ color: 0x0d1b2e, roughness: 0.7 });
         var board = new THREE.Mesh(new THREE.BoxGeometry(13.5, 3.4, 13.5),
           [signMat, signMat, darkMat, darkMat, signMat, signMat]);
@@ -1896,7 +2411,7 @@
         return t;
       }
       function buildNamedBuilding(x, z, o) {
-        var mat = new THREE.MeshStandardMaterial({ map: facadeTexture(o.col, 0.42), roughness: 0.8 });
+        var mat = facadeMaterial(o.col, 0.42, Math.max(3, Math.round(o.h / 3.2)));
         var b = new THREE.Mesh(new THREE.BoxGeometry(o.w, o.h, o.d), [mat, mat, roofMat, roofMat, mat, mat]);
         b.position.set(x, 0.3 + o.h / 2, z);
         b.castShadow = true; b.receiveShadow = true;
@@ -1904,11 +2419,11 @@
         addCollider(x, z, o.w, o.d);
         // accent band at street level
         var band = new THREE.Mesh(new THREE.BoxGeometry(o.w + 0.26, 1.6, o.d + 0.26),
-          new THREE.MeshStandardMaterial({ color: 0x1c1f26, emissive: new THREE.Color(o.accent), emissiveIntensity: 0.5, roughness: 0.4 }));
+          new THREE.MeshStandardMaterial({ color: 0x1c1f26, emissive: new THREE.Color(o.accent), emissiveIntensity: 0.19, roughness: 0.4 }));
         band.position.set(x, 1.1, z);
         scene.add(band);
         if (o.cross) { // a big red cross over the hospital entrance
-          var crossM = new THREE.MeshStandardMaterial({ color: 0xd7263d, emissive: 0xd7263d, emissiveIntensity: 0.55, roughness: 0.5 });
+          var crossM = new THREE.MeshStandardMaterial({ color: 0xd7263d, emissive: 0xd7263d, emissiveIntensity: 0.209, roughness: 0.5 });
           var cv = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.9, 0.18), crossM);
           cv.position.set(x, 5.6, z + o.d / 2 + 0.14); scene.add(cv);
           var ch = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.5, 0.18), crossM);
@@ -1917,7 +2432,7 @@
         // the name in big letters: a roof board readable from all four
         // sides, plus wall signs at street level
         var signTex = namedSignTexture(o);
-        var signMat = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: 0.5 });
+        var signMat = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: signTex, emissiveIntensity: 0.19 });
         var darkMat = new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.7 });
         var bw = Math.min(o.w - 1.5, 15);
         var board = new THREE.Mesh(new THREE.BoxGeometry(bw, 3.4, bw),
@@ -1956,7 +2471,7 @@
       function buildMosque(x, z) {
         var W = 25, D = 19, H = 9.5;
         var grp = new THREE.Group();
-        var wallM = new THREE.MeshStandardMaterial({ map: facadeTexture("#e9f4ec", 0.16), roughness: 0.85 });
+        var wallM = facadeMaterial("#e9f4ec", 0.16, 4);
         var greenM = new THREE.MeshStandardMaterial({ color: 0x1d7a4f, roughness: 0.42, metalness: 0.25 });
         var whiteM = new THREE.MeshStandardMaterial({ color: 0xf4f8f4, roughness: 0.7 });
         var goldM = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.3, metalness: 0.8 });
@@ -2002,7 +2517,7 @@
         var porchRoof = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.35, 2.1), greenM);
         porchRoof.position.set(0, 3.75, D / 2 + 0.85); grp.add(porchRoof);
         var signTexM = mosqueSignTexture();
-        var signMatM = new THREE.MeshStandardMaterial({ map: signTexM, roughness: 0.5, emissive: 0xffffff, emissiveMap: signTexM, emissiveIntensity: 0.45 });
+        var signMatM = new THREE.MeshStandardMaterial({ map: signTexM, roughness: 0.5, emissive: 0xffffff, emissiveMap: signTexM, emissiveIntensity: 0.171 });
         var frontSign = new THREE.Mesh(new THREE.PlaneGeometry(15.5, 3.85), signMatM);
         frontSign.position.set(0, 6.9, D / 2 + 0.07); grp.add(frontSign);
         var sideSign = new THREE.Mesh(new THREE.PlaneGeometry(13, 3.25), signMatM);
@@ -2036,48 +2551,250 @@
         scene.add(flag);
       }
 
-      /* ---------- Street lamps only — রাস্তার ধারের গাছগুলো সরিয়ে
-         দেওয়া হয়েছে, ল্যাম্পপোস্টগুলো আগের মতোই আছে ---------- */
+      /* ---------- রাস্তার বাতি: খুঁটি, রাস্তার দিকে বাঁকানো বাহু,
+         মাথায় LED হেড — সব InstancedMesh, খরচ কম ---------- */
       (function scatter() {
         var m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3(1, 1, 1);
-
-        // street lamps along roads
-        var poleMat = new THREE.MeshStandardMaterial({ color: 0x2e3138, roughness: 0.6, metalness: 0.6 });
-        var bulbMat = new THREE.MeshStandardMaterial({ color: 0xfff2c0, emissive: 0xffc46b, emissiveIntensity: 2.2 });
-        var poleGeo = new THREE.CylinderGeometry(0.09, 0.12, 5.6, 6);
-        var bulbGeo = new THREE.SphereGeometry(0.32, 10, 8);
+        var poleMat = new THREE.MeshStandardMaterial({ color: 0x3a4149, roughness: 0.45, metalness: 0.75 });
+        var bulbMat = new THREE.MeshStandardMaterial({ color: 0xfff6da, emissive: 0xffe9a3, emissiveIntensity: 0.35 });
         var lampPos = [];
         roadLines.forEach(function (p) {
           for (var s = -120; s <= 120; s += 40) {
-            lampPos.push([s + rand(-2, 2), p - 9.4]); lampPos.push([s + 20, p + 9.4]);
+            lampPos.push([s + rand(-2, 2), p - 9.4, 1]);
+            lampPos.push([s + 20, p + 9.4, -1]);
           }
         });
         // ল্যাম্পপোস্ট শুধু রাস্তার পাশে/ফুটপাতে থাকবে — কোনো ল্যাম্প
         // যেন কোনো রাস্তার ওপরে (সোজা রাস্তা, গোল রিং রোড বা বাঁকা
-        // রাস্তা — যেটাই হোক) না পড়ে; মোড়ের কাছে অন্য রাস্তার ওপরে
-        // পড়ে যাওয়া ল্যাম্পগুলো বাদ
+        // রাস্তা — যেটাই হোক) না পড়ে
         lampPos = lampPos.filter(function (p) {
           for (var li = 0; li < roadLines.length; li++) {
-            if (Math.abs(p[0] - roadLines[li]) < 8) return false; // খাড়া রাস্তার ওপরে
-            if (Math.abs(p[1] - roadLines[li]) < 8) return false; // শোয়া রাস্তার ওপরে
+            if (Math.abs(p[0] - roadLines[li]) < 8) return false;
+            if (Math.abs(p[1] - roadLines[li]) < 8) return false;
           }
           var rr = Math.hypot(p[0], p[1]);
-          if (Math.abs(rr - 166) < 9) return false; // গোল রিং রোডের ওপরে
-          if (distToCurve(p[0], p[1]) < 9) return false; // বাঁকা রাস্তার ওপরে
+          if (Math.abs(rr - 166) < 9) return false;
+          if (distToCurve(p[0], p[1]) < 9) return false;
           return true;
         });
-        var poles = new THREE.InstancedMesh(poleGeo, poleMat, lampPos.length);
-        var bulbs = new THREE.InstancedMesh(bulbGeo, bulbMat, lampPos.length);
+        var n = lampPos.length;
+        var poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.07, 0.13, 5.9, 8), poleMat, n);
+        var bases = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.26, 0.55, 10), poleMat, n);
+        var armGeo = new THREE.BoxGeometry(0.09, 0.09, 1.85); armGeo.translate(0, 0, 0.85);
+        var arms = new THREE.InstancedMesh(armGeo, poleMat, n);
+        var heads = new THREE.InstancedMesh(new THREE.BoxGeometry(0.36, 0.13, 0.78), poleMat, n);
+        var bulbs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.27, 0.045, 0.6), bulbMat, n);
         lampPos.forEach(function (p, idx) {
-          m4.compose(v.set(p[0], 2.8, p[1]), q.identity(), sc);
-          poles.setMatrixAt(idx, m4);
-          m4.compose(v.set(p[0], 5.7, p[1]), q, sc);
-          bulbs.setMatrixAt(idx, m4);
+          m4.compose(v.set(p[0], 2.95, p[1]), q.identity(), sc); poles.setMatrixAt(idx, m4);
+          m4.compose(v.set(p[0], 0.28, p[1]), q, sc); bases.setMatrixAt(idx, m4);
+          e.set(0, p[2] > 0 ? 0 : Math.PI, 0); q.setFromEuler(e);
+          m4.compose(v.set(p[0], 5.82, p[1]), q, sc); arms.setMatrixAt(idx, m4);
+          m4.compose(v.set(p[0], 5.76, p[1] + p[2] * 1.68), q.identity(), sc); heads.setMatrixAt(idx, m4);
+          m4.compose(v.set(p[0], 5.68, p[1] + p[2] * 1.68), q, sc); bulbs.setMatrixAt(idx, m4);
         });
-        scene.add(poles); scene.add(bulbs);
-        // lamp posts are solid: the player and his vehicles bump into
-        // them instead of passing straight through
+        [poles, bases, arms, heads, bulbs].forEach(function (mesh) {
+          mesh.instanceMatrix.needsUpdate = true;
+          mesh.castShadow = true;
+          scene.add(mesh);
+        });
         lampPos.forEach(function (p) { addCollider(p[0], p[1], 0.55, 0.55); });
+      })();
+
+      /* ---------- বিদ্যুতের খুঁটি আর ঝুলন্ত তার: কুষ্টিয়ার রাস্তার
+         সবচেয়ে চেনা দৃশ্য — কংক্রিটের খুঁটি, ক্রস-আর্ম, মাঝে মাঝে
+         ট্রান্সফরমার, আর খুঁটি থেকে খুঁটিতে ঢেউ খেয়ে ঝুলে থাকা
+         কালো তারের গোছা ---------- */
+      (function utilityPoles() {
+        var lines = [];
+        var lineA = [], lineB = [], lineC = [];
+        for (var z = -142; z <= 142; z += 31) {
+          if (roadLines.some(function (p) { return Math.abs(z - p) < 11; })) continue;
+          if (Math.abs(z + 102) < 8 || Math.abs(z - 3) < 8) continue; // ফুট ওভারব্রিজের সিঁড়ি
+          if (distToCurve(84.4, z) < 9.5) continue;
+          lineA.push([84.4, z]);
+        }
+        for (var x = -142; x <= 142; x += 31) {
+          if (roadLines.some(function (p) { return Math.abs(x - p) < 11; })) continue;
+          if (x > 94 && x < 114) continue; // ছেঁউড়িয়ার চা স্টল
+          if (distToCurve(x, 84.4) < 9.5) continue;
+          lineB.push([x, 84.4]);
+        }
+        for (var z2 = -142; z2 <= 60; z2 += 31) {
+          if (roadLines.some(function (p) { return Math.abs(z2 - p) < 11; })) continue;
+          if (distToCurve(-84.4, z2) < 9.5) continue;
+          lineC.push([-84.4, z2]);
+        }
+        lines = [lineA, lineB, lineC];
+        var all = [];
+        lines.forEach(function (ln) { ln.forEach(function (pt) { all.push(pt); }); });
+        if (!all.length) return;
+        var m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3(1, 1, 1);
+        var concM = new THREE.MeshStandardMaterial({ map: concreteTex, roughness: 0.95 });
+        var steelM = new THREE.MeshStandardMaterial({ color: 0x3a4149, roughness: 0.5, metalness: 0.7 });
+        var poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.16, 7.8, 8), concM, all.length);
+        var cross = new THREE.InstancedMesh(new THREE.BoxGeometry(1.9, 0.12, 0.12), steelM, all.length);
+        var transAt = all.filter(function (_, idx) { return idx % 5 === 2; });
+        var transformers = new THREE.InstancedMesh(new THREE.BoxGeometry(0.95, 1.15, 0.7),
+          new THREE.MeshStandardMaterial({ color: 0x4c5a54, roughness: 0.45, metalness: 0.6 }), transAt.length);
+        all.forEach(function (pt, idx) {
+          var horiz = Math.abs(pt[1] - 84.4) < 0.1;
+          m4.compose(v.set(pt[0], 3.9, pt[1]), q.identity(), sc); poles.setMatrixAt(idx, m4);
+          e.set(0, horiz ? Math.PI / 2 : 0, 0); q.setFromEuler(e);
+          m4.compose(v.set(pt[0], 7.35, pt[1]), q, sc); cross.setMatrixAt(idx, m4);
+          addCollider(pt[0], pt[1], 0.55, 0.55);
+        });
+        transAt.forEach(function (pt, idx) {
+          m4.compose(v.set(pt[0], 6.15, pt[1]), q.identity(), sc);
+          transformers.setMatrixAt(idx, m4);
+        });
+        [poles, cross, transformers].forEach(function (mesh) {
+          mesh.instanceMatrix.needsUpdate = true;
+          mesh.castShadow = true;
+          scene.add(mesh);
+        });
+        // ঝুলন্ত তার: দুই খুঁটির মাঝে ক্যাটেনারি-ঢেউ
+        var wirePts = [];
+        lines.forEach(function (ln) {
+          var horiz = ln.length && Math.abs(ln[0][1] - 84.4) < 0.1;
+          for (var i = 0; i < ln.length - 1; i++) {
+            var a = ln[i], b = ln[i + 1];
+            var dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            if (dist > 42) continue;
+            [-0.8, 0, 0.8].forEach(function (off, wi) {
+              var topY = 7.45 - wi * 0.22;
+              var prev = null;
+              for (var k = 0; k <= 10; k++) {
+                var t = k / 10;
+                var sag = Math.sin(t * Math.PI) * 0.65;
+                var px = a[0] + (b[0] - a[0]) * t + (horiz ? 0 : off);
+                var pz = a[1] + (b[1] - a[1]) * t + (horiz ? off : 0);
+                var py = topY - sag;
+                if (prev) wirePts.push(prev[0], prev[1], prev[2], px, py, pz);
+                prev = [px, py, pz];
+              }
+            });
+          }
+        });
+        var wireGeo = new THREE.BufferGeometry();
+        wireGeo.setAttribute("position", new THREE.Float32BufferAttribute(wirePts, 3));
+        var wires = new THREE.LineSegments(wireGeo,
+          new THREE.LineBasicMaterial({ color: 0x1c1f24, transparent: true, opacity: 0.78 }));
+        scene.add(wires);
+      })();
+
+      /* ---------- গাছপালা, খেজুর-নারকেল, দূরের মাঠ আর দিগন্তের
+         গাছের সারি: শহরের বাইরেটা যেন ফাঁকা ঘাসের মাঠ না লাগে ---------- */
+      (function greenery() {
+        var treeSpots = [];
+        for (var a = 0; a < Math.PI * 2; a += 0.145) {
+          var r = 188 + Math.sin(a * 7.3) * 9 + rand(-3, 3);
+          var x = Math.cos(a) * r, z = Math.sin(a) * r;
+          if (z > 166 || x > 174) continue; // গড়াই নদীর জায়গা
+          if (Math.hypot(x + 168, z - 34) < 16) continue;
+          treeSpots.push([x, z, rand(0.95, 1.55)]);
+        }
+        [[-168, 34], [166, -150], [-160, -158]].forEach(function (pond) {
+          for (var k = 0; k < 7; k++) {
+            var ang = k / 7 * Math.PI * 2 + rand(-0.2, 0.2);
+            treeSpots.push([pond[0] + Math.cos(ang) * rand(14, 19), pond[1] + Math.sin(ang) * rand(14, 19), rand(0.85, 1.25)]);
+          }
+        });
+        var m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+        var trunkM = new THREE.MeshStandardMaterial({ color: 0x5d4230, roughness: 1 });
+        var trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.17, 0.3, 3.0, 7), trunkM, treeSpots.length);
+        // পাতার গোছা: এলোমেলো বাঁকানো আইকোসাহেড্রন, ফ্ল্যাট শেডিং
+        var leafGeo = new THREE.IcosahedronGeometry(1.9, 1);
+        var pos = leafGeo.attributes.position;
+        for (var vi = 0; vi < pos.count; vi++) {
+          var jitter = 0.82 + ((Math.sin(vi * 12.9898) * 43758.5453) % 1 + 1) % 1 * 0.36;
+          pos.setXYZ(vi, pos.getX(vi) * jitter, pos.getY(vi) * jitter * 0.82, pos.getZ(vi) * jitter);
+        }
+        leafGeo.computeVertexNormals();
+        var leafM = new THREE.MeshStandardMaterial({ roughness: 0.95, flatShading: true });
+        var canopies = new THREE.InstancedMesh(leafGeo, leafM, treeSpots.length * 3);
+        var leafCols = [new THREE.Color(0x2e6b34), new THREE.Color(0x3d8140), new THREE.Color(0x548c3a), new THREE.Color(0x27602f)];
+        var cIdx = 0;
+        treeSpots.forEach(function (t, idx) {
+          e.set(rand(-0.04, 0.04), rand(0, 6.28), rand(-0.04, 0.04)); q.setFromEuler(e);
+          m4.compose(v.set(t[0], 1.5 * t[2], t[1]), q, sc.set(t[2], t[2], t[2]));
+          trunks.setMatrixAt(idx, m4);
+          [[0, 4.15, 0, 1], [1.05, 3.35, 0.45, 0.72], [-0.95, 3.5, -0.5, 0.78]].forEach(function (off) {
+            e.set(rand(0, 3), rand(0, 6.28), rand(0, 3)); q.setFromEuler(e);
+            var s2 = t[2] * off[3];
+            m4.compose(v.set(t[0] + off[0] * t[2], off[1] * t[2], t[1] + off[2] * t[2]), q, sc.set(s2, s2, s2));
+            canopies.setMatrixAt(cIdx, m4);
+            canopies.setColorAt(cIdx, leafCols[(Math.random() * leafCols.length) | 0]);
+            cIdx++;
+          });
+        });
+        trunks.instanceMatrix.needsUpdate = true;
+        canopies.instanceMatrix.needsUpdate = true;
+        if (canopies.instanceColor) canopies.instanceColor.needsUpdate = true;
+        trunks.castShadow = true;
+        scene.add(trunks); scene.add(canopies);
+        // নদীর পাড়ে নারকেল/খেজুর গাছ
+        var palmSpots = [];
+        for (var px2 = -156; px2 <= 156; px2 += 19) {
+          if (px2 > 14 && px2 < 48) continue;
+          palmSpots.push([px2 + rand(-3, 3), 180.8 + rand(-0.7, 0.7), rand(0.9, 1.25)]);
+        }
+        for (var pz2 = -150; pz2 <= 150; pz2 += 23) palmSpots.push([178.6 + rand(-0.7, 0.7), pz2 + rand(-3, 3), rand(0.9, 1.2)]);
+        var palmTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.13, 0.2, 5.6, 7), trunkM, palmSpots.length);
+        var frondGeo = new THREE.BoxGeometry(0.3, 0.035, 3.0); frondGeo.translate(0, 0, 1.45);
+        var fronds = new THREE.InstancedMesh(frondGeo,
+          new THREE.MeshStandardMaterial({ color: 0x35793c, roughness: 0.9, side: THREE.DoubleSide }), palmSpots.length * 8);
+        var fIdx = 0;
+        palmSpots.forEach(function (t, idx) {
+          var lean = rand(-0.09, 0.09);
+          e.set(lean, rand(0, 6.28), lean); q.setFromEuler(e);
+          m4.compose(v.set(t[0], 2.8 * t[2], t[1]), q, sc.set(t[2], t[2], t[2]));
+          palmTrunks.setMatrixAt(idx, m4);
+          for (var k = 0; k < 8; k++) {
+            e.set(-0.62 + (k % 2) * 0.22, k / 8 * Math.PI * 2 + idx, 0, "YXZ"); q.setFromEuler(e);
+            m4.compose(v.set(t[0], 5.65 * t[2], t[1]), q, sc.set(t[2], t[2], t[2]));
+            fronds.setMatrixAt(fIdx++, m4);
+          }
+        });
+        palmTrunks.instanceMatrix.needsUpdate = true;
+        fronds.instanceMatrix.needsUpdate = true;
+        palmTrunks.castShadow = true;
+        scene.add(palmTrunks); scene.add(fronds);
+        // দূরের ফসলের মাঠ: সবুজ-সোনালি খণ্ডে ভাগ করা জমি
+        var cropTex = canvasTexture(256, 256, function (g, w, h) {
+          g.fillStyle = "#6d9448"; g.fillRect(0, 0, w, h);
+          for (var y = 0; y < h; y += 12) {
+            g.fillStyle = (y / 12) % 2 ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.09)";
+            g.fillRect(0, y, w, 6);
+          }
+          speckle(g, w, h, 1600, ["rgba(190,214,120,0.25)", "rgba(52,92,36,0.25)"], 2.4);
+        }, 10, 10);
+        var fieldMats = [0x7fa653, 0x93b45c, 0xc2b26a, 0x67914a].map(function (col) {
+          return new THREE.MeshStandardMaterial({ color: col, map: cropTex, roughness: 1 });
+        });
+        [[-248, -92, 150, 118, 0.12], [-36, -252, 210, 112, -0.05], [138, -238, 150, 104, 0.08],
+         [-252, 92, 142, 126, -0.1], [-238, 196, 170, 74, 0.04]].forEach(function (f, idx) {
+          var field = new THREE.Mesh(new THREE.PlaneGeometry(f[2], f[3]), fieldMats[idx % fieldMats.length]);
+          field.rotation.x = -Math.PI / 2; field.rotation.z = f[4];
+          field.position.set(f[0], -0.025, f[1]);
+          field.receiveShadow = true;
+          scene.add(field);
+        });
+        // দিগন্তে গাছের সারি (কুয়াশায় হালকা হয়ে মিশে যায়)
+        var horizon = new THREE.InstancedMesh(leafGeo,
+          new THREE.MeshStandardMaterial({ color: 0x3d6b46, roughness: 1, flatShading: true }), 90);
+        var hIdx = 0;
+        for (var ha = 0; ha < Math.PI * 2 && hIdx < 90; ha += 0.07) {
+          var hr = 315 + Math.sin(ha * 5.1) * 26;
+          var hx = Math.cos(ha) * hr, hz = Math.sin(ha) * hr;
+          if (hz > 210 || hx > 230) continue;
+          var hs = rand(4.2, 7.5);
+          e.set(0, rand(0, 6.28), 0); q.setFromEuler(e);
+          m4.compose(v.set(hx, hs * 1.15, hz), q, sc.set(hs, hs * 0.9, hs));
+          horizon.setMatrixAt(hIdx++, m4);
+        }
+        horizon.count = hIdx;
+        horizon.instanceMatrix.needsUpdate = true;
+        scene.add(horizon);
       })();
 
       /* ---------- People factory ----------
@@ -2087,6 +2804,14 @@
          sitting, riding and aiming all bend the body the way a real
          person's does instead of swinging like a cartoon cut-out.
          Geometries are shared across every person. */
+      var clothBumpTex = canvasTexture(128, 128, function (g, w, h) {
+        g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
+        for (var a = 0; a < w; a += 3) {
+          g.fillStyle = "rgba(255,255,255,0.13)"; g.fillRect(a, 0, 1, h); g.fillRect(0, a, w, 1);
+          g.fillStyle = "rgba(0,0,0,0.13)"; g.fillRect(a + 1.5, 0, 1, h); g.fillRect(0, a + 1.5, w, 1);
+        }
+      }, 3, 3);
+      if (THREE.NoColorSpace) clothBumpTex.colorSpace = THREE.NoColorSpace;
       var personGeo = {
         thigh: new THREE.CapsuleGeometry(0.105, 0.30, 4, 12),
         shin: new THREE.CapsuleGeometry(0.082, 0.28, 4, 12),
@@ -2129,13 +2854,13 @@
         // materials stay per-person (geometries are shared): the hit-flash
         // effect tints one person's materials, and that must not light up
         // everybody wearing the same colour
-        var skinM = new THREE.MeshStandardMaterial({ color: skin, roughness: 0.5 });
-        var shirtM = new THREE.MeshStandardMaterial({ color: shirt, roughness: 0.78 });
-        var pantsM = new THREE.MeshStandardMaterial({ color: pants, roughness: 0.85 });
+        var skinM = new THREE.MeshStandardMaterial({ color: skin, roughness: 0.46, envMapIntensity: 0.35 });
+        var shirtM = new THREE.MeshStandardMaterial({ color: shirt, roughness: 0.88, bumpMap: clothBumpTex, bumpScale: 0.6 });
+        var pantsM = new THREE.MeshStandardMaterial({ color: pants, roughness: 0.92, bumpMap: clothBumpTex, bumpScale: 0.7 });
         // real people differ: hair colour and style vary from person to
         // person instead of every head wearing the identical black cap
         var hairCols = [0x1d140d, 0x2a1a0e, 0x120d08, 0x3a2415, 0x59504a, 0x0e0e0e];
-        var hairM = new THREE.MeshStandardMaterial({ color: opts.hairCol || pick(hairCols), roughness: 0.92 });
+        var hairM = new THREE.MeshStandardMaterial({ color: opts.hairCol || pick(hairCols), roughness: 0.78, envMapIntensity: 0.4 });
         var shoeM = new THREE.MeshStandardMaterial({ color: opts.shoeCol != null ? opts.shoeCol : pick([0x2b2119, 0x1c1c22, 0x4a2e1a, 0x5d4037, 0x263238]), roughness: 0.55 });
         var beltM = new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.7 });
         var metalM = new THREE.MeshStandardMaterial({ color: 0xc9a227, roughness: 0.3, metalness: 0.85 });
@@ -2595,19 +3320,49 @@
          ফগ ল্যাম্প, অ্যালয় হুইল (স্পোক + হাবক্যাপ, ঘোরে), আয়না,
          সানরুফ, শার্ক-ফিন অ্যান্টেনা — জ্যামিতি/ম্যাটেরিয়াল শেয়ার
          করা, তাই ফোনেও হালকা থাকে ---------- */
+      var plateTexShared = null, tyreBumpShared = null;
+      function bdPlateTexture() {
+        if (plateTexShared) return plateTexShared;
+        plateTexShared = canvasTexture(256, 96, function (g, w, h) {
+          g.fillStyle = "#f4f6f2"; g.fillRect(0, 0, w, h);
+          g.strokeStyle = "#1c2b22"; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);
+          g.fillStyle = "#14532d"; g.fillRect(8, 8, 34, h - 16);
+          g.fillStyle = "#f42a41"; g.beginPath(); g.arc(25, h / 2, 11, 0, 6.29); g.fill();
+          g.fillStyle = "#14231a"; g.textAlign = "center"; g.textBaseline = "middle";
+          g.font = "800 30px 'Hind Siliguri', sans-serif";
+          g.fillText("কুষ্টিয়া-গ", 152, 28);
+          g.font = "800 38px 'Hind Siliguri', sans-serif";
+          g.fillText("১২-৩৪৫৬", 152, 68);
+        });
+        plateTexShared.wrapS = plateTexShared.wrapT = THREE.ClampToEdgeWrapping;
+        return plateTexShared;
+      }
+      function tyreBumpTexture() {
+        if (tyreBumpShared) return tyreBumpShared;
+        tyreBumpShared = canvasTexture(128, 128, function (g, w, h) {
+          g.fillStyle = "#6a6a6a"; g.fillRect(0, 0, w, h);
+          g.fillStyle = "#2e2e2e";
+          for (var x = -h; x < w; x += 18) {
+            g.save(); g.translate(x, 0); g.transform(1, 0, -0.55, 1, 0, 0);
+            g.fillRect(0, 0, 8, h); g.restore();
+          }
+        }, 10, 1);
+        if (THREE.NoColorSpace) tyreBumpShared.colorSpace = THREE.NoColorSpace;
+        return tyreBumpShared;
+      }
       var carShared = null;
       function makeCar(color, style) {
         if (!carShared) {
           carShared = {
-            glass: new THREE.MeshPhysicalMaterial({ color: 0x14202e, roughness: 0.06, metalness: 0.45, clearcoat: 1 }),
+            glass: new THREE.MeshPhysicalMaterial({ color: 0x1a2c3c, roughness: 0.05, metalness: 0.35, clearcoat: 1, envMapIntensity: 1.6 }),
             chrome: new THREE.MeshStandardMaterial({ color: 0xd7dde6, roughness: 0.16, metalness: 0.95 }),
             dark: new THREE.MeshStandardMaterial({ color: 0x1d2126, roughness: 0.65, metalness: 0.25 }),
             light: new THREE.MeshStandardMaterial({ color: 0xfff6cf, emissive: 0xffe9a3, emissiveIntensity: 1.7 }),
             drl: new THREE.MeshStandardMaterial({ color: 0xeaf6ff, emissive: 0xbfe3ff, emissiveIntensity: 2.0 }),
             tail: new THREE.MeshStandardMaterial({ color: 0xff2e4d, emissive: 0xff2e4d, emissiveIntensity: 1.25 }),
             amber: new THREE.MeshStandardMaterial({ color: 0xffa62b, emissive: 0xff8c1a, emissiveIntensity: 0.9 }),
-            plate: new THREE.MeshStandardMaterial({ color: 0xf2f4f6, roughness: 0.5 }),
-            tire: new THREE.MeshStandardMaterial({ color: 0x121317, roughness: 0.92 }),
+            plate: new THREE.MeshStandardMaterial({ map: bdPlateTexture(), roughness: 0.45 }),
+            tire: new THREE.MeshStandardMaterial({ color: 0x17181c, roughness: 0.94, bumpMap: tyreBumpTexture(), bumpScale: 1.4 }),
             rim: new THREE.MeshStandardMaterial({ color: 0xd3dae2, roughness: 0.22, metalness: 0.92 }),
             rimDark: new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.4, metalness: 0.7 }),
             paints: {},
@@ -2615,9 +3370,13 @@
           };
         }
         var S = carShared;
+        if (envTex && !S.envApplied) {
+          S.envApplied = true;
+          [S.glass, S.chrome, S.rim].forEach(function (m) { m.envMap = envTex; m.needsUpdate = true; });
+        }
         function geo(key, make) { if (!S.geo[key]) S.geo[key] = make(); return S.geo[key]; }
         if (!S.paints[color]) {
-          S.paints[color] = new THREE.MeshPhysicalMaterial({ color: color, roughness: 0.24, metalness: 0.38, clearcoat: 1, clearcoatRoughness: 0.18 });
+          S.paints[color] = new THREE.MeshPhysicalMaterial({ color: color, roughness: 0.22, metalness: 0.32, clearcoat: 1, clearcoatRoughness: 0.14, envMapIntensity: 1.25, envMap: envTex });
         }
         var paint = S.paints[color];
         if (!style) { var sr = Math.random(); style = sr < 0.52 ? "sedan" : sr < 0.78 ? "hatch" : "suv"; }
@@ -2827,7 +3586,7 @@
           g2.font = "800 168px 'Hind Siliguri', sans-serif";
           g2.fillText("আকাশ", 880, 302);
         });
-        var sideMat = new THREE.MeshStandardMaterial({ map: sideTex, roughness: 0.35, metalness: 0.2, emissive: 0xffffff, emissiveMap: sideTex, emissiveIntensity: 0.3 });
+        var sideMat = new THREE.MeshStandardMaterial({ map: sideTex, roughness: 0.35, metalness: 0.2, emissive: 0xffffff, emissiveMap: sideTex, emissiveIntensity: 0.114 });
         [-1, 1].forEach(function (s) {
           var p = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.9), sideMat);
           p.position.set(s * 1.035, 0.62, 0.12);
@@ -2844,7 +3603,7 @@
           g2.fillText("মোঃ আরিফুল ইসলাম আকাশ", 360, 452);
         });
         var hoodDecal = new THREE.Mesh(new THREE.PlaneGeometry(1.55, 1.12),
-          new THREE.MeshStandardMaterial({ map: hoodTex, roughness: 0.35, metalness: 0.2, emissive: 0xffffff, emissiveMap: hoodTex, emissiveIntensity: 0.3 }));
+          new THREE.MeshStandardMaterial({ map: hoodTex, roughness: 0.35, metalness: 0.2, emissive: 0xffffff, emissiveMap: hoodTex, emissiveIntensity: 0.114 }));
         hoodDecal.rotation.x = -Math.PI / 2 + 0.09;
         hoodDecal.position.set(0, 1.045, -1.58);
         g.add(hoodDecal);
@@ -2880,7 +3639,7 @@
         // full fairing, and a slim everyday commuter bike
         var fat = type ? type === "sport" : (bikeTypeFlip = !bikeTypeFlip);
         var g = new THREE.Group();
-        var paint = new THREE.MeshPhysicalMaterial({ color: color, roughness: 0.3, metalness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.3 });
+        var paint = new THREE.MeshPhysicalMaterial({ color: color, roughness: 0.3, metalness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.3, envMap: envTex, envMapIntensity: 1.15, envMap: envTex });
         var dark = new THREE.MeshStandardMaterial({ color: 0x1c1f24, roughness: 0.7 });
         var chromeM = new THREE.MeshStandardMaterial({ color: 0xd7dde6, roughness: 0.2, metalness: 0.95 });
         var engineM = new THREE.MeshStandardMaterial({ color: 0x3a3f47, roughness: 0.45, metalness: 0.7 });
@@ -3022,7 +3781,7 @@
       }
       function makeRickshaw() {
         var g = new THREE.Group();
-        var paint = new THREE.MeshStandardMaterial({ color: 0xd7263d, roughness: 0.5 });
+        var paint = new THREE.MeshPhysicalMaterial({ color: 0xd7263d, roughness: 0.38, clearcoat: 0.7, clearcoatRoughness: 0.3, envMap: envTex, envMapIntensity: 0.9 });
         var dark = new THREE.MeshStandardMaterial({ color: 0x23262c, roughness: 0.7 });
         var wheelMat = new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.9 });
         var wheelGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.07, 14);
@@ -3057,7 +3816,10 @@
         var foot = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.06, 0.4), dark);
         foot.position.set(0, 0.32, 0.18); g.add(foot);
         // canopy hood on two poles
-        var hoodM = new THREE.MeshStandardMaterial({ color: 0x2a9d8f, roughness: 0.85 });
+        var hoodM = new THREE.MeshStandardMaterial({ map: canvasTexture(128, 128, function (g, w, h) {
+            for (var x = 0; x < w; x += 32) { g.fillStyle = (x / 32) % 2 ? "#1d7a6f" : "#2a9d8f"; g.fillRect(x, 0, 32, h); }
+            speckle(g, w, h, 500, ["rgba(0,0,0,0.10)", "rgba(255,255,255,0.08)"], 2);
+          }, 3, 2), roughness: 0.88 });
         var hood = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.07, 1.2), hoodM);
         hood.position.set(0, 1.88, 0.55); hood.castShadow = true; g.add(hood);
         [-0.62, 0.62].forEach(function (px) {
@@ -3130,7 +3892,7 @@
       }
       function makeTruck(color) {
         var g = new THREE.Group();
-        var paint = new THREE.MeshStandardMaterial({ color: color, roughness: 0.4, metalness: 0.3 });
+        var paint = new THREE.MeshPhysicalMaterial({ color: color, roughness: 0.32, metalness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.25, envMapIntensity: 1.1, envMap: envTex });
         var dark = new THREE.MeshStandardMaterial({ color: 0x22262e, roughness: 0.7 });
         var chassis = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.3, 6.6), dark);
         chassis.position.set(0, 0.62, -0.3); g.add(chassis);
@@ -3208,15 +3970,15 @@
       function busAssets() {
         if (busShared) return busShared;
         busShared = {
-          glass: new THREE.MeshPhysicalMaterial({ color: 0x1b2f42, roughness: 0.07, metalness: 0.25, clearcoat: 1, transparent: true, opacity: 0.8, depthWrite: false }),
+          glass: new THREE.MeshPhysicalMaterial({ color: 0x1d3448, roughness: 0.06, metalness: 0.25, clearcoat: 1, transparent: true, opacity: 0.82, depthWrite: false, envMapIntensity: 1.5 }),
           frame: new THREE.MeshStandardMaterial({ color: 0x14181e, roughness: 0.55, metalness: 0.3 }),
           dark: new THREE.MeshStandardMaterial({ color: 0x23272e, roughness: 0.7, metalness: 0.2 }),
           chrome: new THREE.MeshStandardMaterial({ color: 0xd7dde6, roughness: 0.16, metalness: 0.95 }),
           light: new THREE.MeshStandardMaterial({ color: 0xfff6cf, emissive: 0xffe9a3, emissiveIntensity: 1.6 }),
           tail: new THREE.MeshStandardMaterial({ color: 0xff2e4d, emissive: 0xff2e4d, emissiveIntensity: 1.3 }),
           amber: new THREE.MeshStandardMaterial({ color: 0xffa62b, emissive: 0xff8c1a, emissiveIntensity: 0.95 }),
-          plate: new THREE.MeshStandardMaterial({ color: 0xf2f4f6, roughness: 0.5 }),
-          tire: new THREE.MeshStandardMaterial({ color: 0x121317, roughness: 0.92 }),
+          plate: new THREE.MeshStandardMaterial({ map: bdPlateTexture(), roughness: 0.45 }),
+          tire: new THREE.MeshStandardMaterial({ color: 0x17181c, roughness: 0.94, bumpMap: tyreBumpTexture(), bumpScale: 1.4 }),
           rim: new THREE.MeshStandardMaterial({ color: 0xc7cfd9, roughness: 0.28, metalness: 0.9 }),
           gold: new THREE.MeshStandardMaterial({ color: 0xffc53d, roughness: 0.35, metalness: 0.55 }),
           seat: new THREE.MeshStandardMaterial({ color: 0x274b73, roughness: 0.9 }),
@@ -3230,6 +3992,7 @@
         Object.keys(busShared).forEach(function (k) {
           if (busShared[k] && busShared[k].isMaterial) busShared[k].userData.role = k;
         });
+        if (envTex) [busShared.glass, busShared.chrome, busShared.rim, busShared.gold].forEach(function (m) { m.envMap = envTex; });
         return busShared;
       }
       function busNameTexture(stripe, inst) {
@@ -3287,12 +4050,12 @@
       function makeBus(route, stripe) {
         var S = busAssets();
         if (!S.stripes[stripe]) {
-          S.stripes[stripe] = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(stripe), roughness: 0.26, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.2 });
+          S.stripes[stripe] = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(stripe), roughness: 0.26, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.2, envMap: envTex, envMapIntensity: 1.1 });
         }
         var stripeM = S.stripes[stripe];
         stripeM.userData.role = "stripe";
         // বডির রং প্রতিটা বাসের নিজের (পুড়লে শুধু ওই বাসটাই কালো হয়)
-        var paint = new THREE.MeshPhysicalMaterial({ color: 0xf7f3ea, roughness: 0.24, metalness: 0.28, clearcoat: 1, clearcoatRoughness: 0.18 });
+        var paint = new THREE.MeshPhysicalMaterial({ color: 0xf7f3ea, roughness: 0.24, metalness: 0.28, clearcoat: 1, clearcoatRoughness: 0.18, envMap: envTex, envMapIntensity: 1.1 });
         paint.userData.role = "paint";
         var g = new THREE.Group();
         // স্থির অংশগুলো ম্যাটেরিয়াল অনুযায়ী জমা করে শেষে merge —
@@ -3655,7 +4418,7 @@
       /* ---------- সিএনজি: সবুজ খাঁচাবদ্ধ তিনচাকা, ড্রাইভার সামনে বসা ---------- */
       function makeCNG() {
         var g = new THREE.Group();
-        var paint = new THREE.MeshStandardMaterial({ color: 0x1e9e50, roughness: 0.4, metalness: 0.3 });
+        var paint = new THREE.MeshPhysicalMaterial({ color: 0x1e9e50, roughness: 0.3, metalness: 0.28, clearcoat: 0.9, clearcoatRoughness: 0.22, envMapIntensity: 1.15, envMap: envTex });
         var dark = new THREE.MeshStandardMaterial({ color: 0x1d2126, roughness: 0.7 });
         var glassM = new THREE.MeshStandardMaterial({ color: 0x18222e, roughness: 0.12, metalness: 0.3 });
         function part(geo, mat, x, y, z) {
@@ -3713,7 +4476,7 @@
       /* ---------- অটো (ইজিবাইক): খোলা বেঞ্চ, রঙিন ছাউনি, তিন চাকা ---------- */
       function makeAuto() {
         var g = new THREE.Group();
-        var paint = new THREE.MeshStandardMaterial({ color: pick([0xffc53d, 0xe63946, 0x3861ff]), roughness: 0.45, metalness: 0.25 });
+        var paint = new THREE.MeshPhysicalMaterial({ color: pick([0xffc53d, 0xe63946, 0x3861ff]), roughness: 0.32, metalness: 0.26, clearcoat: 0.9, clearcoatRoughness: 0.22, envMapIntensity: 1.15, envMap: envTex });
         var dark = new THREE.MeshStandardMaterial({ color: 0x23262c, roughness: 0.7 });
         var glassM = new THREE.MeshStandardMaterial({ color: 0x18222e, roughness: 0.12, metalness: 0.3 });
         function part(geo, mat, x, y, z) {
@@ -3818,7 +4581,7 @@
         var base = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.1, 0.42), dark);
         base.position.set(0, y, z); g.add(base);
         mats.r = new THREE.MeshStandardMaterial({ color: 0xff2e4d, emissive: 0xff2e4d, emissiveIntensity: 2.2 });
-        mats.b = new THREE.MeshStandardMaterial({ color: 0x3861ff, emissive: 0x3861ff, emissiveIntensity: 0.2 });
+        mats.b = new THREE.MeshStandardMaterial({ color: 0x3861ff, emissive: 0x3861ff, emissiveIntensity: 0.076 });
         var rl = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.17, 0.34), mats.r);
         rl.position.set(-0.32, y + 0.13, z); g.add(rl);
         var bl = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.17, 0.34), mats.b);
@@ -4286,7 +5049,7 @@
         var stex = new THREE.CanvasTexture(sc);
         stex.colorSpace = THREE.SRGBColorSpace; stex.anisotropy = 4;
         var sign = new THREE.Mesh(new THREE.PlaneGeometry(14, 3.5),
-          new THREE.MeshStandardMaterial({ map: stex, roughness: 0.5, emissive: 0xffffff, emissiveMap: stex, emissiveIntensity: 0.4 }));
+          new THREE.MeshStandardMaterial({ map: stex, roughness: 0.5, emissive: 0xffffff, emissiveMap: stex, emissiveIntensity: 0.152 }));
         sign.position.set(0, 5.2, 7.07); grp.add(sign);
         grp.position.set(x, 0.3, z);
         scene.add(grp);
@@ -4306,11 +5069,20 @@
       (function buildKushtia() {
         var poleM = new THREE.MeshStandardMaterial({ color: 0x3a3f47, roughness: 0.55, metalness: 0.6 });
         var whiteM = new THREE.MeshStandardMaterial({ color: 0xf4f1e8, roughness: 0.8 });
-        var trunkM = new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 1 });
-        var leafM = new THREE.MeshStandardMaterial({ color: 0x2e7d46, roughness: 0.95 });
-        var leafM2 = new THREE.MeshStandardMaterial({ color: 0x3f9e57, roughness: 0.95 });
-        var trunkGeo = new THREE.CylinderGeometry(0.16, 0.24, 2.2, 7);
-        var leafGeo = new THREE.SphereGeometry(1.55, 10, 8);
+        var trunkM = new THREE.MeshStandardMaterial({ color: 0x5d4230, roughness: 1 });
+        var leafM = new THREE.MeshStandardMaterial({ color: 0x2e6b34, roughness: 0.95, flatShading: true });
+        var leafM2 = new THREE.MeshStandardMaterial({ color: 0x478a42, roughness: 0.95, flatShading: true });
+        var trunkGeo = new THREE.CylinderGeometry(0.15, 0.27, 2.5, 7);
+        var branchGeo = new THREE.CylinderGeometry(0.05, 0.1, 1.5, 6);
+        var leafGeo = new THREE.IcosahedronGeometry(1.55, 1);
+        (function roughenLeaves() {
+          var pos = leafGeo.attributes.position;
+          for (var vi = 0; vi < pos.count; vi++) {
+            var j = 0.84 + ((Math.sin(vi * 12.9898) * 43758.5453) % 1 + 1) % 1 * 0.34;
+            pos.setXYZ(vi, pos.getX(vi) * j, pos.getY(vi) * j * 0.84, pos.getZ(vi) * j);
+          }
+          leafGeo.computeVertexNormals();
+        })();
         var poleGeo = new THREE.CylinderGeometry(0.09, 0.11, 3.6, 7);
 
         function textTex(text, sub, bg, fg, accent) {
@@ -4335,7 +5107,7 @@
         // খুঁটিতে বসানো দুই মুখো বোর্ড — দুই দিক থেকেই পড়া যায়
         function board(text, sub, x, z, ry, w, bg, fg, accent, baseY) {
           var tex = textTex(text, sub, bg, fg, accent);
-          var mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.28 });
+          var mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.106 });
           var h = w * (sub ? 0.25 : 0.1875);
           var grp = new THREE.Group();
           var pole = new THREE.Mesh(poleGeo, poleM);
@@ -4357,11 +5129,19 @@
         function tree(x, z, s, baseY) {
           var grp = new THREE.Group();
           var trunk = new THREE.Mesh(trunkGeo, trunkM);
-          trunk.position.y = 1.1; grp.add(trunk);
+          trunk.position.y = 1.25; trunk.castShadow = true; grp.add(trunk);
+          [[0.55, 0.5], [-0.5, -0.35], [0.15, -0.65]].forEach(function (br) {
+            var branch = new THREE.Mesh(branchGeo, trunkM);
+            branch.position.set(br[0] * 0.55, 2.55, br[1] * 0.55);
+            branch.rotation.z = -br[0]; branch.rotation.x = br[1];
+            grp.add(branch);
+          });
           var l1 = new THREE.Mesh(leafGeo, Math.random() < 0.5 ? leafM : leafM2);
-          l1.position.y = 3.1; l1.castShadow = true; grp.add(l1);
+          l1.position.y = 3.55; l1.rotation.y = rand(0, 6.28); l1.castShadow = true; grp.add(l1);
           var l2 = new THREE.Mesh(leafGeo, leafM2);
-          l2.position.set(0.8, 2.5, 0.4); l2.scale.setScalar(0.72); grp.add(l2);
+          l2.position.set(0.95, 2.9, 0.45); l2.scale.setScalar(0.72); l2.rotation.y = rand(0, 6.28); l2.castShadow = true; grp.add(l2);
+          var l3 = new THREE.Mesh(leafGeo, leafM);
+          l3.position.set(-0.9, 3.05, -0.5); l3.scale.setScalar(0.78); l3.rotation.y = rand(0, 6.28); l3.castShadow = true; grp.add(l3);
           grp.position.set(x, baseY != null ? baseY : 0, z);
           grp.scale.setScalar(s || 1);
           scene.add(grp);
@@ -4387,7 +5167,7 @@
           bench.position.set(0, 0.45, 1.35); grp.add(bench);
           var tex = textTex("চা স্টল", null, "#7a1f1f", "#ffffff", "#ffd23f");
           var sign = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.49),
-            new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.3 }));
+            new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.114 }));
           sign.position.set(0, 2.05, 0.62); grp.add(sign);
           grp.position.set(x, baseY != null ? baseY : 0.3, z); grp.rotation.y = ry;
           scene.add(grp);
@@ -4442,7 +5222,7 @@
         var shopSignMats = shopNames.map(function (nm, i) {
           var bgs = ["#0d3b8c", "#7a1f1f", "#0e5c3a", "#5b2333", "#7a4a12", "#123a6b"];
           var tex = textTex(nm, null, bgs[i % bgs.length], "#ffffff", "#ffd23f");
-          return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.32 });
+          return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.122 });
         });
         var shopBodyMats = [0xe8e3d8, 0xd9c9a8, 0xc9d6c5, 0xe5c9c9, 0xc5d3e0, 0xf0e2c8].map(function (col) {
           return new THREE.MeshStandardMaterial({ color: col, roughness: 0.9 });
@@ -4589,7 +5369,7 @@
         });
         var stTex = textTex("কুষ্টিয়া কোর্ট স্টেশন", "KUSHTIA COURT STATION", "#0d2b45", "#ffffff", "#ffd23f");
         var stSign = new THREE.Mesh(new THREE.PlaneGeometry(13.5, 3.38),
-          new THREE.MeshStandardMaterial({ map: stTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: stTex, emissiveIntensity: 0.4 }));
+          new THREE.MeshStandardMaterial({ map: stTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: stTex, emissiveIntensity: 0.152 }));
         stSign.position.set(0, 4.1, 3.56); stGrp.add(stSign);
         stGrp.position.set(-64.6, 0.3, -116.6);
         stGrp.rotation.y = -Math.PI * 0.75;
@@ -4671,7 +5451,7 @@
           g.fillStyle = "#ffffff"; g.fillRect(0, 104, 1024, 6);
           g.fillStyle = "#c8102e"; g.fillRect(0, 110, 1024, 12);
           g.fillStyle = "#22262c"; g.fillRect(0, 240, 1024, 16);
-          for (var i = 0; i < 9; i++) {
+          for (var i = 0; i < 13; i++) {
             var wx = 158 + i * 79;
             g.fillStyle = "#3a4149"; g.fillRect(wx - 4, 30, 68, 72);
             var gr = g.createLinearGradient(wx, 34, wx + 60, 98);
@@ -4929,7 +5709,7 @@
             tCyl(platGrp, 0.06, 0.06, 1.9, poleM, -4.4, 1.8, sz + pz, 8);
           });
           var sTex = textTex("কুষ্টিয়া কোর্ট", "KUSHTIA COURT", "#0d2b45", "#ffffff", "#ffd23f");
-          var sMat = new THREE.MeshStandardMaterial({ map: sTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: sTex, emissiveIntensity: 0.35 });
+          var sMat = new THREE.MeshStandardMaterial({ map: sTex, roughness: 0.5, emissive: 0xffffff, emissiveMap: sTex, emissiveIntensity: 0.133 });
           [1, -1].forEach(function (sd) {
             var sp = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.15), sMat);
             sp.position.set(-4.4 + sd * 0.04, 2.8, sz);
@@ -4984,7 +5764,7 @@
             cap.position.set(0, 7.5, gz); grp.add(cap);
           });
           var tex = textTex("মজমপুর", "কুষ্টিয়া", "#0b3d2a", "#ffffff", "#d4af37");
-          var mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.4 });
+          var mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.152 });
           var beam = new THREE.Mesh(new THREE.BoxGeometry(0.5, 2.6, 18.6), [mat, mat, gateM, gateM, gateM, gateM]);
           beam.position.y = 6.4; beam.castShadow = true; grp.add(beam);
           grp.position.set(-31, 0, 93);
@@ -5035,13 +5815,13 @@
 
         /* ----- গড়াই নদী: পূর্ব ধার দিয়েও নদী বয়ে গেছে (দক্ষিণের
            নদীর সাথে মিশে), বালির চর, নৌকা আর পাড়ের রাস্তা ----- */
-        var waterM = new THREE.MeshStandardMaterial({ color: 0x2b6fd6, roughness: 0.16, metalness: 0.15 });
+        var waterM = new THREE.MeshPhysicalMaterial({ map: riverTex, roughness: 0.12, metalness: 0.05, clearcoat: 0.7, envMapIntensity: 1.25 });
         var eastWater = new THREE.Mesh(new THREE.PlaneGeometry(36, 404), waterM);
         eastWater.rotation.x = -Math.PI / 2;
         eastWater.position.set(200, 0.01, 0);
         eastWater.receiveShadow = true;
         scene.add(eastWater);
-        var sandM = new THREE.MeshStandardMaterial({ color: 0xcbb27a, roughness: 1 });
+        var sandM = new THREE.MeshStandardMaterial({ map: sandTex, roughness: 1 });
         var eastBank = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 404), sandM);
         eastBank.rotation.x = -Math.PI / 2;
         eastBank.position.set(179.5, 0.012, 0);
@@ -5049,7 +5829,7 @@
         scene.add(eastBank);
         // নদীর পাড়ের রাস্তা (বাঁধ): দক্ষিণ ধার ধরে
         var embank = new THREE.Mesh(new THREE.PlaneGeometry(336, 5.4),
-          new THREE.MeshStandardMaterial({ color: 0x7d848e, roughness: 0.95 }));
+          new THREE.MeshStandardMaterial({ map: plainAsphaltTex, bumpMap: plainAsphaltTex, bumpScale: 0.3, roughness: 0.96 }));
         embank.rotation.x = -Math.PI / 2;
         embank.position.set(0, 0.04, 176.3);
         embank.receiveShadow = true;
@@ -5192,7 +5972,7 @@
           scene.add(band);
           var cop = makePerson(0x166534, 0x0c3b21, pick([0xc98a5e, 0x8a5a34, 0xe8b48c]));
           var vest = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.54, 0.37),
-            new THREE.MeshStandardMaterial({ color: 0xd8ff3d, emissive: 0x86b81c, emissiveIntensity: 0.35, roughness: 0.6 }));
+            new THREE.MeshStandardMaterial({ color: 0xd8ff3d, emissive: 0x86b81c, emissiveIntensity: 0.133, roughness: 0.6 }));
           vest.position.y = 1.22; vest.castShadow = true; cop.add(vest);
           var refl = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.08, 0.39),
             new THREE.MeshStandardMaterial({ color: 0xe8edf2, metalness: 0.85, roughness: 0.25 }));
@@ -6222,7 +7002,7 @@
         function faceMat(tex) {
           return new THREE.MeshStandardMaterial({
             map: tex, roughness: 0.65,
-            emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.32
+            emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.122
           });
         }
         var edgeM = new THREE.MeshStandardMaterial({ color: 0x0d2149, roughness: 0.7 });
@@ -7309,7 +8089,7 @@
           // the name board on both faces of the deck
           [-1.5, 1.5].forEach(function (zo3) {
             var sign = new THREE.Mesh(new THREE.PlaneGeometry(11, 1.7),
-              new THREE.MeshStandardMaterial({ map: signT, roughness: 0.55, emissive: 0xffffff, emissiveMap: signT, emissiveIntensity: 0.3 }));
+              new THREE.MeshStandardMaterial({ map: signT, roughness: 0.55, emissive: 0xffffff, emissiveMap: signT, emissiveIntensity: 0.114 }));
             sign.position.set(deckCx, b.h - 0.95, b.fixed + zo3);
             if (zo3 < 0) sign.rotation.y = Math.PI;
             grp.add(sign);
@@ -7735,7 +8515,7 @@
             pole.position.set(px, 2.68, 6.8); pole.castShadow = true; grp.add(pole);
           });
           var mainSign = new THREE.Mesh(new THREE.BoxGeometry(13.5, 2.0, 0.24),
-            new THREE.MeshStandardMaterial({ map: foodSignTexture("ফুড কোর্ট", "#d7263d", "#ffffff"), roughness: 0.55, emissive: 0xffffff, emissiveMap: foodSignTexture("ফুড কোর্ট", "#d7263d", "#ffffff"), emissiveIntensity: 0.3 }));
+            new THREE.MeshStandardMaterial({ map: foodSignTexture("ফুড কোর্ট", "#d7263d", "#ffffff"), roughness: 0.55, emissive: 0xffffff, emissiveMap: foodSignTexture("ফুড কোর্ট", "#d7263d", "#ffffff"), emissiveIntensity: 0.114 }));
           mainSign.position.set(0, 4.6, 6.8);
           mainSign.castShadow = true;
           grp.add(mainSign);
@@ -7851,7 +8631,7 @@
         return t;
       })();
       var coinGeo = new THREE.BoxGeometry(1.7, 0.06, 0.9);
-      var coinMat = new THREE.MeshStandardMaterial({ map: noteTex, emissive: 0x1d5c38, emissiveIntensity: 0.35, roughness: 0.55 });
+      var coinMat = new THREE.MeshStandardMaterial({ map: noteTex, emissive: 0x1d5c38, emissiveIntensity: 0.133, roughness: 0.55 });
       var coins = [];
       function coinSpot() {
         for (var tries = 0; tries < 30; tries++) {
@@ -7917,27 +8697,27 @@
       /* ---------- Sky dressing: sun disc & drifting clouds ---------- */
       var clouds = [];
       (function skyDressing() {
-        var sunDisc = new THREE.Mesh(new THREE.CircleGeometry(17, 32),
-          new THREE.MeshBasicMaterial({ color: 0xfff0b3, fog: false }));
-        sunDisc.position.set(-300, 128, -215);
+        var sunDisc = new THREE.Mesh(new THREE.CircleGeometry(24, 32),
+          new THREE.MeshBasicMaterial({ color: 0xfff6d8, fog: false }));
+        sunDisc.position.set(-330, 372, -222);
         sunDisc.lookAt(0, 30, 0);
         scene.add(sunDisc);
-        var glow = new THREE.Mesh(new THREE.CircleGeometry(30, 32),
-          new THREE.MeshBasicMaterial({ color: 0xffc46b, transparent: true, opacity: 0.35, fog: false, depthWrite: false }));
+        var glow = new THREE.Mesh(new THREE.CircleGeometry(58, 32),
+          new THREE.MeshBasicMaterial({ color: 0xfff0c4, transparent: true, opacity: 0.16, fog: false, depthWrite: false }));
         glow.position.copy(sunDisc.position).add(new THREE.Vector3(0, 0, 1));
         glow.lookAt(0, 30, 0);
         scene.add(glow);
-        var cloudMat = new THREE.MeshStandardMaterial({ color: 0xfff4ec, roughness: 1, emissive: 0xff9e64, emissiveIntensity: 0.18 });
+        var cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true, emissive: 0xdfeaf2, emissiveIntensity: 0.14, transparent: false, opacity: 1 });
         for (var i = 0; i < 9; i++) {
           var cl = new THREE.Group();
-          var n = 3 + Math.floor(Math.random() * 3);
+          var n = 4 + Math.floor(Math.random() * 4);
           for (var k = 0; k < n; k++) {
-            var s = new THREE.Mesh(new THREE.SphereGeometry(rand(4, 8), 12, 8), cloudMat);
+            var s = new THREE.Mesh(new THREE.IcosahedronGeometry(rand(4, 8.5), 1), cloudMat);
             s.position.set(k * rand(4, 6) - n * 2.4, rand(-1, 1), rand(-2.5, 2.5));
             s.scale.y = 0.42;
             cl.add(s);
           }
-          cl.position.set(rand(-320, 320), rand(85, 130), rand(-320, 320));
+          cl.position.set(rand(-360, 360), rand(105, 155), rand(-360, 360));
           scene.add(cl);
           clouds.push({ g: cl, v: rand(0.8, 1.8) });
         }
@@ -10828,6 +11608,9 @@
           d.mesh.rotation.y += dt * 2.6;
           d.mesh.position.y = 1.0 + Math.sin(t * 2.4 + d.phase) * 0.18;
         });
+        // গড়াইয়ের পানি ধীরে বয়ে যায়
+        riverTex.offset.x = (t * 0.006) % 1;
+        riverTex.offset.y = Math.sin(t * 0.22) * 0.012;
         // clouds drift
         clouds.forEach(function (c) {
           c.g.position.x += c.v * dt;
@@ -11083,6 +11866,7 @@
       }
 
       var mmTick = 0;
+      var menuAccumDt = 0, menuLastT = -1;
       /* ---------- গাড়ির বাটন: সবসময় থাকে না — গাড়ির কাছে গেলেই
          "গাড়িতে উঠুন", গাড়িতে থাকলে "গাড়ি থেকে নামুন" ---------- */
       var carBtnLabel = "";
@@ -11130,6 +11914,15 @@
           try { var cs = curSong(); if (cs && !cs.paused) cs.pause(); } catch (e) {}
           return;
         }
+        // মেনুতে থাকলে সেকেন্ডে ~৩০ ফ্রেমই যথেষ্ট — পেছনের শহর
+        // ঘুরতে থাকে, অথচ মেশিনের ওপর চাপ অর্ধেক
+        if (state === "menu") {
+          menuAccumDt += dt;
+          if (t - menuLastT < (IS_SOFTWARE_GL ? 0.066 : 0.034)) return;
+          menuLastT = t;
+          dt = Math.min(menuAccumDt, 0.05);
+          menuAccumDt = 0;
+        }
         try {
           if (state === "play") {
             if (thrown) updateThrown(dt); else if (boarding) updateBoarding(dt); else if (driving) updateCar(dt); else updatePlayer(dt);
@@ -11153,7 +11946,7 @@
           updateWorld(dt, t);
           updateCamera(dt, t);
           mmTick++;
-          if (mmTick % (IS_TOUCH ? 4 : 2) === 0) drawMinimap();
+          if (mmTick % (state === "menu" ? 10 : IS_TOUCH ? 4 : 2) === 0) drawMinimap();
           if (bigMapState.open && (mmTick & 1) === 0) drawBigMap(t);
           if (IS_TOUCH && sun.castShadow && (mmTick & 1) === 0) renderer.shadowMap.needsUpdate = true;
           renderer.render(scene, camera);
