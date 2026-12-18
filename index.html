@@ -66,7 +66,7 @@
       #fuelfill.low { background: linear-gradient(90deg, #ff2e4d, #ff8c42); animation: blink .5s steps(2) infinite; }
       #nameVal { max-width: 150px; overflow-wrap: anywhere; text-align: right; color: #7dfce9; }
       #nameInput {
-        width: 100%; margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+        width: 100%; margin-top: 2px; padding: 12px 14px; border-radius: 10px;
         border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.08);
         color: #fff; font-family: inherit; font-size: 16px; outline: none;
       }
@@ -304,7 +304,7 @@
         -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
       }
       .card p { margin: 6px 0; font-size: 15.5px; line-height: 1.55; color: #e6f2f4; }
-      #playerCount { text-align: center; font-size: 17px; font-weight: 700; color: #ffe066; margin: 2px 0 4px; }
+      #playerCount { text-align: center; font-size: 18px; font-weight: 800; color: #ffe066; margin: 0 0 10px; padding: 8px 14px; border-radius: 999px; background: rgba(255,224,102,.14); border: 1px solid rgba(255,224,102,.5); }
       .card .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; margin: 10px 0 4px; font-size: 14.5px; color: #bfd8de; }
       .card .rules b { color: #7dfce9; font-weight: 600; }
       .card .credit {
@@ -519,13 +519,14 @@
 
     <div class="cardWrap" id="startCard">
       <div class="card">
-        <p id="playerCount" style="display:none"></p>
+        <p id="playerCount">এ পর্যন্ত মোট কতবার খেলা হয়েছে: লোড হচ্ছে…</p>
         <h1>কুষ্টিয়া সিটি রান 3D</h1>
         <p style="margin:2px 0 10px;font-size:15px;line-height:1.55;opacity:.92">গুগল ম্যাপের আসল কুষ্টিয়া শহর — কলেজ মোড়, এন এস রোড, কোর্ট স্টেশন, মজমপুর, চৌড়হাস মোড়, গড়াই নদী আর লালন শাহের মাজার ঘুরে দেখো! আকাশ টাওয়ারের পাশে আছে আকাশের ছবি-নামওয়ালা বিশেষ গাড়ি।</p>
+        <div class="charLabel" id="nameLabel">তোমার নাম — বদলাতে চাইলে এখানে নতুন নাম লেখো</div>
+        <input id="nameInput" type="text" maxlength="20" placeholder="তোমার নাম লেখো" autocomplete="off" aria-label="তোমার নাম" />
         <button class="bigbtn" id="btnContinue" type="button" style="display:none">আগের খেলা চালিয়ে যাও</button>
         <button class="bigbtn" id="btnStart" type="button">নতুন খেলা শুরু করো</button>
         <p id="saveInfo" style="display:none"></p>
-        <input id="nameInput" type="text" maxlength="20" placeholder="তোমার নাম লেখো" autocomplete="off" />
         <div class="charLabel">ক্যারেক্টার বেছে নাও — যেটা নেবে, সেটা নিয়েই খেলবে</div>
         <div class="charPick" role="radiogroup" aria-label="ক্যারেক্টার বেছে নাও">
           <button type="button" class="charOpt sel" id="optBoy" role="radio" aria-checked="true">
@@ -602,7 +603,43 @@
     <div id="err"></div>
 
     <script src="assets/three.min.js"></script>
-    <script src="assets/players-counter.js"></script>
+    <script>
+      /* ---------- মোট কতবার খেলা হয়েছে (সব মানুষ মিলে) ----------
+         Abacus কাউন্টার: namespace "akash-kushtia-city-run", key "players"
+         — আগের একই কাউন্টার, তাই হিসাব রিসেট হয় না। গেম খুললেই
+         স্টার্ট স্ক্রিনের একদম উপরে মোট সংখ্যাটা দেখায়, আর প্রতিবার
+         খেলা শুরু হলেই (নতুন / আগের খেলা / আবার খেলো) সংখ্যা ১ বাড়ে।
+         কোডটা index.html-এর ভেতরেই রাখা, যাতে আলাদা ফাইল লোড না
+         হলেও লাইনটা থাকে। সংখ্যা লোড না হলে লাইনটা লুকায় না —
+         লোড হচ্ছে / হয়নি সেটাই লেখা থাকে, গেম আটকায় না। */
+      (function () {
+        var el = document.getElementById("playerCount");
+        if (!el) return;
+        var BN = "০১২৩৪৫৬৭৮৯";
+        function bnNum(n) { return String(n).replace(/[0-9]/g, function (ch) { return BN[+ch]; }); }
+        function show(v) { el.textContent = "এ পর্যন্ত মোট " + bnNum(v) + " বার খেলা হয়েছে"; }
+        function load(tries) {
+          fetch("https://abacus.jasoncameron.dev/get/akash-kushtia-city-run/players")
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (d && typeof d.value === "number") show(d.value);
+              else if (tries < 2) setTimeout(function () { load(tries + 1); }, 2500);
+              else el.textContent = "এ পর্যন্ত মোট কতবার খেলা হয়েছে: সংখ্যাটা লোড হয়নি";
+            })
+            .catch(function () {
+              if (tries < 2) setTimeout(function () { load(tries + 1); }, 2500);
+              else el.textContent = "এ পর্যন্ত মোট কতবার খেলা হয়েছে: সংখ্যাটা লোড হয়নি";
+            });
+        }
+        load(0);
+        window.__countPlay = function () {
+          fetch("https://abacus.jasoncameron.dev/hit/akash-kushtia-city-run/players")
+            .then(function (r) { return r.json(); })
+            .then(function (d) { if (d && typeof d.value === "number") show(d.value); })
+            .catch(function () { /* কাউন্ট বাড়াতে না পারলেও খেলা চলবে */ });
+        };
+      })();
+    </script>
     <script>
       "use strict";
       var errBox = document.getElementById("err");
@@ -11953,9 +11990,16 @@
         primeRagKorla(); // ধাক্কার "রাগ করলা?" অডিও আগেই unlock
         var nm = document.getElementById("nameInput").value.trim();
         playerName = nm || "খেলোয়াড়";
-        // নামটা ব্রাউজারে সেভ থাকে — পরের বার আর নাম চাইবে না,
-        // এই সেভ করা নামেই খেলা শুরু হবে
-        if (nm) { try { localStorage.setItem("cityRun3d.playerName", nm); } catch (e) {} }
+        // নামটা ব্রাউজারে সেভ থাকে, পরের বার ঘরে বসানোই থাকবে —
+        // কিন্তু ঘরটা সবসময় দেখা যায়, তাই যেকোনো সময় নতুন নাম
+        // লিখে খেলা শুরু করলেই নাম বদলে যাবে। ঘর খালি করে শুরু
+        // করলে সেভ করা নামও মুছে যাবে।
+        try {
+          if (nm) localStorage.setItem("cityRun3d.playerName", nm);
+          else localStorage.removeItem("cityRun3d.playerName");
+        } catch (e) {}
+        // প্রতিবার খেলা শুরু হলেই মোট খেলার সংখ্যা ১ বাড়ে
+        if (window.__countPlay) window.__countPlay();
         setPlayerGender(selectedGender);
         document.getElementById("nameVal").textContent = playerName;
         resetGame();
@@ -12877,16 +12921,14 @@
       }
       var btnContinueEl = document.getElementById("btnContinue");
       var btnStartEl = document.getElementById("btnStart");
-      // আগেই নাম দেওয়া থাকলে (নিজের কী-তে বা গেম-সেভে) নামের ঘরটা
-      // আর দেখাবে না — সেভ করা নামটাই ইনপুটে বসে থাকবে, খেলা সেই
-      // নামেই শুরু হবে; নাম শুধু প্রথমবারই দিতে হয়
+      // আগেই নাম দেওয়া থাকলে (নিজের কী-তে বা গেম-সেভে) সেভ করা
+      // নামটাই ঘরে বসানো থাকবে, কিন্তু ঘরটা সবসময় দেখা যাবে —
+      // নতুন নাম লিখে খেলা শুরু করলেই নাম বদলে যাবে
       var storedName = null;
       try { storedName = localStorage.getItem("cityRun3d.playerName"); } catch (e) {}
       if (!storedName && savedData && savedData.name) storedName = savedData.name;
       if (storedName) {
-        var nameInputEl = document.getElementById("nameInput");
-        nameInputEl.value = storedName;
-        nameInputEl.style.display = "none";
+        document.getElementById("nameInput").value = storedName;
       }
       if (savedData) {
         btnContinueEl.style.display = "block";
@@ -12906,7 +12948,9 @@
         capChosen = !!savedData.capChosen;
         selectedGender = savedData.gender === "girl" ? "girl" : "boy";
         refreshCharPick();
-        if (savedData.name) document.getElementById("nameInput").value = savedData.name;
+        // ঘরে নতুন নাম লেখা থাকলে সেটাই থাকবে; খালি থাকলেই শুধু সেভের নাম বসবে
+        var nameBox = document.getElementById("nameInput");
+        if (savedData.name && !nameBox.value.trim()) nameBox.value = savedData.name;
         missionVal.textContent = bn(missionDone);
         progressActive = true;
         startGame();
