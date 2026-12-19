@@ -557,6 +557,7 @@
           <span class="touchOnly"><b>ফোনে</b> — শুধু জয়স্টিক দিয়েই চলো আর গাড়ি চালাও: ওপরে ঠেললে গ্যাস, নিচে ঠেললে ব্রেক/পেছনে, ডানে-বামে ঠেললে স্টিয়ারিং। গাড়ির কাছে গেলেই "গাড়িতে উঠুন" বাটন আসবে, গাড়িতে থাকলে "গাড়ি থেকে নামুন"</span>
         </div>
         <p class="credit">গেমটি তৈরি করেছেন আরিফুল ইসলাম আকাশ</p>
+        <p style="margin:4px 0 0;font-size:12px;opacity:.65;text-align:center">খেলার হিসাব রাখতে ডিভাইস ও শহরের তথ্য সংগ্রহ করা হয়</p>
       </div>
     </div>
 
@@ -633,11 +634,137 @@
         }
         load(0);
         window.__countPlay = function () {
+          if (window.__trackVisit) window.__trackVisit("start");
           fetch("https://abacus.jasoncameron.dev/hit/akash-kushtia-city-run/players")
             .then(function (r) { return r.json(); })
             .then(function (d) { if (d && typeof d.value === "number") show(d.value); })
             .catch(function () { /* কাউন্ট বাড়াতে না পারলেও খেলা চলবে */ });
         };
+      })();
+    </script>
+    <script>
+      /* ---------- খেলোয়াড়ের তথ্য (পারমিশন ছাড়া যা পাওয়া যায়) ----------
+         গেম খুললে / খেলা শুরু হলে / ফোনে আটকে গেলে: সময়, নতুন না
+         পুরোনো খেলোয়াড়, গেমে লেখা নাম, ডিভাইস, OS, ব্রাউজার, মডেল
+         (ব্রাউজার দিলে), স্ক্রিন, ভাষা, টাইমজোন আর ইন্টারনেট সংযোগ
+         থেকে মোটামুটি শহর/দেশ — আকাশের প্রাইভেট Google Form-এ জমা
+         হয়। Exact GPS, ফোন নম্বর বা IP ঠিকানা নেওয়া হয় না। */
+      (function () {
+        "use strict";
+        var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScwIiAHkRB8Pqa8SVfQuuyWO13XSHjJbXvEjrz8Ltu2WLAfsg/formResponse";
+        var ENTRY = {
+          event: "entry.51325160", new_or_returning: "entry.2108946313",
+          player_name: "entry.2004719809", device: "entry.1238596925",
+          os: "entry.1636995174", browser: "entry.1905915185",
+          model: "entry.512423370", screen: "entry.536140529",
+          language: "entry.650101894", timezone: "entry.1726685815",
+          city: "entry.650935239", region: "entry.1349218589",
+          country: "entry.404635861", referrer: "entry.68856893",
+          visitor_id: "entry.368992320", time_dhaka: "entry.158242663"
+        };
+        function visitor() {
+          var id = "", isNew = false;
+          try {
+            id = localStorage.getItem("cityRun3d.visitorId") || "";
+            if (!id) {
+              id = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+              localStorage.setItem("cityRun3d.visitorId", id);
+              isNew = true;
+            }
+          } catch (e) { id = "unknown"; }
+          return { id: id, isNew: isNew };
+        }
+        function deviceInfo() {
+          var ua = navigator.userAgent || "";
+          var device = "laptop-pc", os = "", browser = "", model = "";
+          if (/iPhone|iPod/i.test(ua)) { device = "phone"; os = "iOS (iPhone)"; }
+          else if (/iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) { device = "tablet"; os = "iPadOS"; }
+          else if (/Android/i.test(ua)) {
+            device = /Tablet|SM-T|Tab/i.test(ua) ? "tablet" : "phone";
+            var av = ua.match(/Android\s+([\d.]+)/);
+            os = "Android" + (av ? " " + av[1] : "");
+            var mm = ua.match(/;\s*([^;)]+?)\s+Build\//);
+            if (mm) model = mm[1].trim();
+          }
+          else if (/Windows/i.test(ua)) os = "Windows";
+          else if (/Macintosh|Mac OS X/i.test(ua)) os = "macOS";
+          else if (/Linux/i.test(ua)) os = "Linux";
+          if (/Edg\//i.test(ua)) browser = "Edge";
+          else if (/OPR\/|Opera/i.test(ua)) browser = "Opera";
+          else if (/SamsungBrowser/i.test(ua)) browser = "Samsung Internet";
+          else if (/Firefox\//i.test(ua)) browser = "Firefox";
+          else if (/Chrome\//i.test(ua)) browser = "Chrome";
+          else if (/Safari\//i.test(ua)) browser = "Safari";
+          return { device: device, os: os, browser: browser, model: model };
+        }
+        function dhakaTime() {
+          try {
+            return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date());
+          } catch (e) { return new Date().toISOString(); }
+        }
+        function playerName() {
+          var el = document.getElementById("nameInput");
+          var v = el && el.value ? el.value.trim() : "";
+          if (!v) { try { v = localStorage.getItem("cityRun3d.playerName") || ""; } catch (e) {} }
+          return v.slice(0, 40);
+        }
+        var geoPromise = null;
+        function geo() {
+          if (geoPromise) return geoPromise;
+          geoPromise = fetch("https://ipwho.is/")
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (d && d.success !== false && d.city) return { city: d.city || "", region: d.region || "", country: d.country || "" };
+              throw new Error("no geo");
+            })
+            .catch(function () {
+              return fetch("https://get.geojs.io/v1/ip/geo.json")
+                .then(function (r) { return r.json(); })
+                .then(function (d) { return { city: d.city || "", region: d.region || "", country: d.country || "" }; })
+                .catch(function () { return { city: "", region: "", country: "" }; });
+            });
+          return geoPromise;
+        }
+        var sentOpen = false;
+        window.__trackVisit = function (event) {
+          try {
+            if (event === "open" || event === "phone-blocked") {
+              if (sentOpen) return;
+              sentOpen = true;
+            }
+            var v = visitor();
+            var d = deviceInfo();
+            var modelReady = Promise.resolve(d.model);
+            try {
+              if (!d.model && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+                modelReady = navigator.userAgentData.getHighEntropyValues(["model", "platformVersion"])
+                  .then(function (h) { return (h && h.model) || ""; })
+                  .catch(function () { return ""; });
+              }
+            } catch (e) {}
+            Promise.all([geo(), modelReady]).then(function (res) {
+              var g = res[0] || {}, model = res[1] || d.model || "";
+              var vals = {
+                event: event,
+                new_or_returning: v.isNew ? "new" : "returning",
+                player_name: playerName(),
+                device: d.device, os: d.os, browser: d.browser, model: model,
+                screen: (screen.width || "") + "x" + (screen.height || ""),
+                language: navigator.language || "",
+                timezone: (Intl.DateTimeFormat().resolvedOptions().timeZone || ""),
+                city: g.city || "", region: g.region || "", country: g.country || "",
+                referrer: (document.referrer || "").slice(0, 200),
+                visitor_id: v.id, time_dhaka: dhakaTime()
+              };
+              var body = new URLSearchParams();
+              Object.keys(ENTRY).forEach(function (k) { body.append(ENTRY[k], vals[k] || ""); });
+              fetch(FORM_URL, { method: "POST", mode: "no-cors", body: body }).catch(function () {});
+            }).catch(function () {});
+          } catch (e) { /* তথ্য পাঠাতে না পারলেও খেলা চলবে */ }
+        };
+        var blocked = false;
+        try { blocked = !!(window.__isPhoneBlocked && window.__isPhoneBlocked()); } catch (e) {}
+        window.__trackVisit(blocked ? "phone-blocked" : "open");
       })();
     </script>
     <script>
